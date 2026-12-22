@@ -29,6 +29,14 @@
       height: 1px;
       background: linear-gradient(90deg, transparent, #D4B46A, transparent);
     }
+    .cat-active-all { background: linear-gradient(135deg,#0F273B,#1E4363); color:#fff; border-color:#B8964C; box-shadow:0 6px 16px rgba(15,39,59,.2); }
+    .cat-active-lecture { background: linear-gradient(135deg,#1D4ED8,#1E3A8A); color:#fff; border-color:#93C5FD; box-shadow:0 6px 16px rgba(29,78,216,.24); }
+    .cat-active-summary { background: linear-gradient(135deg,#B8964C,#8F6C22); color:#fff; border-color:#F5E6BE; box-shadow:0 6px 16px rgba(184,150,76,.28); }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-slide { animation: fadeSlide 0.28s ease-out; }
   </style>
 </head>
 <body class="flex flex-col min-h-screen">
@@ -84,6 +92,11 @@
       </div>
       <div id="semPills" class="flex flex-wrap gap-2"></div>
     </div>
+    <!-- Dynamic Content Type Switch (Lectures vs Summaries) -->
+    <section aria-label="نوع الملفات" class="mt-4 bg-white rounded-2xl p-3.5 sm:p-4 border border-[#E5DFD2] shadow-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="categoryTabs"></div>
+    </section>
+
     <div id="filesGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
     <div id="emptyState" class="hidden mt-6 bg-white rounded-2xl border border-dashed border-[#CBBBA0] p-10 text-center text-slate-600 text-sm">
       لا توجد ملفات في هذه الخانة بعد.
@@ -181,7 +194,18 @@
       { id:'L3', short:'السنة الثالثة ليسانس', sub:'علم الاجتماع العام', title:'السنة الثالثة ليسانس — علم الاجتماع العام', desc:'ملفات السداسي الخامس والسادس', sems:[{id:'ALL',label:'الكل'},{id:'S5',label:'السداسي الخامس'},{id:'S6',label:'السداسي السادس'}] }
     ];
     const SEM_LABELS = { S1:'السداسي الأول', S2:'السداسي الثاني', S3:'السداسي الثالث', S4:'السداسي الرابع', S5:'السداسي الخامس', S6:'السداسي السادس' };
-    let files = [], state = { year:'L3', sem:'S5', q:'' };
+    const CAT_META = {
+      ALL: { label: 'جميع الملفات', sub: 'عرض الكل' },
+      lecture: { label: 'المحاضرات دون ملخص 👇', sub: 'ملفات المحاضرات الأصلية' },
+      summary: { label: 'المحاضرات بالملخص 👇', sub: 'ملخصات المحاضرات المنظمة' }
+    };
+    let files = [], state = { year:'L3', sem:'S5', cat:'ALL', q:'' };
+
+    function detectCategory(f) {
+      if (f.category === 'lecture' || f.category === 'summary') return f.category;
+      const t = `${f.title || ''} ${f.path || ''}`;
+      return t.includes('ملخص') ? 'summary' : 'lecture';
+    }
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({
@@ -207,7 +231,7 @@
           ${y.sub ? `<div class="text-xs mt-1 ${active ? 'text-[#E5C985]' : 'text-slate-500'}">${y.sub}</div>` : ''}
         </button>`;
       }).join('');
-      tabs.querySelectorAll('button').forEach(b => b.onclick = () => { state.year = b.dataset.y; state.sem = 'ALL'; render(); });
+      tabs.querySelectorAll('button').forEach(b => b.onclick = () => { state.year = b.dataset.y; state.sem = 'ALL'; state.cat = 'ALL'; render(); });
 
       const yObj = YEARS.find(y => y.id === state.year);
       document.getElementById('activeTitle').textContent = yObj.title;
@@ -216,11 +240,39 @@
       sp.innerHTML = yObj.sems.map(s => `<button type="button" data-s="${s.id}" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm border cursor-pointer ${state.sem===s.id ? 'sem-active border-[#B8964C]' : 'bg-[#F7F5F0] border-[#E0D9CA]'}">${s.label}</button>`).join('');
       sp.querySelectorAll('button').forEach(b => b.onclick = () => { state.sem = b.dataset.s; render(); });
 
+      // Dynamic Category Tabs (scoped to selected year + semester + search)
       const q = state.q.trim().toLowerCase();
-      const list = files.filter(f => {
+      const scopeList = files.filter(f => {
         if (state.year !== 'ALL' && f.year !== state.year) return false;
         if (state.sem !== 'ALL' && f.semester !== state.sem) return false;
         if (q && !`${f.title} ${f.module||''} ${f.professor||''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const countAll = scopeList.length;
+      const countLec = scopeList.filter(f => detectCategory(f) === 'lecture').length;
+      const countSum = scopeList.filter(f => detectCategory(f) === 'summary').length;
+
+      const catTabs = document.getElementById('categoryTabs');
+      const catDefs = [
+        { id:'ALL', count:countAll, activeCls:'cat-active-all', badgeCls:'bg-white/20 text-white', idleBadge:'bg-[#F6F0E2] text-[#7D5E21]' },
+        { id:'lecture', count:countLec, activeCls:'cat-active-lecture', badgeCls:'bg-white/20 text-white', idleBadge:'bg-blue-50 text-blue-800' },
+        { id:'summary', count:countSum, activeCls:'cat-active-summary', badgeCls:'bg-white/20 text-white', idleBadge:'bg-amber-50 text-amber-800' }
+      ];
+      catTabs.innerHTML = catDefs.map(c => {
+        const active = state.cat === c.id;
+        return `<button type="button" data-cat="${c.id}"
+          class="text-right rounded-xl px-4 py-3 border-2 transition-all duration-200 cursor-pointer flex items-center justify-between gap-2 ${active ? c.activeCls : 'bg-[#F7F5F0] border-[#E5DFD2] text-[#0F273B] hover:border-[#B8964C]'}">
+          <div>
+            <div class="font-extrabold text-sm leading-snug">${CAT_META[c.id].label}</div>
+            <div class="text-[11px] mt-0.5 ${active ? 'opacity-90' : 'text-slate-500'}">${CAT_META[c.id].sub}</div>
+          </div>
+          <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full shrink-0 ${active ? c.badgeCls : c.idleBadge}">${c.count}</span>
+        </button>`;
+      }).join('');
+      catTabs.querySelectorAll('button').forEach(b => b.onclick = () => { state.cat = b.dataset.cat; render(); });
+
+      const list = scopeList.filter(f => {
+        if (state.cat !== 'ALL' && detectCategory(f) !== state.cat) return false;
         return true;
       });
       const grid = document.getElementById('filesGrid'), empty = document.getElementById('emptyState');
@@ -228,10 +280,17 @@
       empty.classList.add('hidden');
       grid.innerHTML = list.map(f => {
         const url = encodeURI(f.path);
-        return `<article class="bg-white rounded-2xl border border-[#E5DFD2] p-5 shadow-sm flex flex-col">
-          <div class="flex items-center justify-between gap-2 mb-2">
+        const cat = detectCategory(f);
+        const catBadge = cat === 'summary'
+          ? '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800">المحاضرات بالملخص</span>'
+          : '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-800">المحاضرات دون ملخص</span>';
+        return `<article class="bg-white rounded-2xl border border-[#E5DFD2] p-5 shadow-sm flex flex-col fade-slide">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-xs font-bold text-[#9A742B]">${escapeHtml(f.module||'')}</span>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-[#0F273B] text-[#E5C985]">${escapeHtml(f.year)} • ${escapeHtml(SEM_LABELS[f.semester]||f.semester)}</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${catBadge}
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-[#0F273B] text-[#E5C985]">${escapeHtml(f.year)} • ${escapeHtml(SEM_LABELS[f.semester]||f.semester)}</span>
+            </div>
           </div>
           <h3 class="text-base font-extrabold leading-snug">${escapeHtml(f.title)}</h3>
           <div class="text-xs text-slate-600 mt-2 space-y-1">
