@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Ghost — مكتبة علم الاجتماع</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy:#0F273B; --gold:#B8964C; --paper:#F7F5F0; }
+    body { font-family:'Cairo',system-ui,sans-serif; background:var(--paper); color:var(--navy); margin:0; }
+    .hero-bg { background:linear-gradient(135deg,#0D2133 0%,#16324A 58%,#1C3E5A 100%); }
+    .tab-active { background:var(--navy); color:#fff; border-color:var(--gold); box-shadow:0 6px 18px rgba(15,39,59,.22); }
+    .sem-active { background:var(--gold); color:#0F273B; font-weight:700; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+  <header class="hero-bg text-white border-b-4 border-[#B8964C]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-[#0B1B29] border-2 border-[#B8964C] flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none"><path d="M32 8C20.95 8 12 16.95 12 28V52L18.5 47L25 52L32 47L39 52L45.5 47L52 52V28C52 16.95 43.05 8 32 8Z" stroke="#D4B46A" stroke-width="3.2" stroke-linejoin="round" fill="rgba(184,150,76,.12)"/><circle cx="25" cy="27" r="3" fill="#D4B46A"/><circle cx="39" cy="27" r="3" fill="#D4B46A"/><path d="M24 38H40" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold" dir="ltr">The Ghost</h1>
+          <p class="text-sm text-slate-200 mt-1">المكتبة الرقمية الدائمة لطلبة علم الاجتماع — جامعة ابن خلدون تيارت</p>
+        </div>
+      </div>
+      <div class="mt-6 max-w-xl">
+        <input id="searchInput" type="search" placeholder="ابحث باسم المقياس، الأستاذ، أو عنوان الملف..."
+          class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-300 text-sm focus:outline-none focus:border-[#D4B46A]" />
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 flex-1">
+    <div id="yearTabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    <div class="mt-6 bg-white rounded-2xl p-4 sm:p-5 border border-[#E5DFD2] shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h2 id="activeTitle" class="text-lg sm:text-xl font-extrabold"></h2>
+        <p id="activeDesc" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+      </div>
+      <div id="semPills" class="flex flex-wrap gap-2"></div>
+    </div>
+    <div id="filesGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+    <div id="emptyState" class="hidden mt-6 bg-white rounded-2xl border border-dashed border-[#CBBBA0] p-10 text-center text-slate-600 text-sm">
+      لا توجد ملفات في هذه الخانة بعد.
+    </div>
+  </main>
+
+  <footer class="mt-10 bg-[#0F273B] text-slate-300 border-t-2 border-[#B8964C] py-5 px-4 text-center text-xs">
+    <strong class="text-white" dir="ltr">The Ghost</strong> • مكتبة علم الاجتماع الدائمة
+  </footer>
+
+  <div id="pdfModal" class="fixed inset-0 z-50 hidden bg-[#07131D]/90 flex flex-col">
+    <div class="bg-[#0F273B] border-b border-[#B8964C]/50 px-4 py-3 flex items-center justify-between text-white">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="closePdf" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer">إغلاق ✕</button>
+        <h3 id="pdfTitle" class="text-sm sm:text-base font-bold truncate"></h3>
+      </div>
+      <a id="pdfDownload" download class="px-3.5 py-1.5 rounded-lg bg-[#B8964C] text-[#0F273B] text-sm font-bold">تحميل PDF</a>
+    </div>
+    <iframe id="pdfFrame" class="flex-1 w-full bg-white" title="معاينة PDF"></iframe>
+  </div>
+
+  <script>
+    const YEARS = [
+      { id:'ALL', short:'جميع الأقسام', title:'جميع ملفات المكتبة', desc:'عرض شامل لجميع السنوات الثلاث', sems:[{id:'ALL',label:'الكل'}] },
+      { id:'L1', short:'السنة الأولى ليسانس', sub:'علم الاجتماع — جذع مشترك', title:'السنة الأولى ليسانس — علم الاجتماع — جذع مشترك', desc:'ملفات الجذع المشترك', sems:[{id:'ALL',label:'الكل'},{id:'S1',label:'السداسي الأول'},{id:'S2',label:'السداسي الثاني'}] },
+      { id:'L2', short:'السنة الثانية ليسانس', sub:'علم الاجتماع', title:'السنة الثانية ليسانس — علم الاجتماع', desc:'ملفات السنة الثانية ليسانس', sems:[{id:'ALL',label:'الكل'},{id:'S3',label:'السداسي الثالث'},{id:'S4',label:'السداسي الرابع'}] },
+      { id:'L3', short:'السنة الثالثة ليسانس', sub:'علم الاجتماع العام', title:'السنة الثالثة ليسانس — علم الاجتماع العام', desc:'ملفات السداسي الخامس والسادس', sems:[{id:'ALL',label:'الكل'},{id:'S5',label:'السداسي الخامس'},{id:'S6',label:'السداسي السادس'}] }
+    ];
+    const SEM_LABELS = { S1:'السداسي الأول', S2:'السداسي الثاني', S3:'السداسي الثالث', S4:'السداسي الرابع', S5:'السداسي الخامس', S6:'السداسي السادس' };
+    let files = [], state = { year:'L3', sem:'S5', q:'' };
+
+    async function load() {
+      try {
+        const res = await fetch('files.json', { cache:'no-store' });
+        files = await res.json();
+      } catch (e) { files = []; }
+      render();
+    }
+
+    function render() {
+      const tabs = document.getElementById('yearTabs');
+      tabs.innerHTML = YEARS.map(y => {
+        const active = state.year === y.id;
+        const cnt = y.id === 'ALL' ? files.length : files.filter(f => f.year === y.id).length;
+        return `<button data-y="${y.id}" class="text-right rounded-2xl p-4 border-2 transition cursor-pointer ${active ? 'tab-active' : 'bg-white border-[#E5DFD2] hover:border-[#B8964C]'}">
+          <div class="flex justify-between gap-2"><span class="font-extrabold text-sm">${y.short}</span><span class="text-xs font-extrabold px-2 py-0.5 rounded-full ${active ? 'bg-[#B8964C] text-[#0F273B]' : 'bg-[#F6F0E2] text-[#7D5E21]'}">${cnt}</span></div>
+          ${y.sub ? `<div class="text-xs mt-1 ${active ? 'text-[#E5C985]' : 'text-slate-500'}">${y.sub}</div>` : ''}
+        </button>`;
+      }).join('');
+      tabs.querySelectorAll('button').forEach(b => b.onclick = () => { state.year = b.dataset.y; state.sem = 'ALL'; render(); });
+
+      const yObj = YEARS.find(y => y.id === state.year);
+      document.getElementById('activeTitle').textContent = yObj.title;
+      document.getElementById('activeDesc').textContent = yObj.desc;
+      const sp = document.getElementById('semPills');
+      sp.innerHTML = yObj.sems.map(s => `<button data-s="${s.id}" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm border cursor-pointer ${state.sem===s.id ? 'sem-active border-[#B8964C]' : 'bg-[#F7F5F0] border-[#E0D9CA]'}">${s.label}</button>`).join('');
+      sp.querySelectorAll('button').forEach(b => b.onclick = () => { state.sem = b.dataset.s; render(); });
+
+      const q = state.q.trim().toLowerCase();
+      const list = files.filter(f => {
+        if (state.year !== 'ALL' && f.year !== state.year) return false;
+        if (state.sem !== 'ALL' && f.semester !== state.sem) return false;
+        if (q && !`${f.title} ${f.module||''} ${f.professor||''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const grid = document.getElementById('filesGrid'), empty = document.getElementById('emptyState');
+      if (!list.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(f => {
+        const url = encodeURI(f.path);
+        return `<article class="bg-white rounded-2xl border border-[#E5DFD2] p-5 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-[#9A742B]">${f.module||''}</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-[#0F273B] text-[#E5C985]">${f.year} • ${SEM_LABELS[f.semester]||f.semester}</span>
+          </div>
+          <h3 class="text-base font-extrabold leading-snug">${f.title}</h3>
+          <div class="text-xs text-slate-600 mt-2 space-y-1">
+            ${f.professor ? `<div><strong>المصدر:</strong> ${f.professor}</div>` : ''}
+            ${f.designer ? `<div><strong>إعداد وتنسيق:</strong> <span dir="ltr">${f.designer}</span></div>` : ''}
+            ${f.sizeLabel ? `<div><strong>الحجم:</strong> <span dir="ltr">${f.sizeLabel}</span></div>` : ''}
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex gap-2 mt-auto">
+            <button data-url="${url}" data-title="${f.title}" class="open-btn flex-1 px-4 py-2 rounded-xl bg-[#0F273B] text-white text-sm font-bold cursor-pointer">فتح PDF</button>
+            <a href="${url}" download class="px-3.5 py-2 rounded-xl bg-[#F6F0E2] border border-[#DFC994] text-[#7D5E21] text-sm font-bold">تحميل</a>
+          </div>
+        </article>`;
+      }).join('');
+      grid.querySelectorAll('.open-btn').forEach(b => b.onclick = () => {
+        document.getElementById('pdfTitle').textContent = b.dataset.title;
+        document.getElementById('pdfFrame').src = b.dataset.url;
+        document.getElementById('pdfDownload').href = b.dataset.url;
+        document.getElementById('pdfModal').classList.remove('hidden');
+      });
+    }
+
+    document.getElementById('searchInput').oninput = e => { state.q = e.target.value; render(); };
+    document.getElementById('closePdf').onclick = () => {
+      document.getElementById('pdfModal').classList.add('hidden');
+      document.getElementById('pdfFrame').src = '';
+    };
+    load();
+  </script>
+</body>
+</html>
