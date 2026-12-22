@@ -4,33 +4,73 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Ghost — مكتبة علم الاجتماع</title>
+  <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABAAEADASIAAhEBAxEB/8QAGwAAAQUBAQAAAAAAAAAAAAAABgABAwQFBwj/xAAyEAABAwMDAgQEBAcAAAAAAAABAgMEAAUREiExBkETIlFxBxRhgRUyUsEWM2JygqHh/8QAGQEAAgMBAAAAAAAAAAAAAAAAAAIDBAUB/8QAKBEAAgIBAgMIAwAAAAAAAAAAAQIAAxEEIRIiMQUTQVFhcYHwFJGh/9oADAMBAAIRAxEAPwDyLSpUhWhHipwkngUffCz4eO9VtyrtcJDkKywlBLzyEanHVncNtg7asbknZIxnOQCSXAw7W4uH0/a49vYb8pcIDr7n97ih/pIA+laWl7NsvXjOyyyumYpxtsJx0gjkU4bWUFYQopHKgNhRpcnre+8tM63th0b+KyNCiPXbYn3FNFsIl4dmXpr8JYBcOlXnCe40DYK7ZP8Ayl/AYthDn+fvMVaSxwsCiKSat3WQzIlqMaM3GYBw22kcDtk8k/U1VHNUWABwN5CRg4jGpIwQX2w6SEahqIGcDuajqVttSklQB22H1PpQOsBOvTPi3MsDA6WtvT1r/huG4tpiO4lXiuEHzPKdSQS4rknGBsAMCqke/W/qSSlu3pdbkrBxGkbq4yQlY2WAPXBrElM2ViP1Fa7lHdfucQJ+UUHSnwylIDhxg6twQRseDnY1Evq+1I6DFgg2OPBmqd8R+e3qU89j8qNRPkQOcAZJAJNbVOregkFuXy+/fSX++Zdmbl8pFGKX+oG2HxqaOW1+pSeT7jn7Vl9QOXWJIk2q4OLQGHNJaSgICj2JwBtjce4xU7UsTLS7clqLc6M4hJUNtZVnB99jkUcXWyXPrSw2ydEgon3CCwtMlDA1SFtlQDQKBurSSfN2BAPFKUN1Z4D6/B239oqIXrIXr1+Ok5fcoDsNphySQlyQgOpbA3Sg8E+mew9KpDmjn4h2pyJboyrg42bo0vwHUtkEEBOSNtvITpJG1AwrP1dIps4R6StdX3bYjUWdLx2r1BZs7cRapiVLLRSf5hWQB/kCPbFCfeiPpa7G2x33zhtSceE4PzFWCNI+x+33o0jKLObp4wqIDb9IU/ESxG1Jt1xn3SK5fnkFUr5Y629SQkDWobFSkqGpScjPPc1zxhltxTrjii0y3vsMkk8JH1/YZrTfcuFzkoaC/KvzpKs+UEAE+xxx3xWobXbrbBC1Skrf/W5jCT/SkfuSfarL19+5ZBhR5yRgLDlRtMaEnxJbcY5ZYQQte2SnbkjuccD610a3dcyo9qXbLFJbtFvT5X5OvCnFY41crVjk8egArnk1bWkQ7eFqURl5w8575PrVZ6MWktNyHEtqKNRK9w2nsAB3O9dp1DafIXf70zOV2tUeWEHVl2sq4wbg+JKmKa8Jb6iQhIzklIO+o53NB45p16dZ0klOdiecUw5qnqL2vfiYY9pHbYbDkxqt2ssfNIVLGphkFxSP1eifucVUpVCpwcxAZqTLhIlFTzr4YCzshCdyB7du1UwtL748d5QQOVYyQPQCq9KmawscmGczSanx4mv5KOsrVslbygdA+gG2fqapSX3ZL6nnlFS1cmoqVDWMRjwnSxO0VOOaanFRxZ//2Q==" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet" />
   <style>
     :root { --navy:#0F273B; --gold:#B8964C; --paper:#F7F5F0; }
+    html { scroll-behavior: smooth; }
     body { font-family:'Cairo',system-ui,sans-serif; background:var(--paper); color:var(--navy); margin:0; }
     .hero-bg { background:linear-gradient(135deg,#0D2133 0%,#16324A 58%,#1C3E5A 100%); }
     .tab-active { background:var(--navy); color:#fff; border-color:var(--gold); box-shadow:0 6px 18px rgba(15,39,59,.22); }
     .sem-active { background:var(--gold); color:#0F273B; font-weight:700; }
+    .ghost-title {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      background: linear-gradient(180deg, #FFF5D6 0%, #E5C985 52%, #B8964C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.35));
+      letter-spacing: 0.06em;
+    }
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #D4B46A, transparent);
+    }
   </style>
 </head>
 <body class="flex flex-col min-h-screen">
   <header class="hero-bg text-white border-b-4 border-[#B8964C]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-      <div class="flex items-center gap-4">
-        <div class="w-14 h-14 rounded-2xl bg-[#0B1B29] border-2 border-[#B8964C] flex items-center justify-center shrink-0">
-          <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none"><path d="M32 8C20.95 8 12 16.95 12 28V52L18.5 47L25 52L32 47L39 52L45.5 47L52 52V28C52 16.95 43.05 8 32 8Z" stroke="#D4B46A" stroke-width="3.2" stroke-linejoin="round" fill="rgba(184,150,76,.12)"/><circle cx="25" cy="27" r="3" fill="#D4B46A"/><circle cx="39" cy="27" r="3" fill="#D4B46A"/><path d="M24 38H40" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="flex flex-col items-center text-center">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl overflow-hidden border-2 border-[#A855F7]/70 shadow-[0_0_28px_rgba(168,85,247,0.45)] mb-4 bg-[#0D0617]">
+          <img src="data:image/jpeg;base64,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" alt="The Ghost" class="w-full h-full object-cover" />
         </div>
-        <div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold" dir="ltr">The Ghost</h1>
-          <p class="text-sm text-slate-200 mt-1">المكتبة الرقمية الدائمة لطلبة علم الاجتماع — جامعة ابن خلدون تيارت</p>
+
+        <div class="flex items-center justify-center gap-3 w-full max-w-md">
+          <span class="gold-divider flex-1"></span>
+          <span class="text-[#D4B46A] text-sm">✦</span>
+          <span class="gold-divider flex-1"></span>
         </div>
-      </div>
-      <div class="mt-6 max-w-xl">
-        <input id="searchInput" type="search" placeholder="ابحث باسم المقياس، الأستاذ، أو عنوان الملف..."
-          class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-300 text-sm focus:outline-none focus:border-[#D4B46A]" />
+
+        <h1 class="ghost-title text-3xl sm:text-5xl font-black mt-2 leading-tight" dir="ltr">The Ghost</h1>
+
+        <div class="flex items-center justify-center gap-3 w-full max-w-md mt-2">
+          <span class="gold-divider flex-1"></span>
+          <span class="text-[#D4B46A] text-xs">◆</span>
+          <span class="gold-divider flex-1"></span>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-100 font-semibold mt-3 max-w-3xl leading-relaxed">
+          مكتبة الرقمية خاص لتخصص علم الاجتماع لجميع المستويات و التخصصات -جامعة إبن خلدون -تيارت-
+        </p>
+
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+          <a href="#goal" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm transition">
+            ما غايتنا ؟
+          </a>
+          <a href="#contact" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#B8964C] hover:bg-[#C8A65C] text-[#0F273B] font-bold text-sm transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            تواصل معنا
+          </a>
+        </div>
+
+        <div class="mt-5 w-full max-w-xl">
+          <input id="searchInput" type="search" placeholder="ابحث باسم المقياس، الأستاذ، أو عنوان الملف..."
+            class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-300 text-sm focus:outline-none focus:border-[#D4B46A] text-right" />
+        </div>
       </div>
     </div>
   </header>
@@ -48,16 +88,84 @@
     <div id="emptyState" class="hidden mt-6 bg-white rounded-2xl border border-dashed border-[#CBBBA0] p-10 text-center text-slate-600 text-sm">
       لا توجد ملفات في هذه الخانة بعد.
     </div>
+
+    <!-- Goal Section -->
+    <section id="goal" class="mt-10 bg-white rounded-2xl border border-[#E5DFD2] shadow-sm overflow-hidden">
+      <div class="bg-[#0F273B] text-white px-5 sm:px-6 py-4 border-b-2 border-[#B8964C] flex items-center justify-center gap-2">
+        <span class="text-[#D4B46A]">✦</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">ما غايتنا ؟</h2>
+        <span class="text-[#D4B46A]">✦</span>
+      </div>
+      <div class="p-5 sm:p-7 text-center space-y-4">
+        <p class="text-sm sm:text-base text-[#0F273B] leading-loose max-w-4xl mx-auto font-semibold">
+          تم إنشاء موقع الخاص لطلبة قسم علم الاجتماع  جميع المستويات بشتى تخصصاتها قصد تسهيل عملية تحميل المحاضرات/ الملخصات بجودة عالية خالية من مشاكل المتعلقة بنفاد صلاحية الرابط بعد مدة التي تتجاوز ثلاثة (3) أشهر أو تكون مرفوعة على منصة Google Drive التي قد لا تعمل رابط PDF لمقياس ما .
+        </p>
+        <div class="pt-2 space-y-2">
+          <div class="text-base sm:text-lg font-extrabold text-[#9A742B]">🌼 وما توفيقي  إلا على  الله 🌼</div>
+          <div class="text-sm sm:text-base font-bold text-[#16324A]">🌹بالتوفيق لطلبتنا الأعزاء🌹</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="mt-8 bg-white rounded-2xl border border-[#E5DFD2] shadow-sm overflow-hidden">
+      <div class="bg-[#0F273B] text-white px-5 sm:px-6 py-4 border-b-2 border-[#B8964C] text-center">
+        <p class="text-sm sm:text-base font-bold text-[#F5E6BE] leading-relaxed">لاستفسار أو طرح انشغالاتكم أو تبليغ عن عطل أو خطأ فلا تترددوا في تواصل 👇</p>
+      </div>
+      <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Email Card -->
+        <div class="flex flex-col gap-3 p-4 rounded-xl bg-[#F7F5F0] border border-[#E5DFD2]">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-[#0F273B] text-[#E5C985] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-[#9A742B]">البريد الإلكتروني</div>
+              <div class="text-sm sm:text-base font-extrabold text-[#0F273B] truncate" dir="ltr">ghostsimon2130@gmail.com</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ghostsimon2130@gmail.com" target="_blank" rel="noopener noreferrer"
+              class="flex-1 text-center px-3 py-2 rounded-lg bg-[#0F273B] hover:bg-[#1C3E5A] text-white text-xs font-bold transition">
+              مراسلة عبر Gmail
+            </a>
+            <button id="copyEmailBtn" type="button"
+              class="flex-1 px-3 py-2 rounded-lg bg-[#F6F0E2] hover:bg-[#ECE0C4] text-[#7D5E21] border border-[#DFC994] text-xs font-bold transition cursor-pointer">
+              نسخ البريد
+            </button>
+          </div>
+        </div>
+
+        <!-- Facebook Card -->
+        <a href="https://www.facebook.com/share/1APC5MPtd6/" target="_blank" rel="noopener noreferrer"
+          class="flex items-center gap-4 p-4 rounded-xl bg-[#F7F5F0] hover:bg-[#EEF3FB] border border-[#E5DFD2] hover:border-[#1877F2] transition">
+          <div class="w-12 h-12 rounded-xl bg-[#1877F2] text-white flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-[#1877F2]">صفحة فيسبوك</div>
+            <div class="text-sm sm:text-base font-extrabold text-[#0F273B]">تواصل عبر Facebook</div>
+          </div>
+        </a>
+      </div>
+    </section>
   </main>
 
-  <footer class="mt-10 bg-[#0F273B] text-slate-300 border-t-2 border-[#B8964C] py-5 px-4 text-center text-xs">
-    <strong class="text-white" dir="ltr">The Ghost</strong> • مكتبة علم الاجتماع الدائمة
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden bg-[#0F273B] text-white border border-[#B8964C] px-5 py-2.5 rounded-xl shadow-xl text-sm font-semibold"></div>
+  <footer class="mt-10 bg-[#0F273B] text-slate-200 border-t-2 border-[#B8964C] py-6 px-4 text-center space-y-2">
+    <p class="text-xs sm:text-sm font-semibold leading-relaxed">
+      <strong class="text-[#E5C985]" dir="ltr">The Ghost</strong> •جميع الحقوق  ومصادر المعلومات منشورة من قبل الأساتذة جامعة ابن خلدون -تيارت-
+    </p>
+    <div class="text-xs sm:text-sm text-[#E5C985] font-bold">
+      <div>الموسم الجامعي</div>
+      <div dir="ltr">2026/2027</div>
+    </div>
   </footer>
 
   <div id="pdfModal" class="fixed inset-0 z-50 hidden bg-[#07131D]/90 flex flex-col">
     <div class="bg-[#0F273B] border-b border-[#B8964C]/50 px-4 py-3 flex items-center justify-between text-white">
       <div class="flex items-center gap-3 min-w-0">
-        <button id="closePdf" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer">إغلاق ✕</button>
+        <button id="closePdf" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer">إغلاق ✕</button>
         <h3 id="pdfTitle" class="text-sm sm:text-base font-bold truncate"></h3>
       </div>
       <a id="pdfDownload" download class="px-3.5 py-1.5 rounded-lg bg-[#B8964C] text-[#0F273B] text-sm font-bold">تحميل PDF</a>
@@ -75,6 +183,12 @@
     const SEM_LABELS = { S1:'السداسي الأول', S2:'السداسي الثاني', S3:'السداسي الثالث', S4:'السداسي الرابع', S5:'السداسي الخامس', S6:'السداسي السادس' };
     let files = [], state = { year:'L3', sem:'S5', q:'' };
 
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[s]));
+    }
+
     async function load() {
       try {
         const res = await fetch('files.json', { cache:'no-store' });
@@ -88,7 +202,7 @@
       tabs.innerHTML = YEARS.map(y => {
         const active = state.year === y.id;
         const cnt = y.id === 'ALL' ? files.length : files.filter(f => f.year === y.id).length;
-        return `<button data-y="${y.id}" class="text-right rounded-2xl p-4 border-2 transition cursor-pointer ${active ? 'tab-active' : 'bg-white border-[#E5DFD2] hover:border-[#B8964C]'}">
+        return `<button type="button" data-y="${y.id}" class="text-right rounded-2xl p-4 border-2 transition cursor-pointer ${active ? 'tab-active' : 'bg-white border-[#E5DFD2] hover:border-[#B8964C]'}">
           <div class="flex justify-between gap-2"><span class="font-extrabold text-sm">${y.short}</span><span class="text-xs font-extrabold px-2 py-0.5 rounded-full ${active ? 'bg-[#B8964C] text-[#0F273B]' : 'bg-[#F6F0E2] text-[#7D5E21]'}">${cnt}</span></div>
           ${y.sub ? `<div class="text-xs mt-1 ${active ? 'text-[#E5C985]' : 'text-slate-500'}">${y.sub}</div>` : ''}
         </button>`;
@@ -99,7 +213,7 @@
       document.getElementById('activeTitle').textContent = yObj.title;
       document.getElementById('activeDesc').textContent = yObj.desc;
       const sp = document.getElementById('semPills');
-      sp.innerHTML = yObj.sems.map(s => `<button data-s="${s.id}" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm border cursor-pointer ${state.sem===s.id ? 'sem-active border-[#B8964C]' : 'bg-[#F7F5F0] border-[#E0D9CA]'}">${s.label}</button>`).join('');
+      sp.innerHTML = yObj.sems.map(s => `<button type="button" data-s="${s.id}" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm border cursor-pointer ${state.sem===s.id ? 'sem-active border-[#B8964C]' : 'bg-[#F7F5F0] border-[#E0D9CA]'}">${s.label}</button>`).join('');
       sp.querySelectorAll('button').forEach(b => b.onclick = () => { state.sem = b.dataset.s; render(); });
 
       const q = state.q.trim().toLowerCase();
@@ -116,17 +230,17 @@
         const url = encodeURI(f.path);
         return `<article class="bg-white rounded-2xl border border-[#E5DFD2] p-5 shadow-sm flex flex-col">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-bold text-[#9A742B]">${f.module||''}</span>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-[#0F273B] text-[#E5C985]">${f.year} • ${SEM_LABELS[f.semester]||f.semester}</span>
+            <span class="text-xs font-bold text-[#9A742B]">${escapeHtml(f.module||'')}</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-[#0F273B] text-[#E5C985]">${escapeHtml(f.year)} • ${escapeHtml(SEM_LABELS[f.semester]||f.semester)}</span>
           </div>
-          <h3 class="text-base font-extrabold leading-snug">${f.title}</h3>
+          <h3 class="text-base font-extrabold leading-snug">${escapeHtml(f.title)}</h3>
           <div class="text-xs text-slate-600 mt-2 space-y-1">
-            ${f.professor ? `<div><strong>المصدر:</strong> ${f.professor}</div>` : ''}
-            ${f.designer ? `<div><strong>إعداد وتنسيق:</strong> <span dir="ltr">${f.designer}</span></div>` : ''}
-            ${f.sizeLabel ? `<div><strong>الحجم:</strong> <span dir="ltr">${f.sizeLabel}</span></div>` : ''}
+            ${f.professor ? `<div><strong>المصدر:</strong> ${escapeHtml(f.professor)}</div>` : ''}
+            ${f.designer ? `<div><strong>إعداد وتنسيق:</strong> <span dir="ltr">${escapeHtml(f.designer)}</span></div>` : ''}
+            ${f.sizeLabel ? `<div><strong>الحجم:</strong> <span dir="ltr">${escapeHtml(f.sizeLabel)}</span></div>` : ''}
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 flex gap-2 mt-auto">
-            <button data-url="${url}" data-title="${f.title}" class="open-btn flex-1 px-4 py-2 rounded-xl bg-[#0F273B] text-white text-sm font-bold cursor-pointer">فتح PDF</button>
+            <button type="button" data-url="${url}" data-title="${escapeHtml(f.title)}" class="open-btn flex-1 px-4 py-2 rounded-xl bg-[#0F273B] text-white text-sm font-bold cursor-pointer">فتح PDF</button>
             <a href="${url}" download class="px-3.5 py-2 rounded-xl bg-[#F6F0E2] border border-[#DFC994] text-[#7D5E21] text-sm font-bold">تحميل</a>
           </div>
         </article>`;
@@ -143,6 +257,35 @@
     document.getElementById('closePdf').onclick = () => {
       document.getElementById('pdfModal').classList.add('hidden');
       document.getElementById('pdfFrame').src = '';
+    };
+    document.getElementById('copyEmailBtn').onclick = () => {
+      const email = 'ghostsimon2130@gmail.com';
+      const done = () => {
+        const t = document.getElementById('toast');
+        t.textContent = 'تم نسخ البريد: ' + email;
+        t.classList.remove('hidden');
+        clearTimeout(window.__toastT);
+        window.__toastT = setTimeout(() => t.classList.add('hidden'), 2800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done).catch(() => {
+          const inp = document.createElement('input');
+          inp.value = email;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand('copy');
+          inp.remove();
+          done();
+        });
+      } else {
+        const inp = document.createElement('input');
+        inp.value = email;
+        document.body.appendChild(inp);
+        inp.select();
+        document.execCommand('copy');
+        inp.remove();
+        done();
+      }
     };
     load();
   </script>
