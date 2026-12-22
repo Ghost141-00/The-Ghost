@@ -1,0 +1,103 @@
+[
+  {
+    "id": "l3-s5-everyday-sociology",
+    "title": "ملخص لمحاضرات في مقياس سوسيولوجيا الحياة اليومية",
+    "module": "سوسيولوجيا الحياة اليومية",
+    "year": "L3",
+    "semester": "S5",
+    "category": "summary",
+    "professor": "الأستاذ زهواني عمر",
+    "designer": "Ghost-_Shadow",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "9.5 MB",
+    "path": "pdfs/L3/S5/مقياس سوسيولوجيا الحياة اليومية،ملخص.pdf"
+  },
+  {
+    "id": "l3-s5-social-psychology",
+    "title": "ملخص لمحاضرات في مقياس علم النفس الاجتماعي",
+    "module": "علم النفس الاجتماعي",
+    "year": "L3",
+    "semester": "S5",
+    "category": "summary",
+    "professor": "الأستاذ هيشور محمد لمين",
+    "designer": "Ghost-_Shadow",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "2.7 MB",
+    "path": "pdfs/L3/S5/مقياس علم النفس الإجتماعي،ملخص.pdf"
+  },
+  {
+    "id": "l3-s5-contemporary-theories-1",
+    "title": "ملخص لمحاضرات في مقياس النظريات السوسيولوجية المعاصرة",
+    "module": "النظريات السوسيولوجية المعاصرة",
+    "year": "L3",
+    "semester": "S5",
+    "category": "summary",
+    "professor": "الأستاذ سعادة ياسين",
+    "designer": "Ghost-_Shadow",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "0.73 MB",
+    "path": "pdfs/L3/S5/مقياس النظريات السوسيولوجية المعاصرة¹ ملخص.pdf"
+  },
+  {
+    "id": "l3-s5-foundational-studies-1",
+    "title": "ملخص لمحاضرات في مقياس الدراسات المؤسسة لعلم الاجتماع \"1\"",
+    "module": "الدراسات المؤسسة لعلم الاجتماع \"1\"",
+    "year": "L3",
+    "semester": "S5",
+    "category": "summary",
+    "professor": "الأستاذ عربات منير",
+    "designer": "Ghost-_Shadow",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "6.3 MB",
+    "path": "pdfs/L3/S5/مقياس الدراسات المؤسسة لعلم الاجتماع¹,ملخص.pdf"
+  },
+  {
+    "id": "l3-s5-everyday-sociology-lectures",
+    "title": "محاضرات في مقياس سوسيولوجيا الحياة اليومية",
+    "module": "سوسيولوجيا الحياة اليومية",
+    "year": "L3",
+    "semester": "S5",
+    "category": "lecture",
+    "professor": "الأستاذ زهواني عمر",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "0.68 MB",
+    "path": "pdfs/L3/S5/مقياس سوسيولوجيا الحياة اليومية محاضرات.pdf"
+  },
+  {
+    "id": "l3-s5-social-psychology-lectures",
+    "title": "محاضرات في مقياس علم النفس الاجتماعي",
+    "module": "علم النفس الاجتماعي",
+    "year": "L3",
+    "semester": "S5",
+    "category": "lecture",
+    "professor": "الأستاذ هيشور محمد لمين",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "1.7 MB",
+    "path": "pdfs/L3/S5/مقياس علم النفس الإجتماعي محاضرات.pdf"
+  },
+  {
+    "id": "l3-s5-contemporary-theories-1-lectures",
+    "title": "محاضرات في مقياس النظريات السوسيولوجية المعاصرة",
+    "module": "النظريات السوسيولوجية المعاصرة",
+    "year": "L3",
+    "semester": "S5",
+    "category": "lecture",
+    "professor": "الأستاذ سعادة ياسين",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "1.4 MB",
+    "path": "pdfs/L3/S5/مقياس النظريات السوسيولوجية المعاصرة¹ محاضرات.pdf"
+  },
+  {
+    "id": "l3-s5-foundational-studies-1-lectures",
+    "title": "محاضرات في مقياس الدراسات المؤسسة لعلم الاجتماع \"1\"",
+    "module": "الدراسات المؤسسة لعلم الاجتماع \"1\"",
+    "year": "L3",
+    "semester": "S5",
+    "category": "lecture",
+    "professor": "الأستاذ عربات منير",
+    "designer": "Ghost-_Shadow",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "1.3 MB",
+    "path": "pdfs/L3/S5/مقياس الدراسات المؤسسة لعلم الاجتماع¹ محاضرات.pdf"
+  }
+]
