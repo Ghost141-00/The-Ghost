@@ -1,1 +1,55 @@
+[
+  {
+    "id": "l3-s5-study-group-01",
+    "title": "رزمانة دراسة الفوج 01",
+    "module": "جدول التوقيت الأسبوعي — الفوج 01",
+    "year": "L3",
+    "semester": "S5",
+    "category": "study",
+    "professor": "كلية العلوم الاجتماعية — قسم علم الاجتماع",
+    "designer": "Ghost-_Shadow",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "0.68 MB",
+    "path": "timetables/l3-s5/timetable_group_1_page-0001.jpg"
+  },
+  {
+    "id": "l3-s5-study-group-02",
+    "title": "رزمانة دراسة الفوج 02",
+    "module": "جدول التوقيت الأسبوعي — الفوج 02",
+    "year": "L3",
+    "semester": "S5",
+    "category": "study",
+    "professor": "كلية العلوم الاجتماعية — قسم علم الاجتماع",
+    "designer": "Ghost-_Shadow",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "0.68 MB",
+    "path": "timetables/l3-s5/timetable_group_2_page-0001.jpg"
+  },
+  {
+    "id": "l3-s5-study-group-03",
+    "title": "رزمانة دراسة الفوج 03",
+    "module": "جدول التوقيت الأسبوعي — الفوج 03",
+    "year": "L3",
+    "semester": "S5",
+    "category": "study",
+    "professor": "كلية العلوم الاجتماعية — قسم علم الاجتماع",
+    "designer": "Ghost-_Shadow",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "0.68 MB",
+    "path": "timetables/l3-s5/timetable_group_3_page-0001.jpg"
+  },
+  {
+    "id": "l3-s5-study-group-04",
+    "title": "رزمانة دراسة الفوج 04",
+    "module": "جدول التوقيت الأسبوعي — الفوج 04",
+    "year": "L3",
+    "semester": "S5",
+    "category": "study",
+    "professor": "كلية العلوم الاجتماعية — قسم علم الاجتماع",
+    "designer": "Ghost-_Shadow",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "0.68 MB",
+    "path": "timetables/l3-s5/timetable_group_4_page-0001.jpg"
+  }
+]
 
