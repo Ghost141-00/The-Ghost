@@ -10,5 +10,29 @@
     "academicYear": "2026 / 2027",
     "sizeLabel": "120 KB",
     "path": "exams/l3-s5/img_1_1797506928598.jpg"
+  },
+  {
+    "id": "l1-s1-exam-normal-2026-2027",
+    "title": "رزمانة الامتحانات العادية — السداسي الأول (L1)",
+    "module": "رزمانة الإمتحانات",
+    "year": "L1",
+    "semester": "S1",
+    "examType": "normal",
+    "professor": "جامعة ابن خلدون تيارت — قسم علم الاجتماع",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "119 KB",
+    "path": "exams/l1-s1/1798053511848.jpg"
+  },
+  {
+    "id": "l2-s3-exam-normal-2026-2027",
+    "title": "رزمانة الامتحانات العادية — السداسي الثالث (L2)",
+    "module": "رزمانة الإمتحانات",
+    "year": "L2",
+    "semester": "S3",
+    "examType": "normal",
+    "professor": "جامعة ابن خلدون تيارت — قسم علم الاجتماع",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "116 KB",
+    "path": "exams/l2-s3/exam_l2_s3.jpg"
   }
 ]
