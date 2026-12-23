@@ -99,5 +99,41 @@
     "academicYear": "2026 / 2027",
     "sizeLabel": "1.3 MB",
     "path": "pdfs/L3/S5/مقياس الدراسات المؤسسة لعلم الاجتماع¹ محاضرات.pdf"
+  },
+  {
+    "id": "l2-s3-socialization-lectures",
+    "title": "مطبوعة في مقياس التنشئة الاجتماعية",
+    "module": "التنشئة الاجتماعية",
+    "year": "L2",
+    "semester": "S3",
+    "category": "lecture",
+    "professor": "الأستاذ داود عمر",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "0.34 MB",
+    "path": "pdfs/L2/S3/socialization_l2_s3.pdf"
+  },
+  {
+    "id": "l2-s3-algerian-history-lectures",
+    "title": "محاضرات في مقياس التحليل السوسيولوجي لتاريخ الجزائر المعاصر",
+    "module": "التحليل السوسيولوجي لتاريخ الجزائر المعاصر",
+    "year": "L2",
+    "semester": "S3",
+    "category": "lecture",
+    "professor": "الأستاذ غمبازة جمال",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "0.33 MB",
+    "path": "pdfs/L2/S3/algerian_history_sociological_analysis_l2_s3.pdf"
+  },
+  {
+    "id": "l2-s3-modern-theories-lectures",
+    "title": "محاضرات في مقياس النظريات السوسيولوجية الحديثة",
+    "module": "النظريات السوسيولوجية الحديثة",
+    "year": "L2",
+    "semester": "S3",
+    "category": "lecture",
+    "professor": "الأستاذ سعادة ياسين",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "1.47 MB",
+    "path": "pdfs/L2/S3/modern_sociological_theories_l2_s3.pdf"
   }
 ]
