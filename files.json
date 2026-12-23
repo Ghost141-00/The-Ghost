@@ -135,5 +135,40 @@
     "academicYear": "2026 / 2027",
     "sizeLabel": "1.47 MB",
     "path": "pdfs/L2/S3/modern_sociological_theories_l2_s3.pdf"
+  },
+  {
+    "id": "l1-s1-intro-sociology-lectures",
+    "title": "محاضرات في مقياس مدخل إلى علم الاجتماع",
+    "module": "مدخل إلى علم الاجتماع",
+    "year": "L1",
+    "semester": "S1",
+    "category": "lecture",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "1.29 MB",
+    "path": "pdfs/L1/S1/intro_sociology_l1_s1.pdf"
+  },
+  {
+    "id": "l1-s1-intro-psychology-lectures",
+    "title": "محاضرات في مقياس مدخل إلى علم النفس",
+    "module": "مدخل إلى علم النفس",
+    "year": "L1",
+    "semester": "S1",
+    "category": "lecture",
+    "professor": "الأستاذة شاتي نجاة",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "2.48 MB",
+    "path": "pdfs/L1/S1/intro_psychology_l1_s1.pdf"
+  },
+  {
+    "id": "l1-s1-intro-philosophy-lectures",
+    "title": "محاضرات في مقياس مدخل إلى الفلسفة",
+    "module": "مدخل إلى الفلسفة",
+    "year": "L1",
+    "semester": "S1",
+    "category": "lecture",
+    "professor": "الأستاذ رمضاني حسين",
+    "academicYear": "2026 / 2027",
+    "sizeLabel": "0.40 MB",
+    "path": "pdfs/L1/S1/intro_philosophy_l1_s1.pdf"
   }
 ]
