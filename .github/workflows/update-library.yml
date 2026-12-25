@@ -1,0 +1,95 @@
+name: Auto-Update Library Indexes (PR Approval)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'pdfs/**'
+      - 'exams/**'
+      - 'study/**'
+      - 'models/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync new files into JSON indexes safely
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run index updater
+        run: |
+          python3 - << 'PYEOF'
+          import json, os, pathlib
+
+          MAP = [
+              ("pdfs", "files.json", "lecture"),
+              ("exams", "exams.json", "exam"),
+              ("study", "study.json", "study"),
+              ("models", "models.json", "models"),
+          ]
+          EXTS = {".pdf", ".jpg", ".jpeg", ".png", ".webp"}
+
+          for folder, json_file, kind in MAP:
+              if not os.path.isdir(folder):
+                  continue
+              data = []
+              if os.path.isfile(json_file):
+                  try:
+                      with open(json_file, "r", encoding="utf-8") as f:
+                          data = json.load(f)
+                  except Exception:
+                      data = []
+              if not isinstance(data, list):
+                  data = []
+
+              existing_paths = {item.get("path", "").replace("\\", "/") for item in data if isinstance(item, dict)}
+              changed = False
+
+              for p in sorted(pathlib.Path(folder).rglob("*")):
+                  if not p.is_file() or p.suffix.lower() not in EXTS:
+                      continue
+                  rel = p.as_posix()
+                  if rel in existing_paths:
+                      continue
+                  size_mb = p.stat().st_size / (1024 * 1024)
+                  size_label = f"{size_mb:.2f} MB" if size_mb >= 1 else f"{max(1, round(p.stat().st_size / 1024))} KB"
+                  entry = {
+                      "title": p.stem.replace("_", " ").replace("-", " "),
+                      "path": rel,
+                      "year": "L1",
+                      "semester": "S1",
+                      "sizeLabel": size_label,
+                  }
+                  if kind == "lecture":
+                      entry["category"] = "summary" if "ملخص" in rel else "lecture"
+                  elif kind == "exam":
+                      entry["examType"] = "rattrapage" if ("استدراك" in rel or "إستدراك" in rel or "rattrapage" in rel.lower()) else "normal"
+                  data.append(entry)
+                  changed = True
+
+              if changed:
+                  with open(json_file, "w", encoding="utf-8") as f:
+                      json.dump(data, f, ensure_ascii=False, indent=2)
+                  print(f"Updated {json_file} with new entries from {folder}/")
+          PYEOF
+
+      - name: Create Pull Request for owner approval
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "chore: sync new library files into JSON indexes"
+          branch: auto/sync-library-indexes
+          title: "تحديث تلقائي لفهارس المكتبة (بانتظار موافقتك)"
+          body: |
+            تم رصد ملفات جديدة داخل مجلدات المكتبة وتحديث ملفات JSON تلقائياً دون تعديل السجلات السابقة.
+            يرجى مراجعة المستوى (`year`) والسداسي (`semester`) ثم الضغط على **Merge** لاعتماد النشر على الموقع.
+          labels: auto-update
