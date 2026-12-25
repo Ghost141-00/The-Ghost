@@ -113,7 +113,7 @@
     "specialization": "جذع مشترك علوم اجتماعية",
     "semester": "S2",
     "sizeLabel": "354 KB",
-    "path": "models/major_intellectual_currents_l1_s1_m1.pdf",
+    "path": "models/major_intellectual_currents_l1_s2_m1.pdf",
     "academicYear": "2025 / 2026"
   },
   {
@@ -124,7 +124,7 @@
     "specialization": "جذع مشترك علوم اجتماعية",
     "semester": "S2",
     "sizeLabel": "199 KB",
-    "path": "models/major_intellectual_currents_l1_s1_m2.pdf"
+    "path": "models/major_intellectual_currents_l1_s2_m2.pdf"
   },
   {
     "id": "l1-s2-major-currents",
@@ -259,9 +259,9 @@
     "title": "نموذج امتحان — التغيّر الاجتماعي (السداسي الثالث)",
     "year": "L2",
     "specialization": "علم الاجتماع",
-    "semester": "S3",
+    "semester": "S4",
     "sizeLabel": "338 KB",
-    "path": "models/social_change_l2_s3.pdf",
+    "path": "models/social_change_l2_s4.pdf",
     "academicYear": "2023 / 2024"
   },
   {
@@ -285,16 +285,6 @@
     "sizeLabel": "380 KB",
     "path": "models/drugs_and_society_l2_s3.pdf",
     "academicYear": "2026 / 2027"
-  },
-  {
-    "id": "l2-s3-social-problems",
-    "module": "المشكلات الاجتماعية",
-    "title": "نموذج امتحان — المشكلات الاجتماعية (السداسي الثالث)",
-    "year": "L2",
-    "specialization": "علم الاجتماع",
-    "semester": "S3",
-    "sizeLabel": "542 KB",
-    "path": "models/social_problems_l2_s3.pdf"
   },
   {
     "id": "l2-s3-fields-sociology",
@@ -379,7 +369,7 @@
     "specialization": "علم الاجتماع",
     "semester": "S4",
     "sizeLabel": "617 KB",
-    "path": "models/current_international_issues_l2_s3.pdf"
+    "path": "models/current_international_issues_l2_s4.pdf"
   },
   {
     "id": "l2-s4-intro-communication",
@@ -400,16 +390,6 @@
     "semester": "S5",
     "sizeLabel": "412 KB",
     "path": "models/environment_sustainable_dev_l3_s6.pdf"
-  },
-  {
-    "id": "l3-s5-governance-ethics",
-    "module": "الحوكمة وأخلاقيات المهنة",
-    "title": "نموذج امتحان — الحوكمة وأخلاقيات المهنة (السداسي الخامس)",
-    "year": "L3",
-    "specialization": "علم الاجتماع العام",
-    "semester": "S5",
-    "sizeLabel": "311 KB",
-    "path": "models/governance_ethics_l3_s5.pdf"
   },
   {
     "id": "l3-s5-founding-studies",
