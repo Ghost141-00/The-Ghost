@@ -1,4 +1,4 @@
-name: Auto-Update Library Indexes (PR Approval)
+name: Auto-Update Library Indexes (Direct Commit)
 
 on:
   push:
@@ -12,7 +12,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   sync-json:
@@ -21,15 +20,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Sync new files into JSON indexes safely
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Run index updater
+      - name: Sync new files into JSON indexes
         run: |
           python3 - << 'PYEOF'
-          import json, os, pathlib
+          import json, os, pathlib, re
 
           MAP = [
               ("pdfs", "files.json", "lecture"),
@@ -38,6 +37,13 @@ jobs:
               ("models", "models.json", "models"),
           ]
           EXTS = {".pdf", ".jpg", ".jpeg", ".png", ".webp"}
+
+          def guess_year_sem(rel):
+              u = rel.upper()
+              y = "L3" if re.search(r'(^|[/_\-\s])L3([/_\-\s]|$)', u) else ("L2" if re.search(r'(^|[/_\-\s])L2([/_\-\s]|$)', u) else "L1")
+              m = re.search(r'(^|[/_\-\s])(S[1-6])([/_\-\s]|$)', u)
+              s = m.group(2) if m else ("S5" if y == "L3" else ("S3" if y == "L2" else "S1"))
+              return y, s
 
           for folder, json_file, kind in MAP:
               if not os.path.isdir(folder):
@@ -63,11 +69,12 @@ jobs:
                       continue
                   size_mb = p.stat().st_size / (1024 * 1024)
                   size_label = f"{size_mb:.2f} MB" if size_mb >= 1 else f"{max(1, round(p.stat().st_size / 1024))} KB"
+                  year, sem = guess_year_sem(rel)
                   entry = {
                       "title": p.stem.replace("_", " ").replace("-", " "),
                       "path": rel,
-                      "year": "L1",
-                      "semester": "S1",
+                      "year": year,
+                      "semester": sem,
                       "sizeLabel": size_label,
                   }
                   if kind == "lecture":
@@ -80,16 +87,15 @@ jobs:
               if changed:
                   with open(json_file, "w", encoding="utf-8") as f:
                       json.dump(data, f, ensure_ascii=False, indent=2)
-                  print(f"Updated {json_file} with new entries from {folder}/")
+                  print(f"Updated {json_file}")
           PYEOF
 
-      - name: Create Pull Request for owner approval
-        uses: peter-evans/create-pull-request@v6
-        with:
-          commit-message: "chore: sync new library files into JSON indexes"
-          branch: auto/sync-library-indexes
-          title: "تحديث تلقائي لفهارس المكتبة (بانتظار موافقتك)"
-          body: |
-            تم رصد ملفات جديدة داخل مجلدات المكتبة وتحديث ملفات JSON تلقائياً دون تعديل السجلات السابقة.
-            يرجى مراجعة المستوى (`year`) والسداسي (`semester`) ثم الضغط على **Merge** لاعتماد النشر على الموقع.
-          labels: auto-update
+      - name: Commit updated JSON indexes directly to main
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add files.json exams.json study.json models.json 2>/dev/null || true
+            git commit -m "chore: auto-sync library indexes [skip ci]"
+            git push
+          fi
