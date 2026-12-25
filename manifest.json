@@ -1,0 +1,27 @@
+{
+  "name": "The Ghost — مكتبة علم الاجتماع",
+  "short_name": "The Ghost",
+  "description": "المكتبة الرقمية المجانية والدائمة لطلبة قسم علم الاجتماع — جامعة ابن خلدون تيارت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#06090F",
+  "theme_color": "#06090F",
+  "icons": [
+    {
+      "src": "the_ghost_logo.jpg?v=2",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "the_ghost_logo.jpg?v=2",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

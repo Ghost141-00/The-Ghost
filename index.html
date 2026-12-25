@@ -43,7 +43,12 @@
     "description": "المكتبة الرقمية الدائمة لطلبة علم الاجتماع بجامعة ابن خلدون - تيارت لتحميل المحاضرات والملخصات بصيغة PDF."
   }
   </script>
-  <link rel="icon" type="image/jpeg" href="assets/favicon.jpg" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="The Ghost" />
+  <link rel="icon" type="image/jpeg" href="the_ghost_logo.jpg?v=2" />
   <link rel="apple-touch-icon" href="https://ghost141-00.github.io/The-Ghost/the_ghost_logo.jpg?v=2" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -329,26 +334,6 @@
       mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
       pointer-events: none;
     }
-    .gate-particles {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .gate-particle {
-      position: absolute;
-      bottom: -12px;
-      border-radius: 9999px;
-      background: rgba(229, 201, 133, 0.55);
-      box-shadow: 0 0 8px rgba(168, 85, 247, 0.55);
-      animation: gateFloat linear infinite;
-    }
-    @keyframes gateFloat {
-      0% { transform: translateY(0) translateX(0); opacity: 0; }
-      18% { opacity: 0.85; }
-      82% { opacity: 0.5; }
-      100% { transform: translateY(-110vh) translateX(24px); opacity: 0; }
-    }
     .gate-card {
       background: linear-gradient(180deg, rgba(13, 27, 42, 0.95) 0%, rgba(7, 13, 22, 0.98) 100%);
       border: 1px solid rgba(212, 180, 106, 0.35);
@@ -446,11 +431,6 @@
       border-radius: 1.32rem;
       overflow: hidden;
       background: #0B0B14;
-    }
-    .ghost-logo-nav {
-      border-color: rgba(192, 132, 252, 0.9) !important;
-      animation: logoGlowPulse 3.0s ease-in-out infinite;
-      transform: none !important;
     }
 
     /* === Distinct Emerald/Teal Exam Portal Theme & Motion === */
@@ -1349,8 +1329,148 @@
       }
       .hero-samurai-banner-img { transition: none !important; }
     }
-    </style>
-  <meta name="theme-color" content="#06090F">
+  
+    /* === Android 17 / MagicOS 11 Adaptive Liquid Glass System (Battery & GPU Friendly) === */
+    :root {
+      --glass-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(16, 26, 44, 0.56) 52%, rgba(9, 15, 26, 0.72) 100%);
+      --glass-surface-strong: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(12, 21, 36, 0.78) 60%, rgba(7, 12, 22, 0.88) 100%);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-border-soft: rgba(255, 255, 255, 0.13);
+      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 1px 0 0 rgba(255, 255, 255, 0.10), inset 0 -1px 0 rgba(0, 0, 0, 0.24);
+      --glass-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.55), 0 2px 10px rgba(0, 0, 0, 0.25);
+      --glass-nav-bg: rgba(10, 16, 28, 0.62);
+      --glass-drawer-text: #F8FAFC;
+    }
+    html.light-theme {
+      --glass-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(252, 249, 242, 0.58) 55%, rgba(244, 238, 226, 0.66) 100%);
+      --glass-surface-strong: linear-gradient(155deg, rgba(255, 255, 255, 0.90) 0%, rgba(250, 246, 238, 0.76) 65%, rgba(244, 238, 226, 0.84) 100%);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-border-soft: rgba(180, 134, 52, 0.22);
+      --glass-specular: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 1px 0 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(180, 134, 52, 0.14);
+      --glass-shadow: 0 16px 38px -12px rgba(15, 23, 42, 0.16), 0 2px 10px rgba(15, 23, 42, 0.06);
+      --glass-nav-bg: rgba(255, 252, 246, 0.72);
+      --glass-drawer-text: #0F172A;
+    }
+    .drawer-brand-name {
+      color: var(--glass-drawer-text) !important;
+    }
+
+    /* Skip painting below-the-fold sections until scrolled into view */
+    main > section.slide-band {
+      content-visibility: auto;
+      contain-intrinsic-size: 540px;
+    }
+
+    /* Liquid Glass Floating Top Bar */
+    nav {
+      background: var(--glass-nav-bg) !important;
+      border-bottom: 1px solid var(--glass-border-soft) !important;
+      box-shadow: var(--glass-specular), 0 8px 26px rgba(0, 0, 0, 0.18) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(145%);
+      backdrop-filter: blur(14px) saturate(145%);
+    }
+
+    /* Liquid Glass Drawer, Entry Gate Card, Portal Shell & Toast */
+    #navDrawer {
+      background: var(--glass-surface-strong) !important;
+      border-left: 1px solid var(--glass-border) !important;
+      box-shadow: var(--glass-specular), -18px 0 44px rgba(0, 0, 0, 0.32) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      backdrop-filter: blur(16px) saturate(150%);
+    }
+    .gate-card {
+      background: var(--glass-surface-strong) !important;
+      border: 1px solid rgba(255, 255, 255, 0.24) !important;
+      box-shadow: var(--glass-specular), 0 24px 60px rgba(0, 0, 0, 0.52) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(145%);
+      backdrop-filter: blur(14px) saturate(145%);
+    }
+    #portalShell {
+      background: var(--glass-surface-strong) !important;
+      border: 1px solid var(--glass-border) !important;
+      box-shadow: var(--glass-specular), var(--glass-shadow) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      backdrop-filter: blur(14px) saturate(140%);
+    }
+    #toast {
+      background: var(--glass-surface-strong) !important;
+      border: 1px solid var(--glass-border) !important;
+      box-shadow: var(--glass-specular), 0 12px 30px rgba(0, 0, 0, 0.35) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      backdrop-filter: blur(12px) saturate(140%);
+    }
+
+    /* Liquid Glass Cards, Slides, Quick Buttons & Share Tiles */
+    .ghost-card {
+      background: var(--glass-surface) !important;
+      border: 1px solid var(--glass-border-soft) !important;
+      box-shadow: var(--glass-specular), var(--glass-shadow) !important;
+      -webkit-backdrop-filter: blur(10px) saturate(130%);
+      backdrop-filter: blur(10px) saturate(130%);
+    }
+    .glow-frame::after,
+    .glow-frame.tilt-3d::after {
+      background: var(--glass-surface) !important;
+      box-shadow: var(--glass-specular);
+    }
+    html.light-theme .glow-frame::after,
+    html.light-theme .glow-frame.tilt-3d::after {
+      background: var(--glass-surface) !important;
+      box-shadow: var(--glass-specular);
+    }
+    .glow-frame::before {
+      opacity: 0.56;
+    }
+    .share-logo-btn {
+      background: var(--glass-surface) !important;
+      border: 1px solid var(--glass-border-soft) !important;
+      box-shadow: var(--glass-specular), 0 10px 24px -10px rgba(0, 0, 0, 0.32) !important;
+    }
+    #navDrawer .drawer-link {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    #contact .bg-white\/5,
+    #notice .bg-white\/5 {
+      box-shadow: var(--glass-specular);
+    }
+    footer {
+      background: var(--glass-nav-bg) !important;
+      border-top: 1px solid var(--glass-border-soft) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    /* Keep Android / low-end touch devices silky 60fps: skip costly per-card blur while keeping full frosted glass shading */
+    @media (hover: none), (pointer: coarse) {
+      .ghost-card,
+      #portalShell {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+      }
+      .glow-frame::before {
+        animation: none !important;
+        opacity: 0.42;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      nav, #navDrawer, .gate-card, #portalShell, #toast, .ghost-card {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+      }
+    }
+    html.light-theme #professorsSearch {
+      background: rgba(255, 253, 249, 0.85) !important;
+      color: #0F172A !important;
+      border-color: rgba(14, 116, 144, 0.35) !important;
+    }
+    html.light-theme #professorsSlide .text-white { color: #0F172A !important; }
+    html.light-theme #professorsSlide .text-slate-200,
+    html.light-theme #professorsSlide .text-slate-300 { color: #334155 !important; }
+    html.light-theme #professorsSlide .bg-white\/10 {
+      background: rgba(15, 23, 42, 0.08) !important;
+      color: #0F172A !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+    }
+  </style>
   <link rel="preload" as="image" href="assets/banner-dark.webp" type="image/webp" fetchpriority="high">
 </head>
 <body class="flex flex-col min-h-screen">
@@ -1378,7 +1498,6 @@
     <div class="gate-vignette"></div>
     <div class="gate-sweep"></div>
     <div class="gate-scanline"></div>
-    <div class="gate-particles" id="gateParticles"></div>
 
     <div class="relative z-10 min-h-screen flex items-center justify-center px-4 py-8">
       <div id="gateCard" class="gate-card w-full max-w-xl rounded-3xl px-6 sm:px-9 py-8 sm:py-10 text-center">
@@ -1456,7 +1575,7 @@
         </div>
 
         <div class="text-xs sm:text-sm font-bold tracking-widest text-[#E5C985]/90" dir="ltr">
-          Powerd by : <span class="text-white">Ghost-_Shadow</span>
+          Powered by : <span class="text-white">Ghost-_Shadow</span>
         </div>
       </div>
     </div>
@@ -1528,12 +1647,13 @@
       <button type="button" data-open-portal="exam" class="drawer-link text-right px-4 py-3 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/45 border border-emerald-400/25 text-emerald-100 transition cursor-pointer">رزمانة سير الإمتحانات</button>
       <button type="button" data-open-portal="study" class="drawer-link text-right px-4 py-3 rounded-xl bg-indigo-950/45 hover:bg-indigo-900/50 border border-indigo-400/30 text-indigo-100 transition cursor-pointer">رزمانة سير الدراسة</button>
       <button type="button" data-open-portal="models" class="drawer-link text-right px-4 py-3 rounded-xl bg-pink-950/45 hover:bg-pink-900/50 border border-pink-400/30 text-pink-100 transition cursor-pointer">نماذج الإمتحانات</button>
+      <a href="#professorsSlide" class="drawer-link px-4 py-3 rounded-xl bg-cyan-950/45 hover:bg-cyan-900/50 border border-cyan-400/30 text-cyan-100 transition">بريد أساتذة علم الاجتماع</a>
       <a href="#shareSlide" class="drawer-link px-4 py-3 rounded-xl bg-purple-950/45 hover:bg-purple-900/50 border border-purple-400/30 text-purple-100 transition">رابط الموقع (QR ومشاركة)</a>
       <a href="#goal" class="drawer-link px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition">ما غايتنا ؟</a>
       <a href="#contact" class="drawer-link px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition">تواصل معنا</a>
     </div>
     <div class="p-4 border-t border-white/10 text-center text-xs text-[#E5C985]" dir="ltr">
-      Powerd by : <span class="text-white font-bold">Ghost-_Shadow</span>
+      Powered by : <span class="drawer-brand-name font-bold">Ghost-_Shadow</span>
     </div>
   </aside>
 
@@ -1579,7 +1699,7 @@
         </div>
 
         <p class="text-sm sm:text-base text-slate-200 font-semibold mt-4 max-w-3xl leading-relaxed">
-          مكتبة الرقمية خاص لتخصص علم الاجتماع لجميع المستويات و التخصصات -جامعة إبن خلدون -تيارت-
+          المكتبة الرقمية الخاصة بتخصص علم الاجتماع لجميع المستويات والتخصصات — جامعة ابن خلدون - تيارت
         </p>
 
         <!-- Quick Cinematic Smooth-Scroll Buttons (Balanced Pyramid Layout) -->
@@ -1590,9 +1710,10 @@
             <button type="button" data-smooth-target="examsSlide" class="glow-frame glow-emerald px-4 py-3 rounded-xl text-emerald-100 font-extrabold text-xs sm:text-sm transition hover:scale-[1.03] active:scale-[0.98] cursor-pointer shadow-lg"><span class="relative z-10">رزمانة الإمتحانات</span></button>
             <button type="button" data-smooth-target="studySlide" class="glow-frame glow-indigo px-4 py-3 rounded-xl text-indigo-100 font-extrabold text-xs sm:text-sm transition hover:scale-[1.03] active:scale-[0.98] cursor-pointer shadow-lg"><span class="relative z-10">رزمانة الدراسة</span></button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-lg mx-auto">
-            <button type="button" data-smooth-target="modelsSlide" class="glow-frame glow-models px-6 py-3 rounded-xl text-pink-100 font-extrabold text-xs sm:text-sm transition hover:scale-[1.03] active:scale-[0.98] cursor-pointer shadow-lg"><span class="relative z-10">نماذج الإمتحانات</span></button>
-            <button type="button" data-smooth-target="shareSlide" class="glow-frame glow-purple px-6 py-3 rounded-xl text-purple-100 font-extrabold text-xs sm:text-sm transition hover:scale-[1.03] active:scale-[0.98] cursor-pointer shadow-lg"><span class="relative z-10">رابط الموقع</span></button>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 max-w-2xl mx-auto">
+            <button type="button" data-smooth-target="modelsSlide" class="glow-frame glow-models px-5 py-3 rounded-xl text-pink-100 font-extrabold text-xs sm:text-sm transition hover:scale-[1.03] active:scale-[0.98] cursor-pointer shadow-lg"><span class="relative z-10">نماذج الإمتحانات</span></button>
+            <button type="button" data-smooth-target="professorsSlide" class="glow-frame glow-emerald px-5 py-3 rounded-xl text-cyan-100 font-extrabold text-xs sm:text-sm transition hover:scale-[1.03] active:scale-[0.98] cursor-pointer shadow-lg"><span class="relative z-10">بريد الأساتذة</span></button>
+            <button type="button" data-smooth-target="shareSlide" class="glow-frame glow-purple px-5 py-3 rounded-xl text-purple-100 font-extrabold text-xs sm:text-sm transition hover:scale-[1.03] active:scale-[0.98] cursor-pointer shadow-lg"><span class="relative z-10">رابط الموقع</span></button>
           </div>
         </div>
       </div>
@@ -1744,6 +1865,31 @@
       </div>
     </section>
 
+    <!-- SLIDE 5.5: بريد الكتروني الخاص بأساتذة قسم علم الاجتماع (professors.json) -->
+    <section id="professorsSlide" class="slide-band slide-exams py-14 sm:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal tilt-stage">
+        <div class="text-center mb-8">
+          <div class="text-[11px] font-extrabold tracking-widest text-cyan-300 uppercase mb-1">FACULTY DIRECTORY • EMAILS</div>
+          <h2 class="text-2xl sm:text-4xl font-black text-white">بريد أساتذة قسم علم الاجتماع</h2>
+          <div class="h-[3px] w-16 rounded-full mx-auto mt-2.5" style="background:linear-gradient(90deg,#22D3EE,#10B981);"></div>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2">ابحث باسم الأستاذ أو المقياس لنسخ بريده الإلكتروني أو مراسلته مباشرة</p>
+        </div>
+
+        <div class="ghost-card glow-frame glow-emerald rounded-3xl p-5 sm:p-8 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <input id="professorsSearch" type="search" placeholder="ابحث باسم الأستاذ أو المقياس..."
+              class="w-full sm:w-80 px-4 py-2.5 rounded-xl bg-[#050910]/75 border border-cyan-400/35 text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:border-cyan-300 text-right" />
+            <span id="professorsCountBadge" class="self-start sm:self-auto px-4 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-extrabold">قريباً</span>
+          </div>
+
+          <div id="professorsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <div id="professorsEmpty" class="rounded-2xl p-7 text-center border border-white/10 bg-white/5 text-slate-300 text-sm leading-relaxed">
+            لم تُضَف قائمة بريد أساتذة القسم بعد. ستظهر البطاقات هنا تلقائياً فور تعبئة ملف <code class="text-cyan-300" dir="ltr">professors.json</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SLIDE 6: رابط الموقع (QR + Copy + Interactive Share Logos) -->
     <section id="shareSlide" class="slide-band slide-share py-14 sm:py-20">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal tilt-stage">
@@ -1839,10 +1985,10 @@
           </div>
           <div class="p-5 sm:p-7 text-center space-y-4">
             <p class="text-sm sm:text-base text-slate-200 leading-loose max-w-4xl mx-auto font-semibold">
-              تم إنشاء موقع الخاص لطلبة قسم علم الاجتماع  جميع المستويات بشتى تخصصاتها قصد تسهيل عملية تحميل المحاضرات/ الملخصات بجودة عالية خالية من مشاكل المتعلقة بنفاد صلاحية الرابط بعد مدة التي تتجاوز ثلاثة (3) أشهر أو تكون مرفوعة على منصة Google Drive التي قد لا تعمل رابط PDF لمقياس ما ، مع توفر خدمات اخرى لتقريبها في فضاء علمي شامل وجاهز للتحميل.
+              تم إنشاء هذا الموقع الخاص لطلبة قسم علم الاجتماع بجميع المستويات والتخصصات قصد تسهيل عملية تحميل المحاضرات والملخصات بجودة عالية، خالية من المشاكل المتعلقة بنفاد صلاحية الروابط بعد تجاوز ثلاثة (3) أشهر أو بروابط Google Drive التي قد يتعطل فيها ملف PDF لمقياس ما، مع توفير خدمات أخرى تجمعها في فضاء علمي شامل وجاهز للتحميل.
             </p>
             <div class="pt-2 space-y-2">
-              <div class="text-base sm:text-lg font-extrabold text-[#E5C985]">🌼 وما توفيقي  إلا على  الله 🌼</div>
+              <div class="text-base sm:text-lg font-extrabold text-[#E5C985]">🌼 وما توفيقي إلا بالله 🌼</div>
               <div class="text-sm sm:text-base font-bold text-slate-200">🌹بالتوفيق لطلبتنا الأعزاء🌹</div>
             </div>
           </div>
@@ -1855,17 +2001,17 @@
           </div>
           <div class="p-5 sm:p-7 space-y-4 text-right max-w-4xl mx-auto">
             <p class="text-sm sm:text-base text-slate-100 font-bold leading-relaxed">
-              - تم إنشاء الموقع من عمل شخصي ( طرف الثالث / <span dir="ltr" class="text-rose-200">Ghost-_Shadow</span> ) تحت إسم <strong dir="ltr" class="text-[#E5C985]">THE GHOST</strong>
+              - تم إنشاء الموقع كعمل شخصي (الطرف الثالث / <span dir="ltr" class="text-rose-200">Ghost-_Shadow</span> ) تحت إسم <strong dir="ltr" class="text-[#E5C985]">THE GHOST</strong>
             </p>
             <div class="space-y-3 text-sm sm:text-base text-slate-200 font-semibold leading-relaxed pt-1">
               <div class="p-3.5 rounded-xl bg-white/5 border border-rose-400/20">
-                1/ عدم إضافة أي طريقة أثناء عملية تسجيل إلى الموقع ( <span dir="ltr">Google / Meta AI</span> وغيرها ... ) .
+                1/ عدم إضافة أي طريقة تسجيل دخول إلى الموقع ( <span dir="ltr">Google / Meta AI</span> وغيرها ... ) .
               </div>
               <div class="p-3.5 rounded-xl bg-white/5 border border-rose-400/20">
                 2/ الدخول إلى الموقع يكون فقط من خلال إدخال تاريخ ميلادك أو تاريخ اليوم .
               </div>
               <div class="p-3.5 rounded-xl bg-white/5 border border-rose-400/20">
-                3/ الموقع لا يحتوي على خاصية جمع معلومات الشخصية أو ملفات تعريف الإرتباط ( <span dir="ltr">Cookies</span> ) .
+                3/ الموقع لا يحتوي على خاصية جمع معلومات الشخصية أو ملفات تعريف الارتباط ( <span dir="ltr">Cookies</span> ) .
               </div>
             </div>
           </div>
@@ -1999,7 +2145,7 @@
 
   <footer class="bg-[#05080F] text-slate-300 border-t border-[#D4B46A]/35 py-7 px-4 text-center space-y-2">
     <p class="text-xs sm:text-sm font-semibold leading-relaxed">
-      <strong class="text-[#E5C985]" dir="ltr">The Ghost</strong> •جميع الحقوق  ومصادر المعلومات منشورة من قبل الأساتذة جامعة ابن خلدون -تيارت-
+      <strong class="text-[#E5C985]" dir="ltr">The Ghost</strong> • جميع الحقوق ومصادر المعلومات منشورة من قبل أساتذة جامعة ابن خلدون - تيارت
     </p>
     <div class="text-xs sm:text-sm text-[#E5C985] font-bold">
       <div>الموسم الجامعي</div>
@@ -2051,7 +2197,7 @@
     ];
     const SEM_LABELS = { S1:'السداسي الأول', S2:'السداسي الثاني', S3:'السداسي الثالث', S4:'السداسي الرابع', S5:'السداسي الخامس', S6:'السداسي السادس' };
 
-    let files = [], exams = [], study = [], models = [];
+    let files = [], exams = [], study = [], models = [], professors = [];
     let portal = { cat: 'lecture', year: null, spec: null, sem: null, examType: null, q: '' };
     const DEFAULT_SPECS = {
       L1: ['جذع مشترك علوم اجتماعية'],
@@ -2178,8 +2324,9 @@
       const openLabel = isImg ? 'مشاهدة وتكبير' : 'فتح PDF';
       const animCls = isExam ? 'pop-exam-3d' : 'pop-3d';
       const accentText = isExam ? 'text-emerald-300' : (isModels ? 'text-pink-300' : 'text-[#E5C985]');
-      const thumb = ((isExam || isModels) && isImg)
-        ? `<div class="mb-3 rounded-xl overflow-hidden border ${isModels ? 'border-pink-400/30' : 'border-emerald-400/30'} bg-black/40 h-36"><img src="${url}" alt="${escapeHtml(f.title)}" class="w-full h-full object-cover" loading="lazy" /></div>`
+      const thumbBorder = isModels ? 'border-pink-400/30' : (isStudy ? 'border-indigo-400/30' : 'border-emerald-400/30');
+      const thumb = ((isExam || isModels || isStudy) && isImg)
+        ? `<div class="mb-3 rounded-xl overflow-hidden border ${thumbBorder} bg-black/30 h-36"><img src="${url}" alt="${escapeHtml(f.title)}" class="w-full h-full object-cover" loading="lazy" decoding="async" /></div>`
         : '';
       return `<article class="tilt-3d ghost-card glow-frame ${isExam ? 'glow-emerald' : (isModels ? 'glow-models' : (isStudy ? 'glow-indigo' : (isSum ? 'glow-gold' : 'glow-blue')))} rounded-2xl p-5 flex flex-col ${animCls} ${isExam ? 'border-emerald-400/30' : ''}">
         ${thumb}
@@ -2240,6 +2387,7 @@
       imgModal.classList.remove('hidden');
     }
     document.getElementById('closeImgViewer').onclick = () => { imgModal.classList.add('hidden'); imgEl.src = ''; };
+    imgModal.addEventListener('click', (e) => { if (e.target === imgModal || e.target === imgStage) { imgModal.classList.add('hidden'); imgEl.src = ''; } });
     document.getElementById('zoomInBtn').onclick = () => { zoomScale += 0.35; applyZoom(); };
     document.getElementById('zoomOutBtn').onclick = () => { zoomScale -= 0.35; if (zoomScale <= 1) { panX = 0; panY = 0; } applyZoom(); };
     document.getElementById('zoomResetBtn').onclick = () => { zoomScale = 1; panX = 0; panY = 0; applyZoom(); };
@@ -2570,6 +2718,12 @@
         models = mdRes.ok ? await mdRes.json() : [];
       } catch { models = []; }
 
+      try {
+        const prRes = await fetch('professors.json', { cache:'no-cache' });
+        professors = prRes.ok ? await prRes.json() : [];
+      } catch { professors = []; }
+      renderProfessors();
+
       const lecCnt = files.filter(f => detectCategory(f) === 'lecture').length;
       const sumCnt = files.filter(f => detectCategory(f) === 'summary').length;
       document.getElementById('lecturesTotalBadge').textContent = lecCnt + ' ملف متاح';
@@ -2587,10 +2741,12 @@
       if (mdBadge) mdBadge.textContent = (Array.isArray(models) && models.length) ? (models.length + ' ملف متاح') : 'قريباً';
     }
 
+    const pdfModalEl = document.getElementById('pdfModal');
     document.getElementById('closePdf').onclick = () => {
-      document.getElementById('pdfModal').classList.add('hidden');
+      pdfModalEl.classList.add('hidden');
       document.getElementById('pdfFrame').src = '';
     };
+    pdfModalEl.addEventListener('click', (e) => { if (e.target === pdfModalEl) { pdfModalEl.classList.add('hidden'); document.getElementById('pdfFrame').src = ''; } });
     document.getElementById('copyEmailBtn').onclick = () => copyText('ghostsimon2130@gmail.com', 'تم نسخ البريد: ghostsimon2130@gmail.com');
     document.getElementById('copySiteBtn').onclick = () => copyText(SITE_URL, 'تم نسخ رابط الموقع بنجاح ✓');
 
@@ -2745,9 +2901,10 @@
       // Live cinematic background canvas (volumetric beams, drifting fog, rising embers, touch/mouse parallax)
       const canvas = document.getElementById('gateCanvas');
       let rafId = null;
-      if (canvas && canvas.getContext) {
+      if (canvas && canvas.getContext && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const ctx = canvas.getContext('2d');
-        let w = 0, h = 0, t = 0;
+        const isSmallScreen = window.innerWidth < 640;
+        let w = 0, h = 0, t = 0, paused = false;
         let pointerX = 0, pointerY = 0;
 
         const resize = () => {
@@ -2755,74 +2912,46 @@
           h = canvas.height = window.innerHeight;
         };
         resize();
-        window.addEventListener('resize', resize);
+        window.addEventListener('resize', resize, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+          paused = document.hidden;
+          if (!paused && gate.style.display !== 'none' && !rafId) {
+            rafId = requestAnimationFrame(renderFrame);
+          }
+        });
 
         const updatePointer = (x, y) => {
           pointerX = (x / Math.max(w, 1) - 0.5) * 2;
           pointerY = (y / Math.max(h, 1) - 0.5) * 2;
         };
         window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
-        window.addEventListener('touchmove', (e) => {
-          if (e.touches && e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
 
-        // Fog blobs moving in slow parallax
-        const fogs = Array.from({ length: 7 }, (_, i) => ({
+        const fogs = Array.from({ length: isSmallScreen ? 3 : 4 }, (_, i) => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.max(w, h) * (0.24 + Math.random() * 0.22),
-          vx: (i % 2 === 0 ? 1 : -1) * (0.18 + Math.random() * 0.28),
-          vy: (Math.random() - 0.5) * 0.14,
-          hue: i % 3 === 0 ? '139, 92, 246' : (i % 3 === 1 ? '184, 150, 76' : '30, 58, 95'),
-          alpha: 0.08 + Math.random() * 0.07
+          r: Math.max(w, h) * (0.28 + Math.random() * 0.16),
+          vx: (i % 2 === 0 ? 1 : -1) * (0.15 + Math.random() * 0.2),
+          vy: (Math.random() - 0.5) * 0.12,
+          hue: i % 2 === 0 ? '139, 92, 246' : '184, 150, 76',
+          alpha: 0.08 + Math.random() * 0.05
         }));
 
-        // Rising embers / atmospheric ash
-        const embers = Array.from({ length: 42 }, () => ({
+        const embers = Array.from({ length: isSmallScreen ? 14 : 24 }, () => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          size: 0.9 + Math.random() * 2.4,
-          speedY: 0.35 + Math.random() * 0.95,
-          swayAmp: 0.4 + Math.random() * 1.1,
-          swayFreq: 0.008 + Math.random() * 0.015,
+          size: 1 + Math.random() * 2,
+          speedY: 0.35 + Math.random() * 0.75,
+          swayAmp: 0.4 + Math.random() * 0.9,
           phase: Math.random() * Math.PI * 2,
-          color: Math.random() > 0.38 ? '229, 201, 133' : '168, 85, 247',
-          alpha: 0.3 + Math.random() * 0.65
+          color: Math.random() > 0.4 ? '229, 201, 133' : '168, 85, 247',
+          alpha: 0.3 + Math.random() * 0.55
         }));
-
-        // Subtle sweeping light beams
-        const drawBeam = (angleBase, speed, width, colorRgba, originX, originY) => {
-          const angle = angleBase + Math.sin(t * speed) * 0.22 + pointerX * 0.06;
-          ctx.save();
-          ctx.translate(originX, originY);
-          ctx.rotate(angle);
-          const len = Math.max(w, h) * 1.6;
-          const grad = ctx.createLinearGradient(0, 0, 0, len);
-          grad.addColorStop(0, colorRgba);
-          grad.addColorStop(0.55, colorRgba.replace(/[\d.]+\)$/, '0.03)'));
-          grad.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.moveTo(-width * 0.25, 0);
-          ctx.lineTo(width * 0.25, 0);
-          ctx.lineTo(width, len);
-          ctx.lineTo(-width, len);
-          ctx.closePath();
-          ctx.fill();
-          ctx.restore();
-        };
 
         const renderFrame = () => {
-          if (gate.style.display === 'none') return;
+          if (gate.style.display === 'none' || paused) { rafId = null; return; }
           t += 0.012;
           ctx.clearRect(0, 0, w, h);
 
-          // 1. Slow volumetric light shafts from above
-          drawBeam(-0.42, 0.55, Math.min(w * 0.38, 340), 'rgba(168, 85, 247, 0.12)', w * 0.22, -40);
-          drawBeam(0.36, 0.42, Math.min(w * 0.34, 300), 'rgba(212, 180, 106, 0.10)', w * 0.78, -40);
-          drawBeam(-0.08, 0.31, Math.min(w * 0.26, 220), 'rgba(124, 58, 237, 0.09)', w * 0.50, -60);
-
-          // 2. Drifting parallax mist clouds
           for (const f of fogs) {
             f.x += f.vx;
             f.y += f.vy;
@@ -2830,9 +2959,8 @@
             if (f.x + f.r < 0) f.x = w + f.r;
             if (f.y - f.r > h) f.y = -f.r;
             if (f.y + f.r < 0) f.y = h + f.r;
-
-            const px = f.x + pointerX * 18;
-            const py = f.y + pointerY * 14;
+            const px = f.x + pointerX * 14;
+            const py = f.y + pointerY * 10;
             const g = ctx.createRadialGradient(px, py, 0, px, py, f.r);
             g.addColorStop(0, `rgba(${f.hue}, ${f.alpha})`);
             g.addColorStop(1, `rgba(${f.hue}, 0)`);
@@ -2842,25 +2970,22 @@
             ctx.fill();
           }
 
-          // 3. Rising glowing embers / dust particles
           for (const e of embers) {
             e.y -= e.speedY;
-            e.x += Math.sin(t * 2.2 + e.phase) * e.swayAmp * 0.35;
-            if (e.y < -16) {
-              e.y = h + 16;
-              e.x = Math.random() * w;
-            }
-            const ex = e.x + pointerX * (e.size * 4.5);
-            const ey = e.y + pointerY * (e.size * 3.0);
-            const flicker = 0.65 + 0.35 * Math.sin(t * 4.2 + e.phase);
+            e.x += Math.sin(t * 2 + e.phase) * e.swayAmp * 0.3;
+            if (e.y < -12) { e.y = h + 12; e.x = Math.random() * w; }
+            const ex = e.x + pointerX * (e.size * 3.5);
+            const ey = e.y + pointerY * (e.size * 2.5);
+            const a = e.alpha * (0.65 + 0.35 * Math.sin(t * 3.8 + e.phase));
+            ctx.fillStyle = `rgba(${e.color}, ${(a * 0.25).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(ex, ey, e.size * 2.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = `rgba(${e.color}, ${a.toFixed(3)})`;
             ctx.beginPath();
             ctx.arc(ex, ey, e.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${e.color}, ${(e.alpha * flicker).toFixed(3)})`;
-            ctx.shadowColor = `rgba(${e.color}, 0.85)`;
-            ctx.shadowBlur = e.size * 4;
             ctx.fill();
           }
-          ctx.shadowBlur = 0;
 
           rafId = requestAnimationFrame(renderFrame);
         };
@@ -3117,6 +3242,62 @@
         };
       });
     })();
+
+
+    function renderProfessors() {
+      const grid = document.getElementById('professorsGrid');
+      const empty = document.getElementById('professorsEmpty');
+      const badge = document.getElementById('professorsCountBadge');
+      const searchEl = document.getElementById('professorsSearch');
+      if (!grid || !empty) return;
+
+      const listAll = Array.isArray(professors) ? professors.filter(p => p && p.name && p.email) : [];
+      if (badge) badge.textContent = listAll.length ? (listAll.length + ' أستاذ') : 'قريباً';
+
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const filtered = q
+        ? listAll.filter(p => `${p.name} ${p.module || ''} ${p.specialization || ''} ${p.email}`.toLowerCase().includes(q))
+        : listAll;
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.textContent = listAll.length
+          ? 'لا توجد نتائج مطابقة لبحثك.'
+          : 'لم تُضَف قائمة بريد أساتذة القسم بعد. ستظهر البطاقات هنا تلقائياً فور تعبئة ملف professors.json.';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(p => {
+        const emailSafe = escapeHtml(String(p.email).trim());
+        const mailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(String(p.email).trim())}`;
+        return `<article class="ghost-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+          <div class="space-y-1">
+            <h3 class="text-base font-black text-white">${escapeHtml(p.name)}</h3>
+            ${(p.module || p.specialization) ? `<div class="text-xs font-bold text-cyan-300">${escapeHtml([p.module, p.specialization].filter(Boolean).join(' • '))}</div>` : ''}
+            <div class="text-xs sm:text-sm font-bold text-slate-200 break-all" dir="ltr">${emailSafe}</div>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-auto pt-2 border-t border-white/10">
+            <button type="button" data-copy-email="${emailSafe}" class="prof-copy-btn flex-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 text-xs font-bold transition cursor-pointer">نسخ البريد</button>
+            <a href="${mailUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 rounded-xl bg-gradient-to-l from-emerald-500 to-cyan-500 text-[#041214] text-xs font-extrabold transition hover:brightness-110">إرسال رسالة</a>
+          </div>
+        </article>`;
+      }).join('');
+
+      grid.querySelectorAll('.prof-copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copyEmail, 'تم نسخ البريد: ' + btn.dataset.copyEmail));
+      });
+    }
+    const profSearchInput = document.getElementById('professorsSearch');
+    if (profSearchInput) profSearchInput.addEventListener('input', renderProfessors);
+
+    // Register lightweight PWA Service Worker on http/https origins
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
 
     load();
   </script>
