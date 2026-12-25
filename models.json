@@ -1,1 +1,505 @@
-[]
+[
+  {
+    "id": "l1-s1-epistemology",
+    "module": "إبستيمولوجيا العلوم الاجتماعية",
+    "title": "نموذج امتحان — إبستيمولوجيا العلوم الاجتماعية (السداسي الأول)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S1",
+    "sizeLabel": "270 KB",
+    "path": "models/epistemology_l1_s1.pdf",
+    "academicYear": "2025 / 2026"
+  },
+  {
+    "id": "l1-s1-algeria-history",
+    "module": "تاريخ الجزائر",
+    "title": "نموذج امتحان — تاريخ الجزائر (السداسي الأول)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S1",
+    "sizeLabel": "184 KB",
+    "path": "models/algeria_history_l1_s1.pdf",
+    "academicYear": "2025 / 2026"
+  },
+  {
+    "id": "l1-s1-intro-anthropology",
+    "module": "مدخل إلى الأنثروبولوجيا",
+    "title": "نموذج امتحان — مدخل إلى الأنثروبولوجيا (السداسي الأول)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S1",
+    "sizeLabel": "661 KB",
+    "path": "models/intro_anthropology_l1_s1.pdf"
+  },
+  {
+    "id": "l1-s1-intro-psychology-1",
+    "module": "مدخل إلى علم النفس",
+    "title": "نموذج امتحان 1 — مدخل إلى علم النفس (السداسي الأول)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S1",
+    "sizeLabel": "620 KB",
+    "path": "models/intro_psychology_l1_s1_m1.pdf"
+  },
+  {
+    "id": "l1-s1-intro-psychology-2",
+    "module": "مدخل إلى علم النفس",
+    "title": "نموذج امتحان 2 — مدخل إلى علم النفس (السداسي الأول)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S1",
+    "sizeLabel": "791 KB",
+    "path": "models/intro_psychology_l1_s1_m2.pdf",
+    "academicYear": "2023 / 2024"
+  },
+  {
+    "id": "l1-s2-statistics",
+    "module": "الإحصاء",
+    "title": "نموذج امتحان — الإحصاء (السداسي الثاني)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S2",
+    "sizeLabel": "487 KB",
+    "path": "models/statistics_l1_s2.pdf"
+  },
+  {
+    "id": "l1-s2-doc-research-1",
+    "module": "البحث الوثائقي",
+    "title": "نموذج امتحان 1 — البحث الوثائقي (السداسي الثاني)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S2",
+    "sizeLabel": "365 KB",
+    "path": "models/documentary_research_l1_s2_m1.pdf",
+    "academicYear": "2025 / 2026"
+  },
+  {
+    "id": "l1-s2-doc-research-2",
+    "module": "البحث الوثائقي",
+    "title": "نموذج امتحان 2 — البحث الوثائقي (السداسي الثاني)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S2",
+    "sizeLabel": "234 KB",
+    "path": "models/documentary_research_l1_s2_m2.pdf"
+  },
+  {
+    "id": "l1-s2-doc-research-3",
+    "module": "البحث الوثائقي",
+    "title": "نموذج امتحان 3 — البحث الوثائقي (السداسي الثاني)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S2",
+    "sizeLabel": "377 KB",
+    "path": "models/documentary_research_l1_s2_m3.pdf",
+    "academicYear": "2023 / 2024"
+  },
+  {
+    "id": "l1-s2-algeria-history",
+    "module": "تاريخ الجزائر",
+    "title": "نموذج امتحان — تاريخ الجزائر (السداسي الثاني)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S2",
+    "sizeLabel": "102 KB",
+    "path": "models/algeria_history_l1_s2.pdf",
+    "academicYear": "2025 / 2026"
+  },
+  {
+    "id": "l1-s1-major-currents-1",
+    "module": "تيارات فكرية كبرى",
+    "title": "نموذج امتحان 1 — تيارات فكرية كبرى (السداسي الثاني)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S2",
+    "sizeLabel": "354 KB",
+    "path": "models/major_intellectual_currents_l1_s1_m1.pdf",
+    "academicYear": "2025 / 2026"
+  },
+  {
+    "id": "l1-s1-major-currents-2",
+    "module": "تيارات فكرية كبرى",
+    "title": "نموذج امتحان 2 — تيارات فكرية كبرى (السداسي الثاني)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S2",
+    "sizeLabel": "199 KB",
+    "path": "models/major_intellectual_currents_l1_s1_m2.pdf"
+  },
+  {
+    "id": "l1-s2-major-currents",
+    "module": "تيارات فكرية كبرى",
+    "title": "نموذج امتحان — تيارات فكرية كبرى (السداسي الثاني)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S2",
+    "sizeLabel": "558 KB",
+    "path": "models/major_intellectual_currents_l1_s2.pdf",
+    "academicYear": "2023 / 2024"
+  },
+  {
+    "id": "l1-s2-information-society",
+    "module": "مجتمع المعلومات",
+    "title": "نموذج امتحان — مجتمع المعلومات (السداسي الثاني)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S2",
+    "sizeLabel": "847 KB",
+    "path": "models/information_society_l1_s2.pdf",
+    "academicYear": "2023 / 2024"
+  },
+  {
+    "id": "l1-s2-intro-orthophony",
+    "module": "مدخل إلى الأرطفونيا",
+    "title": "نموذج امتحان — مدخل إلى الأرطفونيا (السداسي الثاني)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S2",
+    "sizeLabel": "367 KB",
+    "path": "models/intro_orthophony_l1_s2.pdf",
+    "academicYear": "2025 / 2026"
+  },
+  {
+    "id": "l1-s2-intro-demography",
+    "module": "مدخل إلى الديموغرافيا",
+    "title": "نموذج امتحان — مدخل إلى الديموغرافيا (السداسي الثاني)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S2",
+    "sizeLabel": "944 KB",
+    "path": "models/intro_demography_l1_s2.pdf",
+    "academicYear": "2023 / 2024"
+  },
+  {
+    "id": "l1-s2-intro-education-1",
+    "module": "مدخل إلى علوم التربية",
+    "title": "نموذج امتحان 1 — مدخل إلى علوم التربية (السداسي الثاني)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S2",
+    "sizeLabel": "198 KB",
+    "path": "models/intro_education_sciences_l1_s2_m1.pdf",
+    "academicYear": "2025 / 2026"
+  },
+  {
+    "id": "l1-s2-intro-education-2",
+    "module": "مدخل إلى علوم التربية",
+    "title": "نموذج امتحان 2 — مدخل إلى علوم التربية (السداسي الثاني)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S2",
+    "sizeLabel": "274 KB",
+    "path": "models/intro_education_sciences_l1_s2_m2.pdf",
+    "academicYear": "2023 / 2024"
+  },
+  {
+    "id": "l1-s2-research-method-1",
+    "module": "منهجية البحث العلمي",
+    "title": "نموذج امتحان 1 — منهجية البحث العلمي (السداسي الثاني)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S2",
+    "sizeLabel": "131 KB",
+    "path": "models/research_methodology_l1_s2_m1.pdf"
+  },
+  {
+    "id": "l1-s2-research-method-2",
+    "module": "منهجية البحث العلمي",
+    "title": "نموذج امتحان 2 — منهجية البحث العلمي (السداسي الثاني)",
+    "year": "L1",
+    "specialization": "جذع مشترك علوم اجتماعية",
+    "semester": "S2",
+    "sizeLabel": "256 KB",
+    "path": "models/research_methodology_l1_s2_m2.pdf",
+    "academicYear": "2023 / 2024"
+  },
+  {
+    "id": "l2-s3-social-cultural-anthro",
+    "module": "الأنثروبولوجيا الاجتماعية والثقافية",
+    "title": "نموذج امتحان — الأنثروبولوجيا الاجتماعية والثقافية (السداسي الثالث)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S3",
+    "sizeLabel": "380 KB",
+    "path": "models/social_cultural_anthropology_l2_s3.pdf"
+  },
+  {
+    "id": "l2-s3-statistics-1",
+    "module": "الإحصاء",
+    "title": "نموذج امتحان 1 — الإحصاء (السداسي الثالث)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S3",
+    "sizeLabel": "277 KB",
+    "path": "models/statistics_l2_s3_m1.pdf"
+  },
+  {
+    "id": "l2-s3-statistics-2",
+    "module": "الإحصاء",
+    "title": "نموذج امتحان 2 — الإحصاء (السداسي الثالث)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S3",
+    "sizeLabel": "314 KB",
+    "path": "models/statistics_l2_s3_m2.pdf"
+  },
+  {
+    "id": "l2-s3-algeria-history-soc",
+    "module": "التحليل السوسيولوجي لتاريخ الجزائر",
+    "title": "نموذج امتحان — التحليل السوسيولوجي لتاريخ الجزائر (السداسي الثالث)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S3",
+    "sizeLabel": "495 KB",
+    "path": "models/algeria_history_sociology_l2_s3.pdf"
+  },
+  {
+    "id": "l2-s3-social-change",
+    "module": "التغيّر الاجتماعي",
+    "title": "نموذج امتحان — التغيّر الاجتماعي (السداسي الثالث)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S3",
+    "sizeLabel": "338 KB",
+    "path": "models/social_change_l2_s3.pdf",
+    "academicYear": "2023 / 2024"
+  },
+  {
+    "id": "l2-s3-socialization",
+    "module": "التنشئة الاجتماعية",
+    "title": "نموذج امتحان — التنشئة الاجتماعية (السداسي الثالث)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S3",
+    "sizeLabel": "227 KB",
+    "path": "models/socialization_l2_s3.pdf",
+    "academicYear": "2025 / 2026"
+  },
+  {
+    "id": "l2-s3-drugs-society",
+    "module": "المخدرات والمجتمع",
+    "title": "نموذج امتحان — المخدرات والمجتمع (السداسي الثالث)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S3",
+    "sizeLabel": "380 KB",
+    "path": "models/drugs_and_society_l2_s3.pdf",
+    "academicYear": "2026 / 2027"
+  },
+  {
+    "id": "l2-s3-social-problems",
+    "module": "المشكلات الاجتماعية",
+    "title": "نموذج امتحان — المشكلات الاجتماعية (السداسي الثالث)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S3",
+    "sizeLabel": "542 KB",
+    "path": "models/social_problems_l2_s3.pdf"
+  },
+  {
+    "id": "l2-s3-fields-sociology",
+    "module": "ميادين علم الاجتماع",
+    "title": "نموذج امتحان — ميادين علم الاجتماع (السداسي الثالث)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S3",
+    "sizeLabel": "522 KB",
+    "path": "models/fields_of_sociology_l2_s3.pdf",
+    "academicYear": "2025 / 2026"
+  },
+  {
+    "id": "l2-s4-social-change-1",
+    "module": "التغيّر الاجتماعي",
+    "title": "نموذج امتحان — التغيّر الاجتماعي (السداسي الرابع)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S4",
+    "sizeLabel": "289 KB",
+    "path": "models/social_change_l2_s4.pdf",
+    "academicYear": "2025 / 2026"
+  },
+  {
+    "id": "l2-s4-social-change-2",
+    "module": "التغيّر الاجتماعي 2",
+    "title": "نموذج امتحان — التغيّر الاجتماعي 2 (السداسي الرابع)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S4",
+    "sizeLabel": "317 KB",
+    "path": "models/social_change_2_l2_s4.pdf",
+    "academicYear": "2023 / 2024"
+  },
+  {
+    "id": "l2-s3-social-bonds",
+    "module": "الروابط الاجتماعية",
+    "title": "نموذج امتحان — الروابط الاجتماعية (السداسي الرابع)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S4",
+    "sizeLabel": "387 KB",
+    "path": "models/social_bonds_l2_s3.pdf"
+  },
+  {
+    "id": "l2-s4-modern-theories-1",
+    "module": "النظريات السوسيولوجية الحديثة",
+    "title": "نموذج امتحان 1 — النظريات السوسيولوجية الحديثة (السداسي الرابع)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S4",
+    "sizeLabel": "531 KB",
+    "path": "models/modern_sociological_theories_l2_s4_m1.pdf",
+    "academicYear": "2025 / 2026"
+  },
+  {
+    "id": "l2-s4-modern-theories-2",
+    "module": "النظريات السوسيولوجية الحديثة",
+    "title": "نموذج امتحان 2 — النظريات السوسيولوجية الحديثة (السداسي الرابع)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S4",
+    "sizeLabel": "370 KB",
+    "path": "models/modern_sociological_theories_l2_s4_m2.pdf",
+    "academicYear": "2023 / 2024"
+  },
+  {
+    "id": "l2-s4-sociology-algeria",
+    "module": "علم الاجتماع في الجزائر",
+    "title": "نموذج امتحان — علم الاجتماع في الجزائر (السداسي الرابع)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S4",
+    "sizeLabel": "328 KB",
+    "path": "models/sociology_in_algeria_l2_s4.pdf"
+  },
+  {
+    "id": "l2-s3-international-issues",
+    "module": "قضايا دولية راهنة",
+    "title": "نموذج امتحان — قضايا دولية راهنة (السداسي الرابع)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S4",
+    "sizeLabel": "617 KB",
+    "path": "models/current_international_issues_l2_s3.pdf"
+  },
+  {
+    "id": "l2-s4-intro-communication",
+    "module": "مدخل إلى الاتصال",
+    "title": "نموذج امتحان — مدخل إلى الاتصال (السداسي الرابع)",
+    "year": "L2",
+    "specialization": "علم الاجتماع",
+    "semester": "S4",
+    "sizeLabel": "286 KB",
+    "path": "models/intro_communication_l2_s4.pdf"
+  },
+  {
+    "id": "l3-s6-environment-dev",
+    "module": "البيئة والتنمية المستدامة",
+    "title": "نموذج امتحان — البيئة والتنمية المستدامة (السداسي الخامس)",
+    "year": "L3",
+    "specialization": "علم الاجتماع العام",
+    "semester": "S5",
+    "sizeLabel": "412 KB",
+    "path": "models/environment_sustainable_dev_l3_s6.pdf"
+  },
+  {
+    "id": "l3-s5-governance-ethics",
+    "module": "الحوكمة وأخلاقيات المهنة",
+    "title": "نموذج امتحان — الحوكمة وأخلاقيات المهنة (السداسي الخامس)",
+    "year": "L3",
+    "specialization": "علم الاجتماع العام",
+    "semester": "S5",
+    "sizeLabel": "311 KB",
+    "path": "models/governance_ethics_l3_s5.pdf"
+  },
+  {
+    "id": "l3-s5-founding-studies",
+    "module": "الدراسات المؤسسة لعلم الاجتماع",
+    "title": "نموذج امتحان — الدراسات المؤسسة لعلم الاجتماع (السداسي الخامس)",
+    "year": "L3",
+    "specialization": "علم الاجتماع العام",
+    "semester": "S5",
+    "sizeLabel": "480 KB",
+    "path": "models/founding_studies_sociology_l3_s5.pdf"
+  },
+  {
+    "id": "l3-s5-social-data-analysis-1",
+    "module": "تحليل ومعالجة البيانات الاجتماعية",
+    "title": "نموذج امتحان 1 — تحليل ومعالجة البيانات الاجتماعية (السداسي الخامس)",
+    "year": "L3",
+    "specialization": "علم الاجتماع العام",
+    "semester": "S5",
+    "sizeLabel": "260 KB",
+    "path": "models/social_data_analysis_l3_s5_m1.pdf"
+  },
+  {
+    "id": "l3-s5-social-data-analysis-2",
+    "module": "تحليل ومعالجة البيانات الاجتماعية",
+    "title": "نموذج امتحان 2 — تحليل ومعالجة البيانات الاجتماعية (السداسي الخامس)",
+    "year": "L3",
+    "specialization": "علم الاجتماع العام",
+    "semester": "S5",
+    "sizeLabel": "290 KB",
+    "path": "models/social_data_analysis_l3_s5_m2.pdf"
+  },
+  {
+    "id": "l3-s5-social-psychology",
+    "module": "علم النفس الاجتماعي",
+    "title": "نموذج امتحان — علم النفس الاجتماعي (السداسي الخامس)",
+    "year": "L3",
+    "specialization": "علم الاجتماع العام",
+    "semester": "S5",
+    "sizeLabel": "454 KB",
+    "path": "models/social_psychology_l3_s5.pdf"
+  },
+  {
+    "id": "l3-s6-field-investigation",
+    "module": "التحقيق الميداني",
+    "title": "نموذج امتحان — التحقيق الميداني (السداسي السادس)",
+    "year": "L3",
+    "specialization": "علم الاجتماع العام",
+    "semester": "S6",
+    "sizeLabel": "356 KB",
+    "path": "models/field_investigation_l3_s6.pdf"
+  },
+  {
+    "id": "l3-s6-social-work",
+    "module": "العمل الاجتماعي",
+    "title": "نموذج امتحان — العمل الاجتماعي (السداسي السادس)",
+    "year": "L3",
+    "specialization": "علم الاجتماع العام",
+    "semester": "S6",
+    "sizeLabel": "394 KB",
+    "path": "models/social_work_l3_s6.pdf"
+  },
+  {
+    "id": "l3-s6-social-problems",
+    "module": "المشكلات الاجتماعية",
+    "title": "نموذج امتحان — المشكلات الاجتماعية (السداسي السادس)",
+    "year": "L3",
+    "specialization": "علم الاجتماع العام",
+    "semester": "S6",
+    "sizeLabel": "274 KB",
+    "path": "models/social_problems_l3_s6.pdf"
+  },
+  {
+    "id": "l3-s6-contemporary-theories",
+    "module": "النظريات المعاصرة في علم الاجتماع",
+    "title": "نموذج امتحان — النظريات المعاصرة في علم الاجتماع (السداسي السادس)",
+    "year": "L3",
+    "specialization": "علم الاجتماع العام",
+    "semester": "S6",
+    "sizeLabel": "267 KB",
+    "path": "models/contemporary_theories_l3_s6.pdf",
+    "academicYear": "2025 / 2026"
+  },
+  {
+    "id": "l3-s6-sociology-knowledge",
+    "module": "علم اجتماع المعرفة",
+    "title": "نموذج امتحان — علم اجتماع المعرفة (السداسي السادس)",
+    "year": "L3",
+    "specialization": "علم الاجتماع العام",
+    "semester": "S6",
+    "sizeLabel": "767 KB",
+    "path": "models/sociology_of_knowledge_l3_s6.pdf"
+  }
+]
