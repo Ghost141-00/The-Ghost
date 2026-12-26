@@ -1525,6 +1525,235 @@
     html.light-theme .lang-opt { color: #0F172A; }
     html.light-theme .lang-opt.active { background: rgba(180, 134, 52, 0.18); color: #78350F; }
     html.light-theme .lang-opt-code { background: rgba(15, 23, 42, 0.07); color: #92400E; }
+      /* === VIP Liquid-Slide Animations (MagicOS Gallery Feel) === */
+    .tilt-3d { transform: none !important; transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, opacity 0.22s ease !important; }
+    .tilt-3d::after { display: none !important; }
+    .tilt-3d:active, .glow-frame:active, .prof-card:active { transform: scale(0.965) !important; }
+    .pop-3d, .pop-exam-3d, .pop-models-3d, .pop-study-3d {
+      animation: vipCardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    }
+    @keyframes vipCardIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes vipSlideArrive {
+      0%   { opacity: 0.72; transform: translateY(10px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .vip-arrive { animation: vipSlideArrive 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #portalOverlay.portal-open #portalShell {
+      animation: vipSheetIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes vipSheetIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.975); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* === The Ghost Main Hero Title Breathing Glow (ONLY main page, NOT entryGate) === */
+    header h1.ghost-title {
+      animation: ghostHeroBreath 4.8s ease-in-out infinite !important;
+      will-change: filter, opacity;
+    }
+    @keyframes ghostHeroBreath {
+      0%, 100% {
+        opacity: 0.78;
+        filter: drop-shadow(0 0 6px rgba(212, 180, 106, 0.22)) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55));
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 22px rgba(229, 201, 133, 0.85)) drop-shadow(0 0 42px rgba(168, 85, 247, 0.55)) drop-shadow(0 3px 14px rgba(0, 0, 0, 0.65));
+      }
+    }
+
+    /* === GTA 5 Weapon-Wheel Radial Language Selector === */
+    #gtaLangWheel {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.88) 0%, rgba(4, 7, 13, 0.96) 72%);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #gtaLangWheel.wheel-open {
+      display: flex;
+      animation: wheelFadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes wheelFadeIn {
+      from { opacity: 0; transform: scale(1.08); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .wheel-stage {
+      position: relative;
+      width: min(88vw, 360px);
+      height: min(88vw, 360px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wheel-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .wheel-hub {
+      position: relative;
+      z-index: 5;
+      width: 118px;
+      height: 118px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 25%, #1e293b 0%, #090e1a 100%);
+      border: 2px solid rgba(229, 201, 133, 0.72);
+      box-shadow: 0 0 36px rgba(212, 180, 106, 0.34), inset 0 0 18px rgba(168, 85, 247, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      transition: transform 0.16s ease;
+    }
+    .wheel-hub-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 20px;
+      font-weight: 900;
+      color: #FFF5D6;
+      line-height: 1.1;
+    }
+    .wheel-hub-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #E5C985;
+      margin-top: 3px;
+    }
+    .wheel-hub-hint {
+      font-size: 9px;
+      color: #94A3B8;
+      margin-top: 4px;
+    }
+    .wheel-slot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 66px;
+      height: 66px;
+      margin-left: -33px;
+      margin-top: -33px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.5px solid rgba(212, 180, 106, 0.34);
+      color: #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      z-index: 4;
+    }
+    .wheel-slot .ws-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 900;
+      color: #FFF5D6;
+    }
+    .wheel-slot .ws-name {
+      font-size: 9px;
+      font-weight: 700;
+      color: #CBD5E1;
+      max-width: 58px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+    .wheel-slot.is-active {
+      background: linear-gradient(135deg, rgba(212, 180, 106, 0.32), rgba(147, 51, 234, 0.34));
+      border-color: #FFF5D6;
+      box-shadow: 0 0 24px rgba(229, 201, 133, 0.65), 0 0 12px rgba(168, 85, 247, 0.55);
+      z-index: 6;
+    }
+    .wheel-slot.is-active .ws-code { color: #FFFFFF; }
+    .wheel-close-btn {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 22px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #E2E8F0;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* === Multilingual Thank You Celebration Overlay === */
+    #thanksOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(212, 180, 106, 0.18), rgba(6, 9, 15, 0.82) 70%);
+    }
+    #thanksOverlay.thanks-show {
+      display: flex;
+      animation: thanksFade 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes thanksFade {
+      0%   { opacity: 0; }
+      14%  { opacity: 1; }
+      78%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .thanks-card {
+      position: relative;
+      text-align: center;
+      padding: 28px 40px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(9, 13, 24, 0.98));
+      border: 2px solid #E5C985;
+      box-shadow: 0 0 60px rgba(229, 201, 133, 0.45), 0 0 36px rgba(168, 85, 247, 0.38);
+      animation: thanksPop 0.52s cubic-bezier(0.18, 0.89, 0.32, 1.28) both;
+    }
+    @keyframes thanksPop {
+      from { opacity: 0; transform: scale(0.55) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .thanks-word {
+      font-size: clamp(2rem, 8vw, 3.4rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #FFF5D6, #E5C985, #C084FC);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .thanks-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #CBD5E1;
+    }
+    .thanks-spark {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      animation: sparkBurst 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes sparkBurst {
+      from { opacity: 1; transform: translate(0, 0) scale(1); }
+      to   { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.2); }
+    }
   </style>
   <meta name="theme-color" content="#06090F">
   <link rel="preload" as="image" href="assets/banner-dark.webp" type="image/webp" fetchpriority="high">
@@ -1706,7 +1935,21 @@
       </div>
     </div>
   </nav>
-  <div id="langMenu" role="menu" aria-label="اختيار اللغة"></div>
+  <div id="gtaLangWheel" role="dialog" aria-modal="true" aria-label="Language Wheel">
+    <div class="wheel-stage" id="wheelStage">
+      <svg class="wheel-ring-svg" viewBox="0 0 360 360" aria-hidden="true">
+        <circle cx="180" cy="180" r="142" fill="none" stroke="rgba(212,180,106,0.22)" stroke-width="1.5" stroke-dasharray="5 6"/>
+        <circle cx="180" cy="180" r="126" fill="none" stroke="rgba(168,85,247,0.22)" stroke-width="1"/>
+      </svg>
+      <div class="wheel-hub" id="wheelHub">
+        <div class="wheel-hub-code" id="wheelHubCode">AR</div>
+        <div class="wheel-hub-name" id="wheelHubName">العربية</div>
+        <div class="wheel-hub-hint">GTA Wheel</div>
+      </div>
+    </div>
+    <button type="button" class="wheel-close-btn" id="wheelCloseBtn">✕</button>
+  </div>
+  <div id="thanksOverlay" aria-live="polite"></div>
 
   <!-- Slide-out Navigation Drawer -->
   <div id="drawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/75"></div>
@@ -2344,37 +2587,7 @@
     }
 
     // Desktop-only 3D tilt (disabled on touch devices for buttery-smooth 60-120fps native scrolling)
-    function attach3DTilt(root = document) {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-      root.querySelectorAll('.tilt-3d').forEach(card => {
-        if (card.dataset.tiltBound === '1') return;
-        card.dataset.tiltBound = '1';
-        let raf = 0, lastX = 0, lastY = 0;
-        const reset = () => {
-          if (raf) { cancelAnimationFrame(raf); raf = 0; }
-          card.style.transform = '';
-        };
-        const apply = () => {
-          raf = 0;
-          const r = card.getBoundingClientRect();
-          if (!r.width || !r.height) return;
-          const px = (lastX - r.left) / r.width;
-          const py = (lastY - r.top) / r.height;
-          const rx = (0.5 - py) * 6.5;
-          const ry = (px - 0.5) * 6.5;
-          card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-          card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-          card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-        };
-        const schedule = (x, y) => {
-          lastX = x; lastY = y;
-          if (!raf) raf = requestAnimationFrame(apply);
-        };
-        card.addEventListener('mousemove', e => schedule(e.clientX, e.clientY), { passive: true });
-        card.addEventListener('mouseleave', reset, { passive: true });
-      });
-    }
+    function attach3DTilt() { /* Replaced by VIP Liquid Spring animations — zero 3D lag or conflicts */ }
 
     function isImagePath(p) {
       return /\.(jpe?g|png|webp|gif)$/i.test(String(p || ''));
@@ -3419,6 +3632,431 @@
         if (target) {
           target.classList.add('is-visible');
           target.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+          target.classList.remove('vip-arrive');
+          void target.offsetWidth;
+          target.classList.add('vip-arrive');
+        }
+      }, { passive: true });
+    });
+
+
+    // === Multilingual "Thank You" Celebration (cycles across 9 languages!) ===
+    const THANKS_WORDS = [
+      { lang: 'English', text: 'Thank You!' },
+      { lang: 'Español', text: '¡Gracias!' },
+      { lang: 'Deutsch', text: 'Danke!' },
+      { lang: 'Русский', text: 'Спасибо!' },
+      { lang: '日本語', text: 'ありがとう！' },
+      { lang: 'Türkçe', text: 'Teşekkürler!' },
+      { lang: 'Français', text: 'Merci !' },
+      { lang: '中文', text: '谢谢！' },
+      { lang: 'العربية', text: 'شكراً!' }
+    ];
+    let thanksIdx = Math.floor(Math.random() * THANKS_WORDS.length);
+    function showThanksCelebration() {
+      const ov = document.getElementById('thanksOverlay');
+      if (!ov) return;
+      const item = THANKS_WORDS[thanksIdx % THANKS_WORDS.length];
+      thanksIdx++;
+      const colors = ['#FFF5D6', '#E5C985', '#C084FC', '#22D3EE', '#34D399', '#F472B6'];
+      let sparks = '';
+      for (let i = 0; i < 20; i++) {
+        const ang = (i / 20) * Math.PI * 2;
+        const dist = 95 + Math.random() * 85;
+        const tx = Math.cos(ang) * dist;
+        const ty = Math.sin(ang) * dist;
+        const c = colors[i % colors.length];
+        sparks += `<span class="thanks-spark" style="left:50%;top:50%;background:${c};--tx:${tx.toFixed(0)}px;--ty:${ty.toFixed(0)}px;"></span>`;
+      }
+      ov.innerHTML = `<div class="thanks-card">${sparks}<div class="thanks-word">${item.text}</div><div class="thanks-sub">The Ghost • ${item.lang}</div></div>`;
+      ov.classList.remove('thanks-show');
+      void ov.offsetWidth;
+      ov.classList.add('thanks-show');
+      setTimeout(() => ov.classList.remove('thanks-show'), 2700);
+    }
+
+    // === PWA Direct Install App Button ===
+    (function initInstallApp() {
+      const installBtn = document.getElementById('installAppBtn');
+      if (!installBtn) return;
+      let deferredPrompt = null;
+      const isStandalone = () =>
+        window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+      if (isStandalone()) {
+        installBtn.style.display = 'none';
+        return;
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.style.display = 'inline-flex';
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        installBtn.style.display = 'none';
+        showThanksCelebration();
+      });
+
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          try {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+              deferredPrompt = null;
+              installBtn.style.display = 'none';
+              showThanksCelebration();
+            }
+          } catch {}
+        } else {
+          // Browser has not issued native prompt yet (e.g. iOS / already queued / non-Chrome)
+          if (typeof showToast === 'function') showToast(tMsg('installHint'));
+          showThanksCelebration();
+        }
+      });
+    })();
+
+    // === Full 9-Language i18n Engine ===
+    const GHOST_LANGS = [
+      { code: 'ar', label: 'AR', name: 'العربية', dir: 'rtl' },
+      { code: 'en', label: 'EN', name: 'English', dir: 'ltr' },
+      { code: 'fr', label: 'FR', name: 'Français', dir: 'ltr' },
+      { code: 'de', label: 'DE', name: 'Deutsch', dir: 'ltr' },
+      { code: 'es', label: 'ES', name: 'Español', dir: 'ltr' },
+      { code: 'ru', label: 'RU', name: 'Русский', dir: 'ltr' },
+      { code: 'ja', label: 'JA', name: '日本語', dir: 'ltr' },
+      { code: 'zh-Hans', label: 'ZH-S', name: '简体中文', dir: 'ltr' },
+      { code: 'zh-Hant', label: 'ZH-T', name: '繁體中文', dir: 'ltr' }
+    ];
+
+    const GHOST_I18N = {
+      ar: {
+        home: 'الرئيسية', heroSub: 'مكتبة الرقمية خاص لتخصص علم الاجتماع لجميع المستويات و التخصصات -جامعة إبن خلدون -تيارت-',
+        lectures: 'المحاضرات', summaries: 'الملخصات', examCal: 'رزمانة الإمتحانات', examCalFull: 'رزمانة سير الإمتحانات',
+        studyCal: 'رزمانة الدراسة', studyCalFull: 'رزمانة سير الدراسة', models: 'نماذج الإمتحانات',
+        profEmails: 'بريد إلكتروني الخاص بأساتذة قسم علم الاجتماع', profShort: 'بريد أساتذة القسم',
+        siteLink: 'رابط الموقع', goal: 'ما غايتنا ؟', notice: 'تنويه مهم 🔴', contact: 'تواصل معنا',
+        profSearch: 'ابحث باسم الأستاذ أو المقياس...',
+        profHint: 'اسحب أفقياً أو استخدم الأسهم لتصفح بريد الأساتذة، أو ابحث بالاسم أو المقياس',
+        copyEmail: 'نسخ البريد', sendMail: 'إرسال رسالة', installTitle: 'تحميل التطبيق',
+        installHint: 'من قائمة Chrome اختر «تثبيت التطبيق / Install App»'
+      },
+      en: {
+        home: 'Home', heroSub: 'Digital library for Sociology students across all levels & specializations — Ibn Khaldoun University of Tiaret',
+        lectures: 'Lectures', summaries: 'Summaries', examCal: 'Exam Schedule', examCalFull: 'Exam Schedule',
+        studyCal: 'Study Schedule', studyCalFull: 'Academic Schedule', models: 'Exam Models',
+        profEmails: 'Sociology Department Faculty Emails', profShort: 'Faculty Emails',
+        siteLink: 'Share Link', goal: 'Our Goal', notice: 'Important Notice 🔴', contact: 'Contact Us',
+        profSearch: 'Search by professor or module...',
+        profHint: 'Swipe horizontally or use arrows to browse faculty emails, or search by name/module',
+        copyEmail: 'Copy Email', sendMail: 'Send Email', installTitle: 'Install App',
+        installHint: 'From browser menu tap "Install App / Add to Home Screen"'
+      },
+      fr: {
+        home: 'Accueil', heroSub: 'Bibliothèque numérique pour les étudiants en sociologie — Université Ibn Khaldoun de Tiaret',
+        lectures: 'Cours', summaries: 'Résumés', examCal: 'Examens', examCalFull: 'Calendrier des examens',
+        studyCal: 'Études', studyCalFull: 'Calendrier des études', models: 'Sujets d’examens',
+        profEmails: 'E-mails des enseignants de sociologie', profShort: 'E-mails profs',
+        siteLink: 'Lien du site', goal: 'Notre objectif', notice: 'Avis important 🔴', contact: 'Contact',
+        profSearch: 'Rechercher par enseignant ou module...',
+        profHint: 'Faites glisser horizontalement ou utilisez les flèches pour parcourir les e-mails',
+        copyEmail: 'Copier', sendMail: 'Envoyer', installTitle: 'Installer l’app',
+        installHint: 'Menu du navigateur → « Installer l’application »'
+      },
+      de: {
+        home: 'Startseite', heroSub: 'Digitale Bibliothek für Soziologie-Studierende — Universität Ibn Khaldoun, Tiaret',
+        lectures: 'Vorlesungen', summaries: 'Zusammenfassungen', examCal: 'Prüfungsplan', examCalFull: 'Prüfungsplan',
+        studyCal: 'Studienplan', studyCalFull: 'Studienkalender', models: 'Prüfungsmodelle',
+        profEmails: 'E-Mails der Soziologie-Dozenten', profShort: 'Dozenten-Mails',
+        siteLink: 'Link teilen', goal: 'Unser Ziel', notice: 'Wichtiger Hinweis 🔴', contact: 'Kontakt',
+        profSearch: 'Nach Dozent oder Modul suchen...',
+        profHint: 'Horizontal wischen oder Pfeile nutzen, um E-Mails zu durchsuchen',
+        copyEmail: 'Kopieren', sendMail: 'Senden', installTitle: 'App installieren',
+        installHint: 'Browser-Menü → „App installieren“'
+      },
+      es: {
+        home: 'Inicio', heroSub: 'Biblioteca digital para estudiantes de sociología — Universidad Ibn Khaldoun de Tiaret',
+        lectures: 'Clases', summaries: 'Resúmenes', examCal: 'Exámenes', examCalFull: 'Calendario de exámenes',
+        studyCal: 'Estudios', studyCalFull: 'Calendario académico', models: 'Modelos de examen',
+        profEmails: 'Correos de profesores de sociología', profShort: 'Correos prof.',
+        siteLink: 'Compartir enlace', goal: 'Nuestro objetivo', notice: 'Aviso importante 🔴', contact: 'Contacto',
+        profSearch: 'Buscar por profesor o materia...',
+        profHint: 'Desliza horizontalmente o usa las flechas para ver los correos',
+        copyEmail: 'Copiar', sendMail: 'Enviar', installTitle: 'Instalar app',
+        installHint: 'Menú del navegador → «Instalar aplicación»'
+      },
+      ru: {
+        home: 'Главная', heroSub: 'Цифровая библиотека для студентов социологии — Университет Ибн Хальдун, Тиарет',
+        lectures: 'Лекции', summaries: 'Конспекты', examCal: 'Экзамены', examCalFull: 'Расписание экзаменов',
+        studyCal: 'Учёба', studyCalFull: 'Учебный график', models: 'Образцы экзаменов',
+        profEmails: 'Почты преподавателей социологии', profShort: 'Почты каф.',
+        siteLink: 'Ссылка на сайт', goal: 'Наша цель', notice: 'Важное уведомление 🔴', contact: 'Контакты',
+        profSearch: 'Поиск по имени или предмету...',
+        profHint: 'Листайте горизонтально или используйте стрелки для просмотра адресов',
+        copyEmail: 'Копировать', sendMail: 'Написать', installTitle: 'Установить приложение',
+        installHint: 'Меню браузера → «Установить приложение»'
+      },
+      ja: {
+        home: 'ホーム', heroSub: 'イブン・ハルドゥーン大学（ティアレト）社会学部生向けデジタル図書館',
+        lectures: '講義', summaries: 'まとめ', examCal: '試験日程', examCalFull: '試験日程表',
+        studyCal: '学事暦', studyCalFull: '学習スケジュール', models: '過去問',
+        profEmails: '社会学部 教員メールアドレス', profShort: '教員メール',
+        siteLink: 'サイト共有', goal: '私たちの目的', notice: '重要なお知らせ 🔴', contact: 'お問い合わせ',
+        profSearch: '教員名・科目名で検索...',
+        profHint: '横スクロールまたは矢印で教員メールを閲覧できます',
+        copyEmail: 'コピー', sendMail: '送信', installTitle: 'アプリをインストール',
+        installHint: 'ブラウザメニュー →「アプリをインストール」'
+      },
+      'zh-Hans': {
+        home: '首页', heroSub: '提亚雷特伊本·赫勒敦大学社会学系数字图书馆（覆盖所有年级与专业）',
+        lectures: '讲义', summaries: '摘要', examCal: '考试安排', examCalFull: '考试日程表',
+        studyCal: '教学日历', studyCalFull: '学习日程表', models: '历年真题',
+        profEmails: '社会学系教师电子邮箱', profShort: '教师邮箱',
+        siteLink: '分享链接', goal: '网站目标', notice: '重要提示 🔴', contact: '联系我们',
+        profSearch: '按教师或课程搜索...',
+        profHint: '横向滑动或点击箭头浏览教师邮箱，或按姓名搜索',
+        copyEmail: '复制邮箱', sendMail: '发送邮件', installTitle: '安装应用',
+        installHint: '浏览器菜单 →「安装应用 / 添加到主屏幕」'
+      },
+      'zh-Hant': {
+        home: '首頁', heroSub: '提亞雷特伊本·赫勒敦大學社會學系數位圖書館（涵蓋所有年級與專業）',
+        lectures: '講義', summaries: '摘要', examCal: '考試安排', examCalFull: '考試日程表',
+        studyCal: '教學日曆', studyCalFull: '學習日程表', models: '歷年試題',
+        profEmails: '社會學系教師電子信箱', profShort: '教師信箱',
+        siteLink: '分享連結', goal: '網站目標', notice: '重要提示 🔴', contact: '聯絡我們',
+        profSearch: '按教師或課程搜尋...',
+        profHint: '橫向滑動或點擊箭頭瀏覽教師信箱，或按姓名搜尋',
+        copyEmail: '複製信箱', sendMail: '寄送郵件', installTitle: '安裝應用程式',
+        installHint: '瀏覽器選單 →「安裝應用程式 / 加到主畫面」'
+      }
+    };
+
+    function getCurrentLang() {
+      try {
+        const saved = localStorage.getItem('ghost_lang');
+        if (saved && GHOST_LANGS.some(l => l.code === saved)) return saved;
+      } catch {}
+      return 'ar';
+    }
+    function tMsg(key) {
+      const c = getCurrentLang();
+      return (GHOST_I18N[c] && GHOST_I18N[c][key]) || GHOST_I18N.ar[key] || '';
+    }
+
+    function applyLanguage(code, notify) {
+      const meta = GHOST_LANGS.find(l => l.code === code) || GHOST_LANGS[0];
+      const d = GHOST_I18N[meta.code] || GHOST_I18N.ar;
+      document.documentElement.lang = meta.code;
+      document.documentElement.dir = meta.dir;
+      try { localStorage.setItem('ghost_lang', meta.code); } catch {}
+
+      const codeEl = document.getElementById('langSwitchCode');
+      if (codeEl) codeEl.textContent = meta.label;
+      const installBtn = document.getElementById('installAppBtn');
+      if (installBtn) {
+        installBtn.title = d.installTitle;
+        installBtn.setAttribute('aria-label', d.installTitle);
+      }
+
+      const setTxt = (sel, txt) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        const inner = el.querySelector('span');
+        if (inner) inner.textContent = txt;
+        else el.textContent = txt;
+      };
+
+      // Hero subtitle & ALL 7 quick buttons
+      const heroSub = document.querySelector('header p');
+      if (heroSub) heroSub.textContent = d.heroSub;
+      setTxt('header [data-smooth-target="lecturesSlide"]', d.lectures);
+      setTxt('header [data-smooth-target="summariesSlide"]', d.summaries);
+      setTxt('header [data-smooth-target="examsSlide"]', d.examCal);
+      setTxt('header [data-smooth-target="studySlide"]', d.studyCal);
+      setTxt('header [data-smooth-target="modelsSlide"]', d.models);
+      setTxt('header [data-smooth-target="professorsSlide"]', d.profShort);
+      setTxt('header [data-smooth-target="shareSlide"]', d.siteLink);
+
+      // ALL Nav drawer items
+      setTxt('#navDrawer a[href="#top"]', d.home);
+      setTxt('#navDrawer [data-open-portal="lecture"]', d.lectures);
+      setTxt('#navDrawer [data-open-portal="summary"]', d.summaries);
+      setTxt('#navDrawer [data-open-portal="exam"]', d.examCalFull);
+      setTxt('#navDrawer [data-open-portal="study"]', d.studyCalFull);
+      setTxt('#navDrawer [data-open-portal="models"]', d.models);
+      setTxt('#navDrawer a[href="#professorsSlide"]', d.profEmails);
+      setTxt('#navDrawer a[href="#shareSlide"]', d.siteLink);
+      setTxt('#navDrawer a[href="#goal"]', d.goal);
+      setTxt('#navDrawer a[href="#contact"]', d.contact);
+
+      // ALL slide headings
+      setTxt('#lecturesSlide h2', d.lectures);
+      setTxt('#summariesSlide h2', d.summaries);
+      setTxt('#examsSlide h2', d.examCalFull);
+      setTxt('#studySlide h2', d.studyCalFull);
+      setTxt('#modelsSlide h2', d.models);
+      setTxt('#professorsSlide h2', d.profEmails);
+      setTxt('#shareSlide h2', d.siteLink);
+      setTxt('#goal h2', d.goal);
+      setTxt('#notice h2', d.notice);
+
+      // Professors controls + buttons
+      const profP = document.querySelector('#professorsSlide h2 ~ p');
+      if (profP) profP.textContent = d.profHint;
+      const profInput = document.getElementById('professorsSearch');
+      if (profInput) profInput.placeholder = d.profSearch;
+      document.querySelectorAll('.prof-copy-btn').forEach(b => { b.textContent = d.copyEmail; });
+      document.querySelectorAll('#professorsGrid a[target="_blank"]').forEach(a => { a.textContent = d.sendMail; });
+
+      // Trigger subtle VIP crossfade pulse on language switch
+      if (notify) {
+        const mainEl = document.querySelector('main');
+        if (mainEl) {
+          mainEl.classList.remove('vip-arrive');
+          void mainEl.offsetWidth;
+          mainEl.classList.add('vip-arrive');
+        }
+        if (typeof showToast === 'function') showToast(`${meta.label} • ${meta.name}`);
+      }
+    }
+
+    // === GTA 5 Weapon-Wheel Radial Language Picker ===
+    (function initGtaLangWheel() {
+      const btn = document.getElementById('langSwitchBtn');
+      const wheel = document.getElementById('gtaLangWheel');
+      const stage = document.getElementById('wheelStage');
+      const hubCode = document.getElementById('wheelHubCode');
+      const hubName = document.getElementById('wheelHubName');
+      const closeBtn = document.getElementById('wheelCloseBtn');
+      if (!btn || !wheel || !stage) return;
+
+      const R = 132; // radial radius px
+      const slotEls = GHOST_LANGS.map((l, i) => {
+        const angle = (-Math.PI / 2) + (i * (Math.PI * 2 / GHOST_LANGS.length));
+        const x = Math.cos(angle) * R;
+        const y = Math.sin(angle) * R;
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'wheel-slot';
+        el.dataset.lang = l.code;
+        el.dataset.angle = angle.toFixed(4);
+        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+        el.innerHTML = `<span class="ws-code">${l.label}</span><span class="ws-name">${l.name}</span>`;
+        stage.appendChild(el);
+        return { el, l, x, y };
+      });
+
+      let activeCode = getCurrentLang();
+      let isOpen = false;
+      let longPressed = false;
+      let pressTimer = null;
+
+      const setActive = (code) => {
+        activeCode = code;
+        const meta = GHOST_LANGS.find(x => x.code === code) || GHOST_LANGS[0];
+        if (hubCode) hubCode.textContent = meta.label;
+        if (hubName) hubName.textContent = meta.name;
+        slotEls.forEach(s => {
+          const act = s.l.code === code;
+          s.el.classList.toggle('is-active', act);
+          s.el.style.transform = `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px) scale(${act ? 1.18 : 1})`;
+        });
+      };
+
+      const openWheel = () => {
+        isOpen = true;
+        setActive(getCurrentLang());
+        wheel.classList.add('wheel-open');
+        btn.setAttribute('aria-expanded', 'true');
+      };
+
+      const closeWheel = (commit) => {
+        if (!isOpen) return;
+        isOpen = false;
+        wheel.classList.remove('wheel-open');
+        btn.setAttribute('aria-expanded', 'false');
+        if (commit) applyLanguage(activeCode, true);
+      };
+
+      const pickByPoint = (clientX, clientY) => {
+        const r = stage.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const dx = clientX - cx;
+        const dy = clientY - cy;
+        if (Math.hypot(dx, dy) < 28) return; // deadzone inside hub
+        let best = null, bestDist = Infinity;
+        for (const s of slotEls) {
+          const d = Math.hypot(dx - s.x, dy - s.y);
+          if (d < bestDist) { bestDist = d; best = s; }
+        }
+        if (best && best.l.code !== activeCode) setActive(best.l.code);
+      };
+
+      // Tap any slot directly
+      slotEls.forEach(s => {
+        s.el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          activeCode = s.l.code;
+          closeWheel(true);
+        });
+      });
+
+      wheel.addEventListener('pointermove', (e) => {
+        if (isOpen) pickByPoint(e.clientX, e.clientY);
+      }, { passive: true });
+      wheel.addEventListener('click', (e) => {
+        if (e.target === wheel) closeWheel(false);
+      });
+      if (closeBtn) closeBtn.addEventListener('click', () => closeWheel(false));
+
+      // Long-press on langSwitchBtn opens GTA 5 Weapon Wheel; single tap cycles immediately
+      const startPress = () => {
+        longPressed = false;
+        clearTimeout(pressTimer);
+        pressTimer = setTimeout(() => {
+          longPressed = true;
+          openWheel();
+        }, 380);
+      };
+      const cancelPress = () => clearTimeout(pressTimer);
+
+      btn.addEventListener('pointerdown', startPress, { passive: true });
+      btn.addEventListener('pointerup', () => {
+        cancelPress();
+        if (isOpen && longPressed) {
+          // Released right on the wheel -> keep open or commit on drag release
+        }
+      }, { passive: true });
+      btn.addEventListener('pointerleave', cancelPress, { passive: true });
+      btn.addEventListener('pointercancel', cancelPress, { passive: true });
+      btn.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        cancelPress();
+        openWheel();
+      });
+      btn.addEventListener('click', () => {
+        if (longPressed) { longPressed = false; return; }
+        const cur = getCurrentLang();
+        const idx = GHOST_LANGS.findIndex(l => l.code === cur);
+        applyLanguage(GHOST_LANGS[(idx + 1) % GHOST_LANGS.length].code, true);
+      });
+
+      applyLanguage(getCurrentLang(), false);
+    })();
+
+        // Guarantee instant visibility when navigating via drawer or quick-jump links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', () => {
+        const id = a.getAttribute('href').slice(1);
+        if (!id) return;
+        const target = document.getElementById(id);
+        if (target) {
+          target.classList.add('is-visible');
+          target.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
         }
       }, { passive: true });
     });
@@ -3463,239 +4101,6 @@
           if (typeof showToast === 'function') showToast(tMsg('installHint'));
         }
       });
-    })();
-
-    // === Multi-Language Switcher (Single-tap cycle + Long-press menu) ===
-    const GHOST_LANGS = [
-      { code: 'ar', label: 'AR', name: 'العربية', dir: 'rtl' },
-      { code: 'en', label: 'EN', name: 'English', dir: 'ltr' },
-      { code: 'fr', label: 'FR', name: 'Français', dir: 'ltr' },
-      { code: 'de', label: 'DE', name: 'Deutsch', dir: 'ltr' },
-      { code: 'es', label: 'ES', name: 'Español', dir: 'ltr' },
-      { code: 'ru', label: 'RU', name: 'Русский', dir: 'ltr' },
-      { code: 'ja', label: 'JA', name: '日本語', dir: 'ltr' },
-      { code: 'zh-Hans', label: 'ZH-S', name: '简体中文', dir: 'ltr' },
-      { code: 'zh-Hant', label: 'ZH-T', name: '繁體中文', dir: 'ltr' }
-    ];
-
-    const GHOST_I18N = {
-      ar: {
-        home: 'الرئيسية', lectures: 'المحاضرات', summaries: 'الملخصات',
-        examCal: 'رزمانة سير الإمتحانات', studyCal: 'رزمانة سير الدراسة',
-        models: 'نماذج الإمتحانات', profEmails: 'بريد إلكتروني الخاص بأساتذة قسم علم الاجتماع',
-        profShort: 'بريد أساتذة القسم', siteLink: 'رابط الموقع', goal: 'ما غايتنا ؟', contact: 'تواصل معنا',
-        profSearch: 'ابحث باسم الأستاذ أو المقياس...', profHint: 'اسحب أفقياً أو استخدم الأسهم لتصفح بريد الأساتذة، أو ابحث بالاسم أو المقياس',
-        installTitle: 'تحميل التطبيق', installed: 'تم تثبيت التطبيق بنجاح ✓',
-        installHint: 'لتثبيت التطبيق: من قائمة المتصفح اختر «الإضافة إلى الشاشة الرئيسية / Install App»'
-      },
-      en: {
-        home: 'Home', lectures: 'Lectures', summaries: 'Summaries',
-        examCal: 'Exam Schedule', studyCal: 'Study Schedule',
-        models: 'Exam Models', profEmails: 'Sociology Professors Emails',
-        profShort: 'Faculty Emails', siteLink: 'Share Link', goal: 'Our Goal', contact: 'Contact Us',
-        profSearch: 'Search by professor or module...', profHint: 'Swipe horizontally or use arrows to browse faculty emails, or search by name/module',
-        installTitle: 'Install App', installed: 'App installed successfully ✓',
-        installHint: 'To install: open browser menu and tap "Install App / Add to Home Screen"'
-      },
-      fr: {
-        home: 'Accueil', lectures: 'Cours', summaries: 'Résumés',
-        examCal: 'Calendrier des examens', studyCal: 'Calendrier des études',
-        models: 'Sujets d’examens', profEmails: 'E-mails des enseignants',
-        profShort: 'E-mails profs', siteLink: 'Lien du site', goal: 'Notre objectif', contact: 'Contact',
-        profSearch: 'Rechercher par enseignant ou module...', profHint: 'Faites glisser horizontalement ou utilisez les flèches pour parcourir les e-mails',
-        installTitle: 'Installer l’app', installed: 'Application installée ✓',
-        installHint: 'Pour installer : menu du navigateur → « Installer l’application / Ajouter à l’écran d’accueil »'
-      },
-      de: {
-        home: 'Startseite', lectures: 'Vorlesungen', summaries: 'Zusammenfassungen',
-        examCal: 'Prüfungsplan', studyCal: 'Studienplan',
-        models: 'Prüfungsmodelle', profEmails: 'E-Mails der Dozenten',
-        profShort: 'Dozenten-Mails', siteLink: 'Link teilen', goal: 'Unser Ziel', contact: 'Kontakt',
-        profSearch: 'Nach Dozent oder Modul suchen...', profHint: 'Horizontal wischen oder Pfeile nutzen, um E-Mails zu durchsuchen',
-        installTitle: 'App installieren', installed: 'App erfolgreich installiert ✓',
-        installHint: 'Zum Installieren: Browser-Menü → „App installieren / Zum Startbildschirm“'
-      },
-      es: {
-        home: 'Inicio', lectures: 'Clases', summaries: 'Resúmenes',
-        examCal: 'Calendario de exámenes', studyCal: 'Calendario académico',
-        models: 'Modelos de examen', profEmails: 'Correos de profesores',
-        profShort: 'Correos prof.', siteLink: 'Compartir enlace', goal: 'Nuestro objetivo', contact: 'Contacto',
-        profSearch: 'Buscar por profesor o materia...', profHint: 'Desliza horizontalmente o usa las flechas para ver los correos',
-        installTitle: 'Instalar app', installed: 'Aplicación instalada ✓',
-        installHint: 'Para instalar: menú del navegador → «Instalar aplicación / Añadir a inicio»'
-      },
-      ru: {
-        home: 'Главная', lectures: 'Лекции', summaries: 'Конспекты',
-        examCal: 'Расписание экзаменов', studyCal: 'Учебный график',
-        models: 'Образцы экзаменов', profEmails: 'Почты преподавателей',
-        profShort: 'Почты каф.', siteLink: 'Ссылка на сайт', goal: 'Наша цель', contact: 'Контакты',
-        profSearch: 'Поиск по имени или предмету...', profHint: 'Листайте горизонтально или используйте стрелки для просмотра адресов',
-        installTitle: 'Установить приложение', installed: 'Приложение установлено ✓',
-        installHint: 'Чтобы установить: меню браузера → «Установить приложение / На главный экран»'
-      },
-      ja: {
-        home: 'ホーム', lectures: '講義', summaries: 'まとめ',
-        examCal: '試験日程', studyCal: '学事暦',
-        models: '過去問', profEmails: '教員メールアドレス',
-        profShort: '教員メール', siteLink: 'サイト共有', goal: '目的', contact: 'お問い合わせ',
-        profSearch: '教員名・科目名で検索...', profHint: '横スクロールまたは矢印で教員メールを閲覧できます',
-        installTitle: 'アプリをインストール', installed: 'インストール完了 ✓',
-        installHint: 'ブラウザメニューから「ホーム画面に追加 / アプリをインストール」を選択してください'
-      },
-      'zh-Hans': {
-        home: '首页', lectures: '讲义', summaries: '摘要',
-        examCal: '考试安排', studyCal: '教学日历',
-        models: '历年真题', profEmails: '社会学系教师邮箱',
-        profShort: '教师邮箱', siteLink: '分享链接', goal: '网站目标', contact: '联系我们',
-        profSearch: '按教师或课程搜索...', profHint: '横向滑动或点击箭头浏览教师邮箱，或按姓名搜索',
-        installTitle: '安装应用', installed: '应用已安装 ✓',
-        installHint: '安装方法：点击浏览器菜单 →「安装应用 / 添加到主屏幕」'
-      },
-      'zh-Hant': {
-        home: '首頁', lectures: '講義', summaries: '摘要',
-        examCal: '考試安排', studyCal: '教學日曆',
-        models: '歷年試題', profEmails: '社會學系教師信箱',
-        profShort: '教師信箱', siteLink: '分享連結', goal: '網站目標', contact: '聯絡我們',
-        profSearch: '按教師或課程搜尋...', profHint: '橫向滑動或點擊箭頭瀏覽教師信箱，或按姓名搜尋',
-        installTitle: '安裝應用程式', installed: '應用程式已安裝 ✓',
-        installHint: '安裝方法：點擊瀏覽器選單 →「安裝應用程式 / 加到主畫面」'
-      }
-    };
-
-    function getCurrentLang() {
-      try {
-        const saved = localStorage.getItem('ghost_lang');
-        if (saved && GHOST_LANGS.some(l => l.code === saved)) return saved;
-      } catch {}
-      return 'ar';
-    }
-    function tMsg(key) {
-      const c = getCurrentLang();
-      return (GHOST_I18N[c] && GHOST_I18N[c][key]) || GHOST_I18N.ar[key] || '';
-    }
-
-    function applyLanguage(code, notify) {
-      const meta = GHOST_LANGS.find(l => l.code === code) || GHOST_LANGS[0];
-      const dict = GHOST_I18N[meta.code] || GHOST_I18N.ar;
-      document.documentElement.lang = meta.code;
-      document.documentElement.dir = meta.dir;
-      try { localStorage.setItem('ghost_lang', meta.code); } catch {}
-
-      const codeEl = document.getElementById('langSwitchCode');
-      if (codeEl) codeEl.textContent = meta.label;
-      const installBtn = document.getElementById('installAppBtn');
-      if (installBtn) {
-        installBtn.title = dict.installTitle;
-        installBtn.setAttribute('aria-label', dict.installTitle);
-      }
-
-      // Translate nav drawer links & buttons
-      const drawerHome = document.querySelector('#navDrawer a[href="#top"]');
-      if (drawerHome) drawerHome.textContent = dict.home;
-      const setTxt = (sel, txt) => {
-        const el = document.querySelector(sel);
-        if (!el) return;
-        const inner = el.querySelector('span');
-        if (inner) inner.textContent = txt;
-        else el.textContent = txt;
-      };
-      setTxt('#navDrawer [data-open-portal="lecture"]', dict.lectures);
-      setTxt('#navDrawer [data-open-portal="summary"]', dict.summaries);
-      setTxt('#navDrawer [data-open-portal="exam"]', dict.examCal);
-      setTxt('#navDrawer [data-open-portal="study"]', dict.studyCal);
-      setTxt('#navDrawer [data-open-portal="models"]', dict.models);
-      setTxt('#navDrawer a[href="#professorsSlide"]', dict.profEmails);
-      setTxt('#navDrawer a[href="#shareSlide"]', dict.siteLink);
-      setTxt('#navDrawer a[href="#goal"]', dict.goal);
-      setTxt('#navDrawer a[href="#contact"]', dict.contact);
-
-      // Hero quick buttons
-      setTxt('header [data-smooth-target="modelsSlide"]', dict.models);
-      setTxt('header [data-smooth-target="professorsSlide"]', dict.profShort);
-      setTxt('header [data-smooth-target="shareSlide"]', dict.siteLink);
-
-      // Professors slide heading & controls
-      const profH2 = document.querySelector('#professorsSlide h2');
-      if (profH2) profH2.textContent = dict.profEmails;
-      const profP = document.querySelector('#professorsSlide h2 ~ p');
-      if (profP) profP.textContent = dict.profHint;
-      const profInput = document.getElementById('professorsSearch');
-      if (profInput) profInput.placeholder = dict.profSearch;
-
-      // Update active option in menu
-      document.querySelectorAll('#langMenu .lang-opt').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === meta.code);
-      });
-
-      if (notify && typeof showToast === 'function') {
-        showToast(`${meta.label} • ${meta.name}`);
-      }
-    }
-
-    (function initLangSwitcher() {
-      const btn = document.getElementById('langSwitchBtn');
-      const menu = document.getElementById('langMenu');
-      if (!btn || !menu) return;
-
-      menu.innerHTML = GHOST_LANGS.map(l =>
-        `<button type="button" role="menuitem" class="lang-opt" data-lang="${l.code}"><span>${l.name}</span><span class="lang-opt-code">${l.label}</span></button>`
-      ).join('');
-
-      const closeMenu = () => {
-        menu.classList.remove('lang-menu-open');
-        btn.setAttribute('aria-expanded', 'false');
-      };
-      const openMenu = () => {
-        menu.classList.add('lang-menu-open');
-        btn.setAttribute('aria-expanded', 'true');
-      };
-
-      menu.querySelectorAll('.lang-opt').forEach(opt => {
-        opt.addEventListener('click', () => {
-          applyLanguage(opt.dataset.lang, true);
-          closeMenu();
-        });
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!menu.contains(e.target) && !btn.contains(e.target)) closeMenu();
-      });
-
-      // Single tap cycles to next language; Long press (~450ms) or right-click opens full menu
-      let pressTimer = null;
-      let longPressed = false;
-      const startPress = () => {
-        longPressed = false;
-        clearTimeout(pressTimer);
-        pressTimer = setTimeout(() => {
-          longPressed = true;
-          openMenu();
-        }, 450);
-      };
-      const cancelPress = () => clearTimeout(pressTimer);
-
-      btn.addEventListener('pointerdown', startPress, { passive: true });
-      btn.addEventListener('pointerup', cancelPress, { passive: true });
-      btn.addEventListener('pointerleave', cancelPress, { passive: true });
-      btn.addEventListener('pointercancel', cancelPress, { passive: true });
-      btn.addEventListener('contextmenu', (e) => {
-        e.preventDefault();
-        cancelPress();
-        openMenu();
-      });
-      btn.addEventListener('click', () => {
-        if (longPressed) {
-          longPressed = false;
-          return;
-        }
-        closeMenu();
-        const cur = getCurrentLang();
-        const idx = GHOST_LANGS.findIndex(l => l.code === cur);
-        const next = GHOST_LANGS[(idx + 1) % GHOST_LANGS.length];
-        applyLanguage(next.code, true);
-      });
-
-      applyLanguage(getCurrentLang(), false);
     })();
 
     load();
