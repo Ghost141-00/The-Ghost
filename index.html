@@ -1815,6 +1815,136 @@
     html.light-theme #entryGate .text-slate-400 {
       color: #334155 !important;
     }
+      /* === Realistic 4K Crystal-Glass Surfaces (No Neon Glows, Pure Optical Realism) === */
+    .glow-frame::before {
+      display: none !important;
+      animation: none !important;
+      opacity: 0 !important;
+    }
+    .glow-frame::after,
+    .glow-frame.tilt-3d::after {
+      display: none !important;
+    }
+    .glow-frame,
+    .ghost-card,
+    .prof-card,
+    .share-logo-btn {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.115) 0%, rgba(255, 255, 255, 0.032) 48%, rgba(255, 255, 255, 0.072) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        0 10px 28px rgba(0, 0, 0, 0.34) !important;
+      border-radius: 1.15rem;
+    }
+    .ghost-card {
+      background: linear-gradient(155deg, rgba(22, 32, 48, 0.88) 0%, rgba(10, 16, 27, 0.92) 55%, rgba(18, 28, 44, 0.88) 100%) !important;
+      border-radius: 1.5rem;
+    }
+    .prof-card {
+      background: linear-gradient(155deg, rgba(30, 41, 59, 0.86) 0%, rgba(12, 19, 32, 0.92) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.20) !important;
+      border-radius: 1.1rem;
+    }
+    /* Realistic glass buttons inside Hero, Drawer, Cards & Navbar */
+    header button.glow-frame,
+    .nav-action-pill,
+    .prof-scroll-btn,
+    .prof-copy-btn {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.10) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.28) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.48),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+        0 6px 16px rgba(0, 0, 0, 0.26) !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      header button.glow-frame:hover,
+      .nav-action-pill:hover,
+      .prof-scroll-btn:hover,
+      .prof-copy-btn:hover {
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 55%, rgba(255, 255, 255, 0.15) 100%) !important;
+        border-color: rgba(255, 255, 255, 0.46) !important;
+      }
+    }
+    /* Light Mode 4K Clear Optical Glass */
+    html.light-theme .glow-frame,
+    html.light-theme .ghost-card,
+    html.light-theme .prof-card,
+    html.light-theme .share-logo-btn {
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 246, 250, 0.88) 52%, rgba(255, 255, 255, 0.94) 100%) !important;
+      border: 1px solid rgba(15, 23, 42, 0.14) !important;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.05),
+        0 8px 22px rgba(15, 23, 42, 0.075) !important;
+    }
+    html.light-theme header button.glow-frame,
+    html.light-theme .nav-action-pill,
+    html.light-theme .prof-scroll-btn,
+    html.light-theme .prof-copy-btn {
+      background: linear-gradient(160deg, #FFFFFF 0%, #F1F5F9 60%, #FFFFFF 100%) !important;
+      border: 1px solid rgba(15, 23, 42, 0.16) !important;
+      color: #0F172A !important;
+      box-shadow:
+        inset 0 1.5px 0 #FFFFFF,
+        inset 0 -1px 0 rgba(15, 23, 42, 0.07),
+        0 4px 12px rgba(15, 23, 42, 0.08) !important;
+      text-shadow: none !important;
+    }
+    html.light-theme header button.glow-frame span { color: #0F172A !important; }
+    /* Install Progress Glass Modal */
+    #installProgressModal {
+      position: fixed;
+      inset: 0;
+      z-index: 135;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 9, 17, 0.72);
+    }
+    #installProgressModal.ip-open { display: flex; }
+    .ip-card {
+      width: min(86vw, 310px);
+      padding: 24px 22px;
+      border-radius: 24px;
+      text-align: center;
+      background: linear-gradient(155deg, rgba(28, 39, 58, 0.96), rgba(11, 17, 29, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    html.light-theme .ip-card {
+      background: linear-gradient(155deg, #FFFFFF, #F1F5F9);
+      border-color: rgba(15, 23, 42, 0.16);
+      color: #0F172A;
+    }
+    .ip-title { font-size: 14px; font-weight: 800; color: #F8FAFC; }
+    html.light-theme .ip-title { color: #0F172A; }
+    .ip-pct {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 28px;
+      font-weight: 900;
+      color: #FFF5D6;
+      margin: 10px 0 12px;
+    }
+    html.light-theme .ip-pct { color: #92400E; }
+    .ip-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    html.light-theme .ip-track { background: rgba(15, 23, 42, 0.10); }
+    .ip-bar {
+      width: 0%;
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #E5C985, #FFFFFF, #C084FC);
+      transition: width 0.12s linear;
+    }
+    .ip-note { font-size: 11px; color: #94A3B8; margin-top: 10px; line-height: 1.5; }
   </style>
   <meta name="theme-color" content="#06090F">
   <link rel="preload" as="image" href="assets/banner-dark.webp" type="image/webp" fetchpriority="high">
@@ -2009,6 +2139,14 @@
       </div>
     </div>
     <button type="button" class="wheel-close-btn" id="wheelCloseBtn">✕</button>
+  </div>
+    <div id="installProgressModal" role="status" aria-live="polite">
+    <div class="ip-card">
+      <div class="ip-title" id="ipTitle">جاري تحميل التطبيق...</div>
+      <div class="ip-pct" id="ipPct">0%</div>
+      <div class="ip-track"><div class="ip-bar" id="ipBar"></div></div>
+      <div class="ip-note" id="ipNote">The Ghost App</div>
+    </div>
   </div>
   <div id="thanksOverlay" aria-live="polite"></div>
 
@@ -3736,17 +3874,59 @@
       setTimeout(() => ov.classList.remove('thanks-show'), 2700);
     }
 
-    // === PWA Direct Install App Button ===
+    // === PWA Direct Install App Button + Animated Progress Counter (0% -> 100%) ===
     (function initInstallApp() {
       const installBtn = document.getElementById('installAppBtn');
+      const modal = document.getElementById('installProgressModal');
+      const pctEl = document.getElementById('ipPct');
+      const barEl = document.getElementById('ipBar');
+      const titleEl = document.getElementById('ipTitle');
+      const noteEl = document.getElementById('ipNote');
       if (!installBtn) return;
+
       let deferredPrompt = null;
+      let busy = false;
       const isStandalone = () =>
         window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
       if (isStandalone()) {
         installBtn.style.display = 'none';
         return;
+      }
+
+      const LOADING_LABELS = {
+        ar: 'جاري تجهيز وتحميل التطبيق...',
+        en: 'Preparing & downloading app...',
+        fr: 'Préparation et téléchargement...',
+        de: 'App wird vorbereitet...',
+        es: 'Preparando y descargando...',
+        ru: 'Подготовка и загрузка...',
+        ja: 'アプリを準備しています...',
+        'zh-Hans': '正在准备并下载应用...',
+        'zh-Hant': '正在準備並下載應用程式...'
+      };
+
+      function runProgressAnimation(onDone) {
+        if (!modal || !pctEl || !barEl) { onDone(); return; }
+        const lang = (typeof getCurrentLang === 'function') ? getCurrentLang() : 'ar';
+        if (titleEl) titleEl.textContent = LOADING_LABELS[lang] || LOADING_LABELS.ar;
+        if (noteEl) noteEl.textContent = 'The Ghost';
+        pctEl.textContent = '0%';
+        barEl.style.width = '0%';
+        modal.classList.add('ip-open');
+        let p = 0;
+        const timer = setInterval(() => {
+          p = Math.min(100, p + Math.floor(8 + Math.random() * 14));
+          pctEl.textContent = p + '%';
+          barEl.style.width = p + '%';
+          if (p >= 100) {
+            clearInterval(timer);
+            setTimeout(() => {
+              modal.classList.remove('ip-open');
+              onDone();
+            }, 260);
+          }
+        }, 90);
       }
 
       window.addEventListener('beforeinstallprompt', (e) => {
@@ -3761,22 +3941,28 @@
         showThanksCelebration();
       });
 
-      installBtn.addEventListener('click', async () => {
-        if (deferredPrompt) {
+      installBtn.addEventListener('click', () => {
+        if (busy) return;
+        busy = true;
+        runProgressAnimation(async () => {
           try {
-            deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            if (outcome === 'accepted') {
-              deferredPrompt = null;
-              installBtn.style.display = 'none';
+            if (deferredPrompt) {
+              deferredPrompt.prompt();
+              const { outcome } = await deferredPrompt.userChoice;
+              if (outcome === 'accepted') {
+                deferredPrompt = null;
+                installBtn.style.display = 'none';
+                showThanksCelebration();
+              }
+            } else {
+              if (typeof showToast === 'function' && typeof tMsg === 'function') {
+                showToast(tMsg('installHint'));
+              }
               showThanksCelebration();
             }
           } catch {}
-        } else {
-          // Browser has not issued native prompt yet (e.g. iOS / already queued / non-Chrome)
-          if (typeof showToast === 'function') showToast(tMsg('installHint'));
-          showThanksCelebration();
-        }
+          busy = false;
+        });
       });
     })();
 
