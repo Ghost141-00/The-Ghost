@@ -2416,6 +2416,457 @@
       background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
+  
+    /* =====================================================================
+       THE GHOST: CINEMATIC SAMURAI INTRO (Netflix + Xbox + Katana Slash)
+       ===================================================================== */
+    #ghostIntroSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #030408;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+    #ghostIntroSplash.intro-done {
+      opacity: 0;
+      transform: scale(1.12);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    /* Xbox-inspired radial energy orb + shockwave rings */
+    .intro-orb {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.52) 0%, rgba(147, 51, 234, 0.34) 42%, rgba(212, 180, 106, 0.14) 68%, transparent 78%);
+      filter: blur(18px);
+      transform: scale(0.1);
+      opacity: 0;
+      animation: introOrbPulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes introOrbPulse {
+      0% { transform: scale(0.1); opacity: 0; }
+      22% { transform: scale(1.35); opacity: 1; }
+      52% { transform: scale(1.85); opacity: 0.72; }
+      100% { transform: scale(3.4); opacity: 0; }
+    }
+    .intro-ring {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 2px solid rgba(52, 211, 153, 0.65);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.55), inset 0 0 22px rgba(168, 85, 247, 0.35);
+      transform: scale(0.25);
+      opacity: 0;
+      animation: introRingWave 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .intro-ring.ring-2 {
+      border-color: rgba(212, 180, 106, 0.72);
+      box-shadow: 0 0 32px rgba(212, 180, 106, 0.55);
+      animation-delay: 0.25s;
+    }
+    .intro-ring.ring-3 {
+      border-color: rgba(168, 85, 247, 0.75);
+      box-shadow: 0 0 36px rgba(168, 85, 247, 0.65);
+      animation-delay: 0.85s;
+    }
+    @keyframes introRingWave {
+      0% { transform: scale(0.25); opacity: 0; }
+      18% { opacity: 0.95; }
+      100% { transform: scale(4.8); opacity: 0; }
+    }
+    /* Diagonal Samurai Katana Slash */
+    .intro-katana-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+    }
+    .intro-katana-blade {
+      position: absolute;
+      top: 50%;
+      left: -35%;
+      width: 170%;
+      height: 4px;
+      transform: translateY(-50%) rotate(-24deg) scaleX(0);
+      transform-origin: left center;
+      background: linear-gradient(90deg, transparent 0%, rgba(168, 85, 247, 0.9) 28%, #FFFFFF 55%, #E5C985 78%, transparent 100%);
+      box-shadow: 0 0 18px #FFFFFF, 0 0 42px rgba(229, 201, 133, 0.9), 0 0 70px rgba(168, 85, 247, 0.85);
+      opacity: 0;
+      animation: katanaSlash 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+    }
+    .intro-katana-blade-2 {
+      position: absolute;
+      top: 50%;
+      right: -35%;
+      width: 170%;
+      height: 2.5px;
+      transform: translateY(-50%) rotate(18deg) scaleX(0);
+      transform-origin: right center;
+      background: linear-gradient(270deg, transparent 0%, rgba(52, 211, 153, 0.9) 30%, #FFFFFF 60%, #D4B46A 82%, transparent 100%);
+      box-shadow: 0 0 14px #FFFFFF, 0 0 32px rgba(52, 211, 153, 0.85);
+      opacity: 0;
+      animation: katanaSlashReverse 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.92s forwards;
+    }
+    @keyframes katanaSlash {
+      0% { transform: translateY(-50%) rotate(-24deg) scaleX(0); opacity: 0; }
+      25% { opacity: 1; }
+      65% { transform: translateY(-50%) rotate(-24deg) scaleX(1); opacity: 1; }
+      100% { transform: translateY(-50%) rotate(-24deg) scaleX(1.05); opacity: 0; height: 1px; }
+    }
+    @keyframes katanaSlashReverse {
+      0% { transform: translateY(-50%) rotate(18deg) scaleX(0); opacity: 0; }
+      28% { opacity: 1; }
+      70% { transform: translateY(-50%) rotate(18deg) scaleX(1); opacity: 1; }
+      100% { transform: translateY(-50%) rotate(18deg) scaleX(1.05); opacity: 0; }
+    }
+    .intro-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(229, 201, 133, 0.4) 38%, transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      animation: introFlashPop 0.48s ease-out 0.92s forwards;
+    }
+    @keyframes introFlashPop {
+      0% { opacity: 0; }
+      28% { opacity: 0.92; }
+      100% { opacity: 0; }
+    }
+    /* Netflix-style Centerpiece Emblem Surge */
+    .intro-center {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .intro-logo-frame {
+      width: 148px;
+      height: 148px;
+      border-radius: 2rem;
+      padding: 4px;
+      background: conic-gradient(from 0deg, #9333EA, #10B981, #E5C985, #FFFFFF, #9333EA);
+      box-shadow: 0 0 42px rgba(168, 85, 247, 0.65), 0 0 84px rgba(16, 185, 129, 0.35), 0 22px 60px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      transform: scale(0.45) rotate(-6deg);
+      animation: introLogoSurge 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.88s forwards;
+    }
+    .intro-logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 1.78rem;
+      display: block;
+      background: #07090F;
+    }
+    @keyframes introLogoSurge {
+      0% { opacity: 0; transform: scale(0.42) rotate(-8deg); filter: brightness(2.4) blur(4px); }
+      45% { opacity: 1; transform: scale(1.06) rotate(0deg); filter: brightness(1.3) blur(0); }
+      75% { opacity: 1; transform: scale(0.98) rotate(0deg); filter: brightness(1.05); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); filter: brightness(1); }
+    }
+    .intro-wordmark {
+      margin-top: 1.35rem;
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: clamp(2rem, 8vw, 3.15rem);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7DF9A 48%, #B8964C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 6px 24px rgba(212, 180, 106, 0.55));
+      opacity: 0;
+      transform: translateY(18px) scale(0.88);
+      animation: introWordReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) 1.25s forwards;
+    }
+    @keyframes introWordReveal {
+      0% { opacity: 0; transform: translateY(20px) scale(0.86); letter-spacing: 0.32em; }
+      100% { opacity: 1; transform: translateY(0) scale(1); letter-spacing: 0.12em; }
+    }
+    .intro-sub {
+      margin-top: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: rgba(226, 232, 240, 0.88);
+      letter-spacing: 0.04em;
+      opacity: 0;
+      animation: introSubFade 0.65s ease 1.62s forwards;
+    }
+    @keyframes introSubFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .intro-skip-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 10;
+      padding: 0.45rem 1rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #E2E8F0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .intro-skip-btn:hover { background: rgba(255, 255, 255, 0.18); transform: scale(1.04); }
+    @media (prefers-reduced-motion: reduce) {
+      .intro-orb, .intro-ring, .intro-katana-blade, .intro-katana-blade-2, .intro-flash { animation: none !important; opacity: 0 !important; }
+      .intro-logo-frame, .intro-wordmark, .intro-sub { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+
+    /* =====================================================================
+       PROGRES WEBETU APP-STYLE DASHBOARD & INSTANT FULL-SCREEN SUB-PAGES
+       ===================================================================== */
+    body.webetu-mode main > section.slide-band,
+    body.webetu-mode #top.slide-hero {
+      display: none !important;
+    }
+    body.webetu-mode {
+      padding-bottom: 84px;
+    }
+    #webetuDashboard {
+      display: none;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 1rem 0.9rem 2rem;
+    }
+    body.webetu-mode #webetuDashboard {
+      display: block;
+    }
+    .webetu-banner-card {
+      position: relative;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 1px solid rgba(212, 180, 106, 0.42);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+      margin-bottom: 1rem;
+      background: #0B1420;
+    }
+    .webetu-banner-card img {
+      width: 100%;
+      height: 152px;
+      object-fit: cover;
+      display: block;
+    }
+    .webetu-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(6, 9, 15, 0.78) 0%, rgba(6, 9, 15, 0.25) 55%, rgba(6, 9, 15, 0.85) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0.9rem 1rem;
+    }
+    .webetu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .webetu-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 104px;
+      padding: 1rem 0.75rem;
+      border-radius: 1.15rem;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-align: center;
+      line-height: 1.35;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease, box-shadow 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .webetu-tile:active {
+      transform: scale(0.95);
+      filter: brightness(1.08);
+    }
+    .webetu-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+    }
+    .webetu-tile svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .webetu-tile-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+    /* Tile color themes (emerald Progres feel blended with Ghost palette) */
+    .wt-emerald { background: linear-gradient(145deg, #0D9488 0%, #0F766E 100%); }
+    .wt-blue    { background: linear-gradient(145deg, #2563EB 0%, #1E40AF 100%); }
+    .wt-gold    { background: linear-gradient(145deg, #D97706 0%, #92400E 100%); }
+    .wt-indigo  { background: linear-gradient(145deg, #4F46E5 0%, #3730A3 100%); }
+    .wt-pink    { background: linear-gradient(145deg, #DB2777 0%, #9D174D 100%); }
+    .wt-cyan    { background: linear-gradient(145deg, #0891B2 0%, #155E75 100%); }
+    .wt-purple  { background: linear-gradient(145deg, #7C3AED 0%, #5B21B6 100%); }
+    .wt-teal    { background: linear-gradient(145deg, #059669 0%, #065F46 100%); }
+    .wt-slate   { background: linear-gradient(145deg, #334155 0%, #1E293B 100%); }
+    .wt-rose    { background: linear-gradient(145deg, #BE123C 0%, #881337 100%); }
+    .webetu-tile.span-2 {
+      grid-column: span 2;
+      min-height: 76px;
+      flex-direction: row;
+      justify-content: center;
+      gap: 0.7rem;
+    }
+    html.light-theme #webetuDashboard { color: #0F172A; }
+    html.light-theme .webetu-tile { box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14); }
+
+    /* Full-Screen Webetu Sub-Page Overlay (Matches screenshot 61721.jpg!) */
+    #webetuViewOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 88;
+      background: #0B1018;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    #webetuViewOverlay.wv-open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    html.light-theme #webetuViewOverlay {
+      background: #F4EFE6;
+    }
+    .wv-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: var(--wv-bar, #0D9488);
+      color: #FFFFFF;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+      position: relative;
+      z-index: 2;
+    }
+    .wv-back-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+    .wv-back-btn:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.3); }
+    .wv-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      text-align: center;
+      flex: 1;
+    }
+    .wv-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 1rem 0.75rem 2.5rem;
+    }
+    .wv-body .slide-band {
+      border: none !important;
+      background: transparent !important;
+      padding-top: 0.5rem !important;
+      padding-bottom: 1.25rem !important;
+    }
+    .wv-body .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    /* Fixed Bottom Navigation Bar (Matches screenshot 61720.jpg!) */
+    #webetuBottomNav {
+      position: fixed;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      max-width: 560px;
+      margin: 0 auto;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      background: rgba(17, 24, 39, 0.96);
+      border: 1px solid rgba(212, 180, 106, 0.26);
+      border-radius: 1.2rem;
+      padding: 5px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(14px);
+    }
+    html.light-theme #webetuBottomNav {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(15, 23, 42, 0.14);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+    }
+    .wbn-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 6px;
+      border-radius: 0.95rem;
+      color: #94A3B8;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .wbn-item.wbn-active {
+      background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.42);
+    }
+    .wbn-item svg {
+      width: 21px;
+      height: 21px;
+    }
+
   </style>
   <meta name="theme-color" content="#06090F">
   <link rel="preload" as="image" href="assets/banner-dark.webp" type="image/webp" fetchpriority="high">
@@ -2425,7 +2876,28 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="The Ghost" />
 </head>
-<body class="flex flex-col min-h-screen">
+<body class="webetu-mode flex flex-col min-h-screen">
+  <!-- Cinematic Samurai Intro Splash (Netflix + Xbox + Katana Slash) -->
+  <div id="ghostIntroSplash" role="presentation" aria-hidden="false">
+    <div class="intro-orb"></div>
+    <div class="intro-ring"></div>
+    <div class="intro-ring ring-2"></div>
+    <div class="intro-ring ring-3"></div>
+    <div class="intro-katana-wrap">
+      <div class="intro-katana-blade"></div>
+      <div class="intro-katana-blade-2"></div>
+    </div>
+    <div class="intro-flash"></div>
+    <div class="intro-center">
+      <div class="intro-logo-frame">
+        <img src="the_ghost_logo.jpg?v=2" alt="The Ghost Samurai Logo" onerror="this.src='icon-192.png'" />
+      </div>
+      <div class="intro-wordmark" dir="ltr">THE GHOST</div>
+      <div class="intro-sub">بوابة طلبة علم الاجتماع • جامعة ابن خلدون تيارت</div>
+    </div>
+    <button type="button" id="introSkipBtn" class="intro-skip-btn">تخطي ✕</button>
+  </div>
+
   <div id="netStatusBanner" class="hidden" role="status" aria-live="polite">
     <span id="netStatusMsg">الاتصال بالإنترنت ضعيف أو مقطوع.</span>
     <button id="netRetryBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 text-[#071019] text-xs font-extrabold cursor-pointer shrink-0">إعادة المحاولة ↻</button>
@@ -2715,6 +3187,83 @@
   </header>
 
   <main class="flex-1">
+
+    <!-- PROGRES Webetu-Style App Home Grid -->
+    <div id="webetuDashboard" aria-label="بوابة الطالب - الصفحة الرئيسية">
+      <div class="webetu-banner-card">
+        <img src="assets/banner-dark.webp" alt="The Ghost" class="banner-img-dark" onerror="this.style.display='none'" />
+        <img src="assets/banner-light.webp" alt="The Ghost" class="banner-img-light hidden" onerror="this.style.display='none'" />
+        <div class="webetu-banner-overlay">
+          <div class="text-[11px] font-extrabold text-[#E5C985] tracking-wide">جامعة ابن خلدون — تيارت</div>
+          <div class="text-lg sm:text-xl font-black text-white leading-tight">بوابة طالب علم الاجتماع</div>
+          <div class="text-[11px] text-slate-200 font-semibold mt-0.5">اضغط على أي خانة لفتحها مباشرةً دون تمرير</div>
+        </div>
+      </div>
+
+      <div class="webetu-grid">
+        <button type="button" data-open-portal="lecture" class="webetu-tile wt-blue">
+          <span class="webetu-tile-badge" id="wtLecturesBadge">مكتبة</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>المحاضرات</span>
+        </button>
+
+        <button type="button" data-open-portal="summary" class="webetu-tile wt-gold">
+          <span class="webetu-tile-badge" id="wtSummariesBadge">PDF</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>الملخصات</span>
+        </button>
+
+        <button type="button" data-open-portal="exam" class="webetu-tile wt-emerald">
+          <span class="webetu-tile-badge" id="wtExamsBadge">مواعيد</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>رزمانة الامتحانات</span>
+        </button>
+
+        <button type="button" data-open-portal="study" class="webetu-tile wt-indigo">
+          <span class="webetu-tile-badge" id="wtStudyBadge">جدول</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span>رزمانة الدراسة</span>
+        </button>
+
+        <button type="button" data-open-portal="models" class="webetu-tile wt-pink">
+          <span class="webetu-tile-badge" id="wtModelsBadge">نماذج</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>نماذج الامتحانات</span>
+        </button>
+
+        <button type="button" data-open-view="professors" class="webetu-tile wt-cyan">
+          <span class="webetu-tile-badge" id="wtProfBadge">دليل</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>بريد الأساتذة</span>
+        </button>
+
+        <button type="button" data-open-view="share" class="webetu-tile wt-purple">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>مشاركة و QR</span>
+        </button>
+
+        <button type="button" id="wtOpenTourBtn" class="webetu-tile wt-teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>دليل الاستخدام</span>
+        </button>
+
+        <button type="button" data-open-view="goal" class="webetu-tile wt-slate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>ما غايتنا</span>
+        </button>
+
+        <button type="button" data-open-view="notice" class="webetu-tile wt-rose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>تنويه مهم</span>
+        </button>
+
+        <button type="button" data-open-view="contact" class="webetu-tile wt-gold span-2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>تواصل معنا</span>
+        </button>
+      </div>
+    </div>
+
     <!-- SLIDE 1: المحاضرات (Opens 3D Portal Overlay) -->
     <section id="lecturesSlide" class="slide-band slide-lectures py-14 sm:py-20">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal tilt-stage">
@@ -4612,23 +5161,25 @@
         showThanksCelebration();
       });
 
+      const APK_DOWNLOAD_URL = 'https://github.com/Ghost141-00/The-Ghost/releases/download/v1.0.0/the-ghost.apk';
+
+      function triggerApkDownload() {
+        const a = document.createElement('a');
+        a.href = APK_DOWNLOAD_URL;
+        a.setAttribute('download', 'the-ghost.apk');
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
       installBtn.addEventListener('click', () => {
         if (busy) return;
         busy = true;
-        runProgressAnimation(async () => {
+        runProgressAnimation(() => {
           try {
-            if (deferredPrompt) {
-              deferredPrompt.prompt();
-              const { outcome } = await deferredPrompt.userChoice;
-              if (outcome === 'accepted') {
-                deferredPrompt = null;
-                installBtn.style.display = 'none';
-                showThanksCelebration();
-              }
-            } else {
-              if (typeof showToast === 'function' && typeof tMsg === 'function') {
-                showToast(tMsg('installHint'));
-              }
+            triggerApkDownload();
+            if (typeof showThanksCelebration === 'function') {
               showThanksCelebration();
             }
           } catch {}
@@ -4980,47 +5531,6 @@
     });
 
 
-    // === PWA Install App Button ===
-    (function initInstallApp() {
-      const installBtn = document.getElementById('installAppBtn');
-      if (!installBtn) return;
-      let deferredPrompt = null;
-      const isStandalone = () =>
-        window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-
-      if (isStandalone()) {
-        installBtn.style.display = 'none';
-        return;
-      }
-
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        installBtn.style.display = 'inline-flex';
-      });
-
-      window.addEventListener('appinstalled', () => {
-        deferredPrompt = null;
-        installBtn.style.display = 'none';
-        if (typeof showToast === 'function') showToast(tMsg('installed'));
-      });
-
-      installBtn.addEventListener('click', async () => {
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          try {
-            const { outcome } = await deferredPrompt.userChoice;
-            if (outcome === 'accepted') {
-              deferredPrompt = null;
-              installBtn.style.display = 'none';
-            }
-          } catch {}
-        } else {
-          if (typeof showToast === 'function') showToast(tMsg('installHint'));
-        }
-      });
-    })();
-
     load();
   </script>
 
@@ -5346,6 +5856,255 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeGhostTour();
       });
+    })();
+  </script>
+
+
+  <!-- Full-Screen Webetu Sub-Page Overlay -->
+  <div id="webetuViewOverlay" role="dialog" aria-modal="true" aria-label="عرض القسم">
+    <div class="wv-header" id="wvHeader">
+      <button type="button" id="wvBackBtn" class="wv-back-btn" aria-label="رجوع إلى الرئيسية">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <div class="wv-title" id="wvTitle">القسم</div>
+      <div style="width:42px;"></div>
+    </div>
+    <div class="wv-body" id="wvBody"></div>
+  </div>
+
+  <!-- Fixed Bottom Navigation Bar (PROGRES Webetu Style) -->
+  <nav id="webetuBottomNav" aria-label="شريط التنقل السفلي">
+    <button type="button" class="wbn-item wbn-active" data-wbn="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button type="button" class="wbn-item" data-wbn="lectures">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>المحاضرات</span>
+    </button>
+    <button type="button" class="wbn-item" data-wbn="summaries">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>الملخصات</span>
+    </button>
+    <button type="button" class="wbn-item" data-wbn="professors">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span>الأساتذة</span>
+    </button>
+  </nav>
+
+  <script>
+    // === 1. Samurai Katana + Netflix + Xbox Intro Controller ===
+    (function initSamuraiIntro() {
+      const splash = document.getElementById('ghostIntroSplash');
+      const skipBtn = document.getElementById('introSkipBtn');
+      if (!splash) return;
+      let closed = false;
+      function closeIntro() {
+        if (closed) return;
+        closed = true;
+        splash.classList.add('intro-done');
+        setTimeout(() => { try { splash.remove(); } catch {} }, 700);
+      }
+      if (skipBtn) skipBtn.addEventListener('click', closeIntro);
+      splash.addEventListener('click', (e) => {
+        if (e.target === splash) closeIntro();
+      });
+      setTimeout(closeIntro, 2750);
+    })();
+
+    // === 2. PROGRES Webetu Instant Sub-Page Controller (Zero Vertical Scrolling!) ===
+    (function initWebetuMode() {
+      const overlay = document.getElementById('webetuViewOverlay');
+      const header = document.getElementById('wvHeader');
+      const titleEl = document.getElementById('wvTitle');
+      const bodyEl = document.getElementById('wvBody');
+      const backBtn = document.getElementById('wvBackBtn');
+      if (!overlay || !bodyEl) return;
+
+      const views = {
+        professors: {
+          title: 'بريد أساتذة قسم علم الاجتماع',
+          color: 'linear-gradient(135deg, #0891B2, #0E7490)',
+          ids: ['professorsSlide']
+        },
+        share: {
+          title: 'مشاركة المنصة ورمز QR',
+          color: 'linear-gradient(135deg, #7C3AED, #5B21B6)',
+          ids: ['shareSlide']
+        },
+        goal: {
+          title: 'ما غايتنا',
+          color: 'linear-gradient(135deg, #334155, #1E293B)',
+          ids: ['goal']
+        },
+        notice: {
+          title: 'تنويه مهم',
+          color: 'linear-gradient(135deg, #BE123C, #881337)',
+          ids: ['notice']
+        },
+        contact: {
+          title: 'تواصل معنا',
+          color: 'linear-gradient(135deg, #BE123C, #881337)',
+          ids: ['contact']
+        }
+      };
+
+      const mountedState = [];
+
+      function restoreMounted() {
+        while (mountedState.length) {
+          const item = mountedState.pop();
+          if (item.placeholder && item.placeholder.parentNode) {
+            item.placeholder.parentNode.insertBefore(item.el, item.placeholder);
+            item.placeholder.remove();
+          }
+        }
+      }
+
+      function setBottomActive(key) {
+        document.querySelectorAll('#webetuBottomNav .wbn-item').forEach(b => {
+          b.classList.toggle('wbn-active', b.dataset.wbn === key);
+        });
+      }
+
+      function closeView() {
+        overlay.classList.remove('wv-open');
+        setTimeout(() => {
+          restoreMounted();
+          bodyEl.innerHTML = '';
+        }, 280);
+        setBottomActive('home');
+      }
+
+      function openView(key) {
+        const cfg = views[key];
+        if (!cfg) return;
+        restoreMounted();
+        bodyEl.innerHTML = '';
+        header.style.setProperty('--wv-bar', cfg.color);
+        titleEl.textContent = cfg.title;
+
+        cfg.ids.forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const ph = document.createComment('wv-ph-' + id);
+          el.parentNode.insertBefore(ph, el);
+          mountedState.push({ el, placeholder: ph });
+          el.style.display = 'block';
+          el.classList.add('is-visible');
+          bodyEl.appendChild(el);
+        });
+
+        bodyEl.scrollTop = 0;
+        overlay.classList.add('wv-open');
+        setBottomActive(key === 'professors' ? 'professors' : 'home');
+        try { history.pushState({ webetuView: key }, ''); } catch {}
+      }
+
+      backBtn.addEventListener('click', closeView);
+      window.addEventListener('popstate', () => {
+        if (overlay.classList.contains('wv-open')) closeView();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('wv-open')) closeView();
+      });
+
+      // Bind dashboard & drawer view triggers
+      document.querySelectorAll('[data-open-view]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          closeDrawerIfOpen();
+          openView(el.dataset.openView);
+        });
+      });
+
+      // Intercept drawer anchor links (#professorsSlide, #shareSlide, #goal, #contact, #top) so they never scroll!
+      const anchorMap = {
+        '#professorsSlide': 'professors',
+        '#shareSlide': 'share',
+        '#goal': 'goal',
+        '#notice': 'notice',
+        '#contact': 'contact'
+      };
+      function closeDrawerIfOpen() {
+        const dr = document.getElementById('navDrawer');
+        const bd = document.getElementById('drawerBackdrop');
+        if (dr) dr.classList.add('drawer-closed');
+        if (bd) bd.classList.add('hidden');
+      }
+      document.querySelectorAll('#navDrawer a.drawer-link').forEach(a => {
+        const href = a.getAttribute('href');
+        if (href === '#top') {
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeDrawerIfOpen();
+            closeView();
+          });
+        } else if (anchorMap[href]) {
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeDrawerIfOpen();
+            openView(anchorMap[href]);
+          });
+        }
+      });
+
+      // Guide tile button
+      const wtTour = document.getElementById('wtOpenTourBtn');
+      const drawerTour = document.getElementById('openTourDrawerBtn');
+      if (wtTour) {
+        wtTour.addEventListener('click', () => {
+          if (drawerTour) drawerTour.click();
+        });
+      }
+
+      // Bottom navigation bar
+      document.querySelectorAll('#webetuBottomNav .wbn-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.wbn;
+          if (target === 'home') {
+            closeView();
+            const po = document.getElementById('portalOverlay');
+            if (po && po.classList.contains('portal-open')) {
+              const cb = document.getElementById('portalCloseBtn');
+              if (cb) cb.click();
+            }
+          } else if (target === 'lectures') {
+            closeView();
+            const trigger = document.querySelector('#webetuDashboard [data-open-portal="lecture"]');
+            if (trigger) trigger.click();
+            setBottomActive('lectures');
+          } else if (target === 'summaries') {
+            closeView();
+            const trigger = document.querySelector('#webetuDashboard [data-open-portal="summary"]');
+            if (trigger) trigger.click();
+            setBottomActive('summaries');
+          } else if (target === 'professors') {
+            openView('professors');
+          }
+        });
+      });
+
+      // Mirror live badge counts onto dashboard tiles
+      function syncBadges() {
+        const map = [
+          ['lecturesTotalBadge', 'wtLecturesBadge'],
+          ['summariesTotalBadge', 'wtSummariesBadge'],
+          ['examsTotalBadge', 'wtExamsBadge'],
+          ['studyTotalBadge', 'wtStudyBadge'],
+          ['modelsTotalBadge', 'wtModelsBadge'],
+          ['professorsCountBadge', 'wtProfBadge']
+        ];
+        map.forEach(([srcId, dstId]) => {
+          const s = document.getElementById(srcId);
+          const d = document.getElementById(dstId);
+          if (s && d && s.textContent.trim()) {
+            d.textContent = s.textContent.trim();
+          }
+        });
+      }
+      setInterval(syncBadges, 1500);
+      setTimeout(syncBadges, 600);
     })();
   </script>
 
