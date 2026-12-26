@@ -2076,6 +2076,42 @@
     }
     .pdf-slow-tip.hidden { display: none; }
 
+  
+    /* === Low-End Phone Smoothness: Pause Animations When Tab Is Hidden === */
+    html.tab-hidden *,
+    html.tab-hidden *::before,
+    html.tab-hidden *::after {
+      animation-play-state: paused !important;
+    }
+    /* === Network Status / Offline Banner === */
+    #netStatusBanner {
+      position: fixed;
+      top: 0.65rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 260;
+      width: min(94vw, 520px);
+      padding: 0.6rem 0.9rem;
+      border-radius: 0.95rem;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      background: linear-gradient(145deg, rgba(24, 18, 8, 0.97), rgba(15, 23, 42, 0.96));
+      color: #FEF3C7;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    html.light-theme #netStatusBanner {
+      background: linear-gradient(145deg, rgba(255, 251, 235, 0.98), rgba(254, 243, 199, 0.96));
+      color: #78350F;
+      border-color: rgba(217, 119, 6, 0.45);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    }
+    #netStatusBanner.hidden { display: none !important; }
+
   </style>
   <meta name="theme-color" content="#06090F">
   <link rel="preload" as="image" href="assets/banner-dark.webp" type="image/webp" fetchpriority="high">
@@ -2086,6 +2122,10 @@
   <meta name="apple-mobile-web-app-title" content="The Ghost" />
 </head>
 <body class="flex flex-col min-h-screen">
+  <div id="netStatusBanner" class="hidden" role="status" aria-live="polite">
+    <span id="netStatusMsg">الاتصال بالإنترنت ضعيف أو مقطوع.</span>
+    <button id="netRetryBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 text-[#071019] text-xs font-extrabold cursor-pointer shrink-0">إعادة المحاولة ↻</button>
+  </div>
   <div id="scrollProgress"></div>
   <div id="themeRippleOverlay" aria-hidden="true">
     <div id="katanaHalfTop" class="katana-half katana-half-top"></div>
@@ -2347,7 +2387,7 @@
         </div>
 
         <p class="text-sm sm:text-base text-slate-200 font-semibold mt-4 max-w-3xl leading-relaxed">
-          مكتبة الرقمية خاص لتخصص علم الاجتماع لجميع المستويات و التخصصات -جامعة إبن خلدون -تيارت-
+          المكتبة الرقمية الخاصة بتخصص علم الاجتماع لجميع المستويات والتخصصات — جامعة ابن خلدون، تيارت
         </p>
 
         <!-- Quick Cinematic Smooth-Scroll Buttons (Balanced Pyramid Layout) -->
@@ -3443,40 +3483,102 @@
       }
     });
 
+    function _showNetBanner(msg, showRetry = true) {
+      const b = document.getElementById('netStatusBanner');
+      const m = document.getElementById('netStatusMsg');
+      const r = document.getElementById('netRetryBtn');
+      if (!b || !m) return;
+      m.textContent = msg;
+      if (r) r.classList.toggle('hidden', !showRetry);
+      b.classList.remove('hidden');
+    }
+    function _hideNetBanner() {
+      const b = document.getElementById('netStatusBanner');
+      if (b) b.classList.add('hidden');
+    }
+
+    async function fetchJsonSafe(url, retries = 1, timeoutMs = 12000) {
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+        try {
+          const res = await fetch(url, { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined });
+          if (timer) clearTimeout(timer);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          return { ok: true, data: Array.isArray(data) ? data : [] };
+        } catch (err) {
+          if (timer) clearTimeout(timer);
+          if (attempt === retries) return { ok: false, data: [] };
+          await new Promise(r => setTimeout(r, 700));
+        }
+      }
+      return { ok: false, data: [] };
+    }
+
+    let _loadFailedAny = false;
+
     async function load() {
-      try {
-        const res = await fetch('files.json', { cache:'no-cache' });
-        files = res.ok ? await res.json() : [];
-      } catch { files = []; }
+      if (navigator.onLine === false) {
+        _showNetBanner('أنت الآن بدون اتصال بالإنترنت — قد لا تظهر الملفات الجديدة.', true);
+      }
+      const [rFiles, rExams, rStudy, rModels, rProfs] = await Promise.all([
+        fetchJsonSafe('files.json'),
+        fetchJsonSafe('exams.json'),
+        fetchJsonSafe('study.json'),
+        fetchJsonSafe('models.json'),
+        fetchJsonSafe('professors.json')
+      ]);
 
-      try {
-        const exRes = await fetch('exams.json', { cache:'no-cache' });
-        exams = exRes.ok ? await exRes.json() : [];
-      } catch { exams = []; }
+      files = rFiles.data;
+      exams = rExams.data;
+      study = rStudy.data;
+      models = rModels.data;
+      professors = rProfs.data;
 
-      try {
-        const stRes = await fetch('study.json', { cache:'no-cache' });
-        study = stRes.ok ? await stRes.json() : [];
-      } catch { study = []; }
+      _loadFailedAny = !(rFiles.ok && rExams.ok && rStudy.ok && rModels.ok && rProfs.ok);
+      if (_loadFailedAny) {
+        _showNetBanner('تعذّر تحميل بعض القوائم بسبب ضعف الاتصال أو الخادم.', true);
+      } else if (navigator.onLine !== false) {
+        _hideNetBanner();
+      }
 
-      try {
-        const mdRes = await fetch('models.json', { cache:'no-cache' });
-        models = mdRes.ok ? await mdRes.json() : [];
-      } catch { models = []; }
-
-      try {
-        const prRes = await fetch('professors.json', { cache:'no-cache' });
-        professors = prRes.ok ? await prRes.json() : [];
-      } catch { professors = []; }
       renderProfessors();
 
       const lecCnt = files.filter(f => detectCategory(f) === 'lecture').length;
       const sumCnt = files.filter(f => detectCategory(f) === 'summary').length;
-      document.getElementById('lecturesTotalBadge').textContent = lecCnt + ' ملف متاح';
-      document.getElementById('summariesTotalBadge').textContent = sumCnt + ' ملف متاح';
+      const lBadge = document.getElementById('lecturesTotalBadge');
+      const sBadge = document.getElementById('summariesTotalBadge');
+      if (lBadge) lBadge.textContent = rFiles.ok ? (lecCnt + ' ملف متاح') : 'أعد المحاولة';
+      if (sBadge) sBadge.textContent = rFiles.ok ? (sumCnt + ' ملف متاح') : 'أعد المحاولة';
 
       renderExams();
     }
+
+    // Network & battery/freeze resilience
+    const _netRetryBtn = document.getElementById('netRetryBtn');
+    if (_netRetryBtn) {
+      _netRetryBtn.addEventListener('click', () => {
+        _showNetBanner('جارٍ إعادة تحميل القوائم...', false);
+        load();
+      });
+    }
+    window.addEventListener('offline', () => {
+      _showNetBanner('انقطع الاتصال بالإنترنت — تحقّق من الشبكة ثم أعد المحاولة.', true);
+    });
+    window.addEventListener('online', () => {
+      if (_loadFailedAny) {
+        load();
+      } else {
+        _hideNetBanner();
+      }
+    });
+    document.addEventListener('visibilitychange', () => {
+      document.documentElement.classList.toggle('tab-hidden', document.hidden);
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    });
 
     function renderExams() {
       const badge = document.getElementById('examsTotalBadge');
@@ -4244,7 +4346,7 @@
 
     const GHOST_I18N = {
       ar: {
-        home: 'الرئيسية', heroSub: 'مكتبة الرقمية خاص لتخصص علم الاجتماع لجميع المستويات و التخصصات -جامعة إبن خلدون -تيارت-',
+        home: 'الرئيسية', heroSub: 'المكتبة الرقمية الخاصة بتخصص علم الاجتماع لجميع المستويات والتخصصات — جامعة ابن خلدون، تيارت',
         lectures: 'المحاضرات', summaries: 'الملخصات', examCal: 'رزمانة الإمتحانات', examCalFull: 'رزمانة سير الإمتحانات',
         studyCal: 'رزمانة الدراسة', studyCalFull: 'رزمانة سير الدراسة', models: 'نماذج الإمتحانات',
         profEmails: 'بريد إلكتروني الخاص بأساتذة قسم علم الاجتماع', profShort: 'بريد أساتذة القسم',
