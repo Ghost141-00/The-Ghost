@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "dev.pages.the_ghost_cfy.twa",
+        "sha256_cert_fingerprints": ["89:EB:96:8D:ED:5C:25:12:DC:74:51:F8:3D:7A:51:82:02:34:F1:61:51:FB:1B:96:4B:D0:A1:57:C1:B7:8B:82"]
+      }
+    }]
