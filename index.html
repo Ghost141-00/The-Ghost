@@ -1754,6 +1754,67 @@
       from { opacity: 1; transform: translate(0, 0) scale(1); }
       to   { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.2); }
     }
+      /* === High-Contrast Brand Name Fix (Dark & Light Mode) === */
+    .brand-shadow-name,
+    .drawer-brand-name,
+    #entryGate .brand-shadow-name,
+    #navDrawer .drawer-brand-name {
+      color: #FFFFFF !important;
+      opacity: 1 !important;
+      text-shadow: 0 1px 8px rgba(229, 201, 133, 0.25);
+    }
+    html.light-theme .brand-shadow-name,
+    html.light-theme .drawer-brand-name,
+    html.light-theme #entryGate .brand-shadow-name,
+    html.light-theme #navDrawer .drawer-brand-name {
+      color: #0F172A !important;
+      text-shadow: none !important;
+    }
+    /* Crisp Light Mode styling for Radial Language Wheel */
+    html.light-theme #gtaLangWheel {
+      background: radial-gradient(circle at center, rgba(244, 239, 230, 0.90) 0%, rgba(226, 232, 240, 0.96) 76%);
+    }
+    html.light-theme .wheel-hub {
+      background: #FFFDF9;
+      border-color: #B48634;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+    }
+    html.light-theme .wheel-hub-code { color: #0F172A; }
+    html.light-theme .wheel-hub-name { color: #92400E; }
+    html.light-theme .wheel-slot {
+      background: #FFFDF9;
+      border-color: rgba(180, 134, 52, 0.45);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+    }
+    html.light-theme .wheel-slot .ws-code { color: #0F172A; }
+    html.light-theme .wheel-slot .ws-name { color: #475569; }
+    html.light-theme .wheel-slot.is-active {
+      background: linear-gradient(135deg, #FEF3C7, #EDE9FE);
+      border-color: #92400E;
+    }
+    html.light-theme .wheel-slot.is-active .ws-code { color: #78350F; }
+    html.light-theme .wheel-close-btn {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+    /* Fix Ghost-_Shadow inside #notice for Light Mode too */
+    html.light-theme #notice span[dir="ltr"] { color: #9F1239 !important; font-weight: 800; }
+    /* Brighter Light Mode card readability (less muddy/dark) */
+    html.light-theme .ghost-card {
+      background: #FFFFFF !important;
+      border-color: rgba(180, 134, 52, 0.34) !important;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+    }
+    html.light-theme #entryGate .gate-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8F4EC 100%) !important;
+      color: #0F172A !important;
+    }
+    html.light-theme #entryGate .text-slate-200,
+    html.light-theme #entryGate .text-slate-300,
+    html.light-theme #entryGate .text-slate-400 {
+      color: #334155 !important;
+    }
   </style>
   <meta name="theme-color" content="#06090F">
   <link rel="preload" as="image" href="assets/banner-dark.webp" type="image/webp" fetchpriority="high">
@@ -1935,7 +1996,7 @@
       </div>
     </div>
   </nav>
-  <div id="gtaLangWheel" role="dialog" aria-modal="true" aria-label="Language Wheel">
+  <div id="gtaLangWheel" role="dialog" aria-modal="true" aria-label="اختيار اللغة">
     <div class="wheel-stage" id="wheelStage">
       <svg class="wheel-ring-svg" viewBox="0 0 360 360" aria-hidden="true">
         <circle cx="180" cy="180" r="142" fill="none" stroke="rgba(212,180,106,0.22)" stroke-width="1.5" stroke-dasharray="5 6"/>
@@ -1944,7 +2005,7 @@
       <div class="wheel-hub" id="wheelHub">
         <div class="wheel-hub-code" id="wheelHubCode">AR</div>
         <div class="wheel-hub-name" id="wheelHubName">العربية</div>
-        <div class="wheel-hub-hint">GTA Wheel</div>
+        
       </div>
     </div>
     <button type="button" class="wheel-close-btn" id="wheelCloseBtn">✕</button>
