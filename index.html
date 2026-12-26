@@ -1945,6 +1945,137 @@
       transition: width 0.12s linear;
     }
     .ip-note { font-size: 11px; color: #94A3B8; margin-top: 10px; line-height: 1.5; }
+  
+    /* === Universal Crystal-Glass PDF Viewer (Zero Black-Screen) === */
+    #pdfModal {
+      background: rgba(5, 9, 16, 0.96);
+    }
+    html.light-theme #pdfModal {
+      background: rgba(241, 245, 249, 0.98);
+    }
+    .pdf-modal-header {
+      background: linear-gradient(180deg, rgba(13, 27, 42, 0.98) 0%, rgba(9, 19, 31, 0.96) 100%);
+      border-bottom: 1px solid rgba(212, 180, 106, 0.42);
+      color: #F8FAFC;
+    }
+    html.light-theme .pdf-modal-header {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.96) 100%);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.14);
+      color: #0F172A;
+    }
+    html.light-theme .pdf-modal-header #closePdf {
+      background: rgba(15, 23, 42, 0.08);
+      color: #0F172A;
+    }
+    html.light-theme .pdf-modal-header #closePdf:hover {
+      background: rgba(225, 29, 72, 0.16);
+      color: #9F1239;
+    }
+    .pdf-viewer-bar {
+      background: rgba(10, 20, 34, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.45rem 0.75rem;
+    }
+    html.light-theme #pdfHintText { color: #334155 !important; }
+    html.light-theme .pdf-viewer-bar {
+      background: rgba(226, 232, 240, 0.92);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.10);
+    }
+    .pdf-mode-btn {
+      padding: 0.32rem 0.72rem;
+      border-radius: 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #CBD5E1;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      touch-action: manipulation;
+    }
+    html.light-theme .pdf-mode-btn {
+      border-color: rgba(15, 23, 42, 0.16);
+      background: rgba(255, 255, 255, 0.85);
+      color: #334155;
+    }
+    .pdf-mode-btn:active { transform: scale(0.95); }
+    .pdf-mode-btn.is-active {
+      background: linear-gradient(135deg, rgba(212, 180, 106, 0.95), rgba(184, 150, 76, 0.95));
+      color: #071019 !important;
+      border-color: rgba(253, 230, 138, 0.8);
+      box-shadow: 0 2px 10px rgba(212, 180, 106, 0.28);
+    }
+    .pdf-spinner {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      border: 3.5px solid rgba(212, 180, 106, 0.22);
+      border-top-color: #D4B46A;
+      animation: pdfSpin 0.85s linear infinite;
+    }
+    @keyframes pdfSpin {
+      to { transform: rotate(360deg); }
+    }
+    .pdf-stage {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      background: #0F172A;
+    }
+    html.light-theme .pdf-stage {
+      background: #E2E8F0;
+    }
+    .pdf-loading-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: rgba(7, 13, 23, 0.94);
+      color: #E2E8F0;
+      text-align: center;
+      padding: 1.25rem;
+    }
+    html.light-theme .pdf-loading-overlay {
+      background: rgba(248, 250, 252, 0.95);
+      color: #0F172A;
+    }
+    .pdf-loading-overlay.hidden { display: none; }
+    .pdf-slow-tip {
+      position: absolute;
+      left: 50%;
+      bottom: 0.9rem;
+      transform: translateX(-50%);
+      z-index: 6;
+      width: min(94vw, 540px);
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.94));
+      border: 1px solid rgba(212, 180, 106, 0.45);
+      border-radius: 1rem;
+      padding: 0.75rem 0.9rem;
+      color: #F1F5F9;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    html.light-theme .pdf-slow-tip {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(241, 245, 249, 0.96));
+      color: #0F172A;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    }
+    .pdf-slow-tip.hidden { display: none; }
+
   </style>
   <meta name="theme-color" content="#06090F">
   <link rel="preload" as="image" href="assets/banner-dark.webp" type="image/webp" fetchpriority="high">
@@ -2672,16 +2803,46 @@
     </div>
   </footer>
 
-  <!-- PDF Viewer Modal (topmost z-index above portal) -->
-  <div id="pdfModal" class="fixed inset-0 z-[130] hidden bg-[#050910]/95 flex flex-col">
-    <div class="bg-[#0D1B2A] border-b border-[#D4B46A]/50 px-4 py-3 flex items-center justify-between text-white gap-2">
-      <div class="flex items-center gap-3 min-w-0">
-        <button id="closePdf" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer shrink-0">إغلاق ✕</button>
-        <h3 id="pdfTitle" class="text-sm sm:text-base font-bold truncate"></h3>
+  <!-- Universal Crystal-Glass PDF Viewer Modal (Desktop + Android + iOS + In-App Safe) -->
+  <div id="pdfModal" class="fixed inset-0 z-[130] hidden flex flex-col" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+    <div class="pdf-modal-header px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="closePdf" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold cursor-pointer shrink-0">إغلاق ✕</button>
+        <h3 id="pdfTitle" class="text-xs sm:text-base font-bold truncate"></h3>
       </div>
-      <a id="pdfDownload" download class="px-3.5 py-1.5 rounded-lg bg-[#D4B46A] text-[#071019] text-sm font-extrabold shrink-0">تحميل PDF</a>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a id="pdfOpenDirect" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/45 text-sky-200 text-xs sm:text-sm font-bold inline-flex items-center gap-1">فتح مباشر ↗</a>
+        <a id="pdfDownload" href="#" download rel="noopener" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-[#D4B46A] text-[#071019] text-xs sm:text-sm font-extrabold inline-flex items-center">تحميل PDF</a>
+      </div>
     </div>
-    <iframe id="pdfFrame" class="flex-1 w-full bg-white" title="معاينة PDF"></iframe>
+    <div class="pdf-viewer-bar shrink-0">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button id="pdfModeGview" type="button" class="pdf-mode-btn">عارض Google</button>
+        <button id="pdfModeNative" type="button" class="pdf-mode-btn">عارض المتصفح</button>
+        <button id="pdfReloadBtn" type="button" class="pdf-mode-btn" title="إعادة تحميل العارض">تحديث ↻</button>
+      </div>
+      <span id="pdfHintText" class="text-[11px] font-semibold text-slate-300">إذا لم يظهر الملف اضغط «فتح مباشر ↗» أو «تحميل PDF»</span>
+    </div>
+    <div class="pdf-stage">
+      <div id="pdfLoading" class="pdf-loading-overlay hidden">
+        <div class="pdf-spinner" aria-hidden="true"></div>
+        <div class="text-sm font-bold">جارٍ تجهيز الملف للعرض...</div>
+        <div class="text-xs opacity-75 max-w-xs">يعمل تلقائياً مع جميع الهواتف والمتصفحات.</div>
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-1">
+          <a id="pdfLoadingOpen" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-sky-500 text-white text-xs font-extrabold">فتح في قارئ الهاتف ↗</a>
+          <a id="pdfLoadingDl" href="#" download rel="noopener" class="px-3.5 py-2 rounded-xl bg-[#D4B46A] text-[#071019] text-xs font-extrabold">تحميل PDF</a>
+        </div>
+      </div>
+      <iframe id="pdfFrame" class="w-full h-full border-0 bg-white block" title="معاينة PDF" referrerpolicy="no-referrer-when-downgrade" allow="fullscreen"></iframe>
+      <div id="pdfSlowTip" class="pdf-slow-tip hidden">
+        <span class="text-xs font-bold">هل تظهر شاشة سوداء أو تأخر التحميل؟</span>
+        <div class="flex items-center gap-1.5">
+          <a id="pdfSlowOpen" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-sky-500 text-white text-xs font-extrabold">فتح مباشر ↗</a>
+          <a id="pdfSlowDl" href="#" download rel="noopener" class="px-3 py-1.5 rounded-lg bg-[#D4B46A] text-[#071019] text-xs font-extrabold">تحميل</a>
+          <button id="pdfSlowClose" type="button" class="px-2 py-1.5 rounded-lg bg-white/10 text-xs font-bold cursor-pointer">✕</button>
+        </div>
+      </div>
+    </div>
   </div>
 
 
@@ -2793,7 +2954,7 @@
     }
 
     function cardHtml(f, mode) {
-      const url = encodeURI(f.path);
+      const url = safeFileUrl(f.path);
       const isImg = isImagePath(f.path);
       const isSum = mode === 'summary';
       const isExam = mode === 'exam';
@@ -2834,10 +2995,112 @@
           ${f.sizeLabel ? `<div><strong class="${accentText}">الحجم:</strong> <span dir="ltr">${escapeHtml(f.sizeLabel)}</span></div>` : ''}
         </div>
         <div class="mt-4 pt-3 border-t border-white/10 flex gap-2 mt-auto">
-          <button type="button" data-url="${url}" data-title="${escapeHtml(f.title)}" data-is-img="${isImg ? '1' : '0'}" class="open-btn flex-1 px-4 py-2 rounded-xl ${btnCls} text-sm font-extrabold cursor-pointer transition">${openLabel}</button>
-          <a href="${url}" download class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 text-sm font-bold transition">تحميل</a>
+          <button type="button" data-url="${escapeHtml(url)}" data-title="${escapeHtml(f.title)}" data-is-img="${isImg ? '1' : '0'}" class="open-btn flex-1 px-4 py-2 rounded-xl ${btnCls} text-sm font-extrabold cursor-pointer transition">${openLabel}</button>
+          <a href="${escapeHtml(url)}" download rel="noopener" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 text-sm font-bold transition">تحميل</a>
         </div>
       </article>`;
+    }
+
+    function safeFileUrl(p) {
+      const raw = String(p || '').trim();
+      if (!raw) return '#';
+      if (/^https?:\/\//i.test(raw)) return raw;
+      return raw.split('/').map(seg => {
+        try { return encodeURIComponent(decodeURIComponent(seg)); }
+        catch (_) { return encodeURIComponent(seg); }
+      }).join('/');
+    }
+
+    function isMobileOrInAppBrowser() {
+      const ua = navigator.userAgent || '';
+      if (/FBAN|FBAV|FB_IAB|Instagram|Messenger|WhatsApp|Telegram|TikTok|Snapchat|Twitter|Line\/|; wv\)/i.test(ua)) return true;
+      if (/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua)) return true;
+      return (navigator.maxTouchPoints > 1 && window.innerWidth < 1024);
+    }
+
+    let _activePdfUrl = '';
+    let _activePdfMode = 'gview';
+    let _pdfLoadTimer = null;
+    let _pdfSlowTimer = null;
+
+    function _clearPdfTimers() {
+      if (_pdfLoadTimer) { clearTimeout(_pdfLoadTimer); _pdfLoadTimer = null; }
+      if (_pdfSlowTimer) { clearTimeout(_pdfSlowTimer); _pdfSlowTimer = null; }
+    }
+
+    function _updatePdfModeButtons() {
+      const gBtn = document.getElementById('pdfModeGview');
+      const nBtn = document.getElementById('pdfModeNative');
+      if (gBtn) gBtn.classList.toggle('is-active', _activePdfMode === 'gview');
+      if (nBtn) nBtn.classList.toggle('is-active', _activePdfMode === 'native');
+    }
+
+    function loadPdfMode(mode) {
+      if (!_activePdfUrl) return;
+      _activePdfMode = (mode === 'native') ? 'native' : 'gview';
+      _updatePdfModeButtons();
+      _clearPdfTimers();
+
+      const frame = document.getElementById('pdfFrame');
+      const loading = document.getElementById('pdfLoading');
+      const slowTip = document.getElementById('pdfSlowTip');
+      if (slowTip) slowTip.classList.add('hidden');
+      if (loading) loading.classList.remove('hidden');
+
+      let absUrl = _activePdfUrl;
+      try { absUrl = new URL(_activePdfUrl, window.location.href).href; } catch (_) {}
+
+      const src = (_activePdfMode === 'gview')
+        ? ('https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(absUrl))
+        : absUrl;
+
+      frame.onload = () => {
+        _clearPdfTimers();
+        if (loading) loading.classList.add('hidden');
+        // Gently offer direct-open helper on mobile in case frame is blank/black
+        if (isMobileOrInAppBrowser() && slowTip) {
+          _pdfSlowTimer = setTimeout(() => slowTip.classList.remove('hidden'), 1800);
+        }
+      };
+      frame.onerror = () => {
+        _clearPdfTimers();
+        if (loading) loading.classList.add('hidden');
+        if (slowTip) slowTip.classList.remove('hidden');
+      };
+
+      // Force clean reload even if same URL
+      frame.src = 'about:blank';
+      setTimeout(() => { frame.src = src; }, 30);
+
+      // Never leave user stuck behind spinner
+      _pdfLoadTimer = setTimeout(() => {
+        if (loading) loading.classList.add('hidden');
+        if (slowTip) slowTip.classList.remove('hidden');
+      }, 6500);
+    }
+
+    function openPdfViewer(url, title) {
+      _activePdfUrl = url;
+      const modal = document.getElementById('pdfModal');
+      document.getElementById('pdfTitle').textContent = title || 'معاينة PDF';
+      const setHref = id => { const el = document.getElementById(id); if (el) el.href = url; };
+      ['pdfDownload', 'pdfOpenDirect', 'pdfLoadingOpen', 'pdfLoadingDl', 'pdfSlowOpen', 'pdfSlowDl'].forEach(setHref);
+      modal.classList.remove('hidden');
+      // Auto-pick Google Viewer on Android/iOS/In-App browsers to prevent iframe black screen
+      loadPdfMode(isMobileOrInAppBrowser() ? 'gview' : 'native');
+    }
+
+    function closePdfViewer() {
+      _clearPdfTimers();
+      const modal = document.getElementById('pdfModal');
+      const frame = document.getElementById('pdfFrame');
+      const loading = document.getElementById('pdfLoading');
+      const slowTip = document.getElementById('pdfSlowTip');
+      if (modal) modal.classList.add('hidden');
+      if (loading) loading.classList.add('hidden');
+      if (slowTip) slowTip.classList.add('hidden');
+      if (frame) { frame.onload = null; frame.onerror = null; frame.src = 'about:blank'; }
+      _activePdfUrl = '';
     }
 
     function bindPdfButtons(container) {
@@ -2845,10 +3108,7 @@
         if (b.dataset.isImg === '1') {
           openImgViewer(b.dataset.url, b.dataset.title);
         } else {
-          document.getElementById('pdfTitle').textContent = b.dataset.title;
-          document.getElementById('pdfFrame').src = b.dataset.url;
-          document.getElementById('pdfDownload').href = b.dataset.url;
-          document.getElementById('pdfModal').classList.remove('hidden');
+          openPdfViewer(b.dataset.url, b.dataset.title);
         }
       });
     }
@@ -3176,8 +3436,7 @@
           document.getElementById('imgViewerModal').classList.add('hidden');
           document.getElementById('imgViewerEl').src = '';
         } else if (!document.getElementById('pdfModal').classList.contains('hidden')) {
-          document.getElementById('pdfModal').classList.add('hidden');
-          document.getElementById('pdfFrame').src = '';
+          closePdfViewer();
         } else if (portalOverlay.classList.contains('portal-open')) {
           closePortal();
         }
@@ -3228,9 +3487,13 @@
       if (mdBadge) mdBadge.textContent = (Array.isArray(models) && models.length) ? (models.length + ' ملف متاح') : 'قريباً';
     }
 
-    document.getElementById('closePdf').onclick = () => {
-      document.getElementById('pdfModal').classList.add('hidden');
-      document.getElementById('pdfFrame').src = '';
+    document.getElementById('closePdf').onclick = closePdfViewer;
+    document.getElementById('pdfModeGview').onclick = () => loadPdfMode('gview');
+    document.getElementById('pdfModeNative').onclick = () => loadPdfMode('native');
+    document.getElementById('pdfReloadBtn').onclick = () => loadPdfMode(_activePdfMode);
+    document.getElementById('pdfSlowClose').onclick = () => {
+      const tip = document.getElementById('pdfSlowTip');
+      if (tip) tip.classList.add('hidden');
     };
     document.getElementById('copyEmailBtn').onclick = () => copyText('ghostsimon2130@gmail.com', 'تم نسخ البريد: ghostsimon2130@gmail.com');
     document.getElementById('copySiteBtn').onclick = () => copyText(SITE_URL, 'تم نسخ رابط الموقع بنجاح ✓');
