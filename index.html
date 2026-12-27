@@ -2950,6 +2950,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="The Ghost" />
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: "420ca341-b665-41ee-94f9-6846e787490c",
+      });
+    });
+  </script>
 </head>
 <body class="webetu-mode flex flex-col min-h-screen">
   <!-- Pure Netflix-Style Intro + Ghost of Tsushima Atmosphere (Plays Once Only, No Skip) -->
