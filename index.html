@@ -866,11 +866,10 @@
     #themeRippleOverlay {
       position: fixed;
       inset: 0;
-      z-index: 10050;
+      z-index: 2147483640;
       pointer-events: none;
       overflow: hidden;
       visibility: hidden;
-      contain: strict;
     }
     #themeRippleOverlay.active {
       visibility: visible;
@@ -1023,9 +1022,7 @@
       will-change: transform, opacity;
       pointer-events: none;
     }
-    @media (prefers-reduced-motion: reduce) {
-      #themeRippleOverlay { display: none !important; }
-    }
+    /* Katana slash always enabled on user toggle */
     /* Crisp light-mode glow moderation so borders look refined, not harsh */
     html.light-theme .glow-frame::before {
       opacity: 0.46;
@@ -4969,19 +4966,6 @@
     (function initThemeToggle() {
       const btn = document.getElementById('themeToggleBtn');
       const meta = document.getElementById('themeColorMeta');
-      const overlay = document.getElementById('themeRippleOverlay');
-      const halfTop = document.getElementById('katanaHalfTop');
-      const halfBottom = document.getElementById('katanaHalfBottom');
-      const bladeWrap = document.getElementById('katanaBladeWrap');
-      const bladeCore = document.getElementById('katanaBladeCore');
-      const bladeAura = document.getElementById('katanaBladeAura');
-      const bladeEngraving = document.getElementById('katanaBladeEngraving');
-      const bladeEcho = document.getElementById('katanaBladeEcho');
-      const seamGlow = document.getElementById('katanaSeamGlow');
-      const crest = document.getElementById('katanaCrest');
-      const flash = document.getElementById('katanaFlash');
-      const sparks = overlay ? Array.from(overlay.querySelectorAll('.katana-spark')) : [];
-      const petals = overlay ? Array.from(overlay.querySelectorAll('.katana-petal')) : [];
       if (!btn) return;
 
       let switching = false;
@@ -5015,8 +4999,21 @@
         clearTimeout(btn._burstTimer);
         btn._burstTimer = setTimeout(() => btn.classList.remove('theme-btn-burst'), 640);
 
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduceMotion || !overlay || !halfTop || !halfBottom || !bladeCore || !bladeAura || !flash || !bladeCore.animate) {
+        const overlay = document.getElementById('themeRippleOverlay');
+        const halfTop = document.getElementById('katanaHalfTop');
+        const halfBottom = document.getElementById('katanaHalfBottom');
+        const bladeWrap = document.getElementById('katanaBladeWrap');
+        const bladeCore = document.getElementById('katanaBladeCore');
+        const bladeAura = document.getElementById('katanaBladeAura');
+        const bladeEngraving = document.getElementById('katanaBladeEngraving');
+        const bladeEcho = document.getElementById('katanaBladeEcho');
+        const seamGlow = document.getElementById('katanaSeamGlow');
+        const crest = document.getElementById('katanaCrest');
+        const flash = document.getElementById('katanaFlash');
+        const sparks = overlay ? Array.from(overlay.querySelectorAll('.katana-spark')) : [];
+        const petals = overlay ? Array.from(overlay.querySelectorAll('.katana-petal')) : [];
+
+        if (!overlay || !halfTop || !halfBottom || !bladeCore || !bladeAura || !flash || !bladeCore.animate) {
           applyThemeAtomic(nextLight);
           return;
         }
