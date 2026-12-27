@@ -2969,36 +2969,106 @@
       border-color: #FDA4AF;
     }
 
-    /* === v1.00 Solemn Minimalist Intro (Pure GPU, Zero Fluff, 60-120fps) === */
+    /* === v1.00 Solemn Minimalist Intro + Double-Cut Split Reveal (Pure GPU 120fps) === */
     #ghostIntroSplash {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #030406 !important;
+      background: transparent !important;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.68s ease !important;
+      pointer-events: auto;
     }
     #ghostIntroSplash.intro-done {
-      opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
+    /* Two solid obsidian curtains that physically split diagonally apart on double cut */
+    #ghostIntroSplash .split-half {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: #030406;
+      will-change: transform, opacity;
+    }
+    #ghostIntroSplash .split-half.top-half {
+      clip-path: polygon(0 0, 100% 0, 100% 42%, 0 58%);
+      background: radial-gradient(circle at 50% 48%, rgba(212, 180, 106, 0.06) 0%, #030406 62%);
+    }
+    #ghostIntroSplash .split-half.bottom-half {
+      clip-path: polygon(0 58%, 100% 42%, 100% 100%, 0 100%);
+      background: radial-gradient(circle at 50% 48%, rgba(212, 180, 106, 0.05) 0%, #030406 62%);
+    }
+    #ghostIntroSplash.intro-splitting .split-half.top-half {
+      animation: splitMoveUp 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #ghostIntroSplash.intro-splitting .split-half.bottom-half {
+      animation: splitMoveDown 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes splitMoveUp {
+      0%   { transform: translate3d(0, 0, 0); opacity: 1; }
+      100% { transform: translate3d(-12%, -105%, 0); opacity: 0.92; }
+    }
+    @keyframes splitMoveDown {
+      0%   { transform: translate3d(0, 0, 0); opacity: 1; }
+      100% { transform: translate3d(12%, 105%, 0); opacity: 0.92; }
+    }
+
+    /* Double-cut blade lines */
+    #ghostIntroSplash .intro-blade {
+      position: fixed;
+      left: -30%;
+      top: 50%;
+      width: 160%;
+      height: 2.5px;
+      border-radius: 9999px;
+      z-index: 6;
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    #ghostIntroSplash .intro-blade.b-one {
+      background: linear-gradient(90deg, transparent 0%, rgba(226, 232, 240, 0.85) 22%, #FFFFFF 50%, rgba(243, 220, 155, 0.9) 78%, transparent 100%);
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.88);
+    }
+    #ghostIntroSplash .intro-blade.b-two {
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 180, 106, 0.85) 22%, #FFF9E6 50%, rgba(243, 220, 155, 0.95) 78%, transparent 100%);
+      box-shadow: 0 0 18px rgba(243, 220, 155, 0.92);
+    }
+    #ghostIntroSplash.intro-cut-1 .intro-blade.b-one {
+      animation: introBladeCut1 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #ghostIntroSplash.intro-cut-2 .intro-blade.b-two {
+      animation: introBladeCut2 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes introBladeCut1 {
+      0%   { opacity: 0; transform: translate3d(-40%, -50%, 0) rotate(-14deg) scaleX(0.06); }
+      25%  { opacity: 1; transform: translate3d(0%, -50%, 0) rotate(-14deg) scaleX(1.04); }
+      100% { opacity: 0; transform: translate3d(38%, -50%, 0) rotate(-14deg) scaleX(0.15); }
+    }
+    @keyframes introBladeCut2 {
+      0%   { opacity: 0; transform: translate3d(40%, -50%, 0) rotate(14deg) scaleX(0.06); }
+      25%  { opacity: 1; transform: translate3d(0%, -50%, 0) rotate(14deg) scaleX(1.04); }
+      100% { opacity: 0; transform: translate3d(-38%, -50%, 0) rotate(14deg) scaleX(0.15); }
+    }
+
     #ghostIntroSplash .nf-stage {
       position: relative;
+      z-index: 3;
       width: 100%;
       height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at 50% 48%, rgba(212, 180, 106, 0.055) 0%, #030406 62%);
+      background: transparent;
       overflow: hidden;
     }
     #ghostIntroSplash .nf-emblem-wrap {
       position: relative;
-      z-index: 2;
+      z-index: 4;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -3007,25 +3077,60 @@
       padding: 0 28px;
       opacity: 0;
       will-change: transform, opacity;
-      animation: solemnPresence 2.75s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards !important;
+      animation: solemnPresence 1.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards !important;
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #ghostIntroSplash.intro-splitting .nf-emblem-wrap {
+      opacity: 0 !important;
+      transform: scale(1.06) !important;
     }
     #ghostIntroSplash .nf-logo-ring {
-      width: 108px;
-      height: 108px;
+      position: relative;
+      width: 112px;
+      height: 112px;
       border-radius: 26px;
-      border: 1px solid rgba(212, 180, 106, 0.42);
+      border: 1px solid rgba(212, 180, 106, 0.48);
       padding: 3px;
       background: #06070A;
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.85) !important;
+      overflow: hidden;
       opacity: 1 !important;
       transform: none !important;
       animation: none !important;
     }
+    /* Duplicate sliced image halves inside the logo ring */
     #ghostIntroSplash .nf-logo-ring img {
-      width: 100%;
-      height: 100%;
+      position: absolute;
+      inset: 3px;
+      width: calc(100% - 6px);
+      height: calc(100% - 6px);
       object-fit: cover;
       border-radius: 22px;
+      will-change: transform, opacity;
+    }
+    #ghostIntroSplash .nf-logo-ring img.logo-slice-a {
+      clip-path: polygon(0 0, 100% 0, 100% 42%, 0 58%);
+    }
+    #ghostIntroSplash .nf-logo-ring img.logo-slice-b {
+      clip-path: polygon(0 58%, 100% 42%, 100% 100%, 0 100%);
+    }
+    #ghostIntroSplash.intro-cut-1 .nf-logo-ring img.logo-slice-a {
+      transform: translate3d(-4px, -3px, 0);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #ghostIntroSplash.intro-cut-1 .nf-logo-ring img.logo-slice-b {
+      transform: translate3d(4px, 3px, 0);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #ghostIntroSplash.intro-splitting .nf-logo-ring img.logo-slice-a {
+      transform: translate3d(-28px, -22px, 0) rotate(-4deg);
+      opacity: 0;
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
+    }
+    #ghostIntroSplash.intro-splitting .nf-logo-ring img.logo-slice-b {
+      transform: translate3d(28px, 22px, 0) rotate(4deg);
+      opacity: 0;
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
     }
     #ghostIntroSplash .nf-wordmark {
       margin-top: 22px;
@@ -3046,7 +3151,7 @@
       transform-origin: center;
       transform: scaleX(0);
       will-change: transform, opacity;
-      animation: solemnHairline 1.65s cubic-bezier(0.16, 1, 0.3, 1) 0.32s forwards;
+      animation: solemnHairline 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
     }
     #ghostIntroSplash .nf-motto {
       font-size: 14px;
@@ -3068,8 +3173,8 @@
     }
     @keyframes solemnPresence {
       0%   { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.95); }
-      42%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1.0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.022); }
+      50%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1.0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.02); }
     }
     @keyframes solemnHairline {
       0%   { transform: scaleX(0); opacity: 0; }
@@ -3218,11 +3323,16 @@
 <body class="webetu-mode flex flex-col min-h-screen">
   <!-- Pure Netflix-Style Intro + Ghost of Tsushima Atmosphere (Plays Once Only, No Skip) -->
   <div id="ghostIntroSplash" role="presentation" aria-hidden="false">
+    <div class="split-half top-half" aria-hidden="true"></div>
+    <div class="split-half bottom-half" aria-hidden="true"></div>
+    <div class="intro-blade b-one" aria-hidden="true"></div>
+    <div class="intro-blade b-two" aria-hidden="true"></div>
     <div class="nf-stage">
       <!-- Spectral prism warp ribbons (Netflix Ta-Dum feel) -->
       <div class="nf-emblem-wrap">
         <div class="nf-logo-ring">
-          <img src="the_ghost_logo.jpg?v=2" alt="The Ghost" onerror="this.src='icon-192.png'" />
+          <img class="logo-slice-a" src="the_ghost_logo.jpg?v=2" alt="The Ghost" onerror="this.src='icon-192.png'" />
+          <img class="logo-slice-b" src="the_ghost_logo.jpg?v=2" alt="" aria-hidden="true" onerror="this.src='icon-192.png'" />
         </div>
         <div class="nf-wordmark" dir="ltr">THE GHOST</div>
         <div class="samurai-rule" aria-hidden="true"></div>
@@ -6370,10 +6480,17 @@
       playSolemnTone();
       document.addEventListener('pointerdown', playSolemnTone, { once: true });
 
+      // Act 2: First crisp cut (-14deg) -> slices the logo slightly
+      setTimeout(() => splash.classList.add('intro-cut-1'), 1700);
+      // Act 3: Second cross cut (+14deg) -> completes the double cut
+      setTimeout(() => splash.classList.add('intro-cut-2'), 1940);
+      // Act 4: Both halves of the screen & logo split open directly into the live app
+      setTimeout(() => splash.classList.add('intro-splitting'), 2080);
+      // Clean DOM removal once split finishes
       setTimeout(() => {
         splash.classList.add('intro-done');
-        setTimeout(() => { try { splash.remove(); } catch (e) {} }, 720);
-      }, 2650);
+        try { splash.remove(); } catch (e) {}
+      }, 2800);
     })();
 
     // === 2. PROGRES Webetu Instant Sub-Page Controller ===
