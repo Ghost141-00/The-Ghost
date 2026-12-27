@@ -870,6 +870,7 @@
       pointer-events: none;
       overflow: hidden;
       visibility: hidden;
+      contain: strict;
     }
     #themeRippleOverlay.active {
       visibility: visible;
@@ -2417,159 +2418,6 @@
 
   
     /* =====================================================================
-       THE GHOST: NETFLIX-STYLE PURE INTRO (PLAYS ONCE ONLY, NO SKIP)
-       ===================================================================== */
-    #ghostIntroSplash {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background:
-        radial-gradient(circle at 50% 48%, rgba(212, 180, 106, 0.14) 0%, rgba(88, 28, 135, 0.10) 28%, #04060A 72%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
-    }
-    #ghostIntroSplash.intro-done {
-      opacity: 0;
-      transform: scale(1.08);
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .nf-stage {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    /* Horizontal Physics-Based Converging Ribbons (Cinematic Slow-In / Slam / Settle) */
-    .nf-ribbon-core {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      pointer-events: none;
-      perspective: 900px;
-      animation: nfRowsConverge 2.35s cubic-bezier(0.19, 1, 0.22, 1) forwards;
-    }
-    .nf-bar {
-      width: 0%;
-      height: 10px;
-      border-radius: 9999px;
-      opacity: 0;
-      transform-origin: center;
-      will-change: transform, opacity, width;
-    }
-    .nf-bar.b1 { background: linear-gradient(90deg, transparent, #78350F, #E5C985, transparent); animation: nfHorizFromLeft 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards; }
-    .nf-bar.b2 { background: linear-gradient(90deg, transparent, #475569, #F8FAFC, transparent); animation: nfHorizFromRight 2.05s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards; }
-    .nf-bar.b3 { height: 13px; background: linear-gradient(90deg, transparent, #B45309, #FDE68A, transparent); animation: nfHorizFromLeft 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards; }
-    .nf-bar.b4 { height: 22px; background: linear-gradient(90deg, transparent, #FFFFFF, #E5C985, #FFFFFF, transparent); box-shadow: 0 0 42px rgba(229, 201, 133, 0.95), 0 0 80px rgba(248, 250, 252, 0.45); animation: nfHorizCore 2.35s cubic-bezier(0.16, 1, 0.3, 1) 0s forwards; }
-    .nf-bar.b5 { height: 13px; background: linear-gradient(90deg, transparent, #B45309, #FDE68A, transparent); animation: nfHorizFromRight 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards; }
-    .nf-bar.b6 { background: linear-gradient(90deg, transparent, #64748B, #F8FAFC, transparent); animation: nfHorizFromLeft 2.05s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards; }
-    .nf-bar.b7 { background: linear-gradient(90deg, transparent, #78350F, #D4B46A, transparent); animation: nfHorizFromRight 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards; }
-
-    @keyframes nfHorizFromLeft {
-      0%   { width: 12%; opacity: 0; transform: translate3d(-110vw, 0, 0) scaleY(1); }
-      28%  { width: 88%; opacity: 1; transform: translate3d(-6vw, 0, 0) scaleY(1.1); }
-      56%  { width: 100%; opacity: 0.96; transform: translate3d(0, 0, 0) scaleY(0.85); }
-      78%  { width: 118%; opacity: 0.55; transform: translate3d(2vw, 0, 0) scaleY(2.2); }
-      100% { width: 140%; opacity: 0; transform: translate3d(0, 0, 0) scaleY(4.2); }
-    }
-    @keyframes nfHorizFromRight {
-      0%   { width: 12%; opacity: 0; transform: translate3d(110vw, 0, 0) scaleY(1); }
-      28%  { width: 88%; opacity: 1; transform: translate3d(6vw, 0, 0) scaleY(1.1); }
-      56%  { width: 100%; opacity: 0.96; transform: translate3d(0, 0, 0) scaleY(0.85); }
-      78%  { width: 118%; opacity: 0.55; transform: translate3d(-2vw, 0, 0) scaleY(2.2); }
-      100% { width: 140%; opacity: 0; transform: translate3d(0, 0, 0) scaleY(4.2); }
-    }
-    @keyframes nfHorizCore {
-      0%   { width: 0%; opacity: 0; transform: scaleY(0.35); }
-      24%  { width: 92%; opacity: 1; transform: scaleY(1.15); }
-      50%  { width: 108%; opacity: 1; transform: scaleY(0.75); }
-      74%  { width: 124%; opacity: 0.72; transform: scaleY(3.2); }
-      100% { width: 150%; opacity: 0; transform: scaleY(9.0); }
-    }
-    @keyframes nfRowsConverge {
-      0%   { gap: 58px; transform: scale(1.06); }
-      38%  { gap: 10px; transform: scale(1); }
-      58%  { gap: 2px; transform: scale(1.02); }
-      100% { gap: 46px; transform: scale(1.8); opacity: 0; }
-    }
-
-    .nf-emblem-wrap {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 1.5rem;
-      opacity: 0;
-      transform: scale(0.72);
-      animation: nfEmblemIn 1.6s cubic-bezier(0.16, 1, 0.3, 1) 1.45s forwards;
-    }
-    @keyframes nfEmblemIn {
-      0% { opacity: 0; transform: scale(0.68); filter: blur(6px) brightness(2); }
-      45% { opacity: 1; transform: scale(1.03); filter: blur(0) brightness(1.15); }
-      100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); }
-    }
-    .nf-logo-ring {
-      width: 146px;
-      height: 146px;
-      border-radius: 2rem;
-      padding: 3px;
-      background: linear-gradient(135deg, #E5C985 0%, #F8FAFC 50%, #B8964C 100%);
-      box-shadow: 0 0 46px rgba(212, 180, 106, 0.55), 0 0 22px rgba(248, 250, 252, 0.32);
-    }
-    .nf-logo-ring img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 1.82rem;
-      display: block;
-      background: #000;
-    }
-    .nf-wordmark {
-      margin-top: 1.25rem;
-      font-family: 'Cinzel Decorative', Georgia, serif;
-      font-size: clamp(2.1rem, 8vw, 3.2rem);
-      font-weight: 900;
-      letter-spacing: 0.16em;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FDE68A 48%, #B8964C 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      filter: drop-shadow(0 6px 24px rgba(212, 180, 106, 0.6));
-    }
-    .nf-motto {
-      margin-top: 0.6rem;
-      font-size: clamp(1rem, 4vw, 1.25rem);
-      font-weight: 800;
-      color: #FDE68A;
-      text-shadow: 0 0 18px rgba(212, 180, 106, 0.55);
-      opacity: 0;
-      animation: nfTextUp 0.85s ease 2.15s forwards;
-    }
-    .nf-sub {
-      margin-top: 0.35rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: rgba(226, 232, 240, 0.82);
-      opacity: 0;
-      animation: nfTextUp 0.8s ease 2.5s forwards;
-    }
-    @keyframes nfTextUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* =====================================================================
        GOLD & SILVER LUXURY DIAMOND-GLASS DASHBOARD (BOTH DARK & LIGHT MODES)
        ===================================================================== */
     body.webetu-mode main > section.slide-band,
@@ -2832,144 +2680,14 @@
       transform: none !important;
     }
 
-    /* Notification & Update Report Modal */
-    #ghostNotifModal {
-      position: fixed;
-      inset: 0;
-      z-index: 160;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      background: rgba(0, 0, 0, 0.72);
-    }
-    #ghostNotifModal.nm-open { display: flex; }
-    .nm-card {
-      width: 100%;
-      max-width: 440px;
-      border-radius: 1.5rem;
-      padding: 1.35rem;
-      background: linear-gradient(155deg, rgba(20, 24, 36, 0.98), rgba(10, 14, 22, 0.98));
-      border: 1px solid rgba(229, 201, 133, 0.48);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
-      color: #F8FAFC;
-    }
-    html.light-theme .nm-card {
-      background: linear-gradient(155deg, #FFFFFF, #F5EFE0);
-      color: #0F172A;
-      border-color: rgba(180, 134, 48, 0.45);
-    }
-
-
     /* Lock viewport width / scrollbar so Dark<->Light NEVER shifts a single pixel */
     html { scrollbar-gutter: stable; overflow-x: hidden; }
     body { overflow-x: hidden; }
 
-    /* Silent Dynamic Katana Sword-Slash Transition on Dark <-> Light Toggle */
-    #themeSlashOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9990;
-      pointer-events: none;
-      opacity: 0;
-      overflow: hidden;
-    }
-    #themeSlashOverlay.slash-active {
-      opacity: 1;
-    }
-    .theme-slash-veil {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.16) 46%, rgba(229, 201, 133, 0.32) 50%, transparent 56%);
-      transform: translateX(-110%);
-    }
-    #themeSlashOverlay.slash-active .theme-slash-veil {
-      animation: themeVeilSweep 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .theme-slash-blade {
-      position: absolute;
-      top: 50%;
-      left: -30%;
-      width: 160%;
-      height: 3.5px;
-      background: linear-gradient(90deg, transparent 0%, #E5C985 26%, #FFFFFF 52%, #E5C985 78%, transparent 100%);
-      box-shadow: 0 0 18px #FFFFFF, 0 0 40px rgba(229, 201, 133, 0.95);
-      transform: translateY(-50%) rotate(-22deg) scaleX(0);
-      transform-origin: left center;
-    }
-    #themeSlashOverlay.slash-active .theme-slash-blade {
-      animation: themeBladeCut 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes themeVeilSweep {
-      0%   { transform: translateX(-110%); opacity: 0; }
-      35%  { opacity: 1; }
-      100% { transform: translateX(110%); opacity: 0; }
-    }
-    @keyframes themeBladeCut {
-      0%   { transform: translateY(-50%) rotate(-22deg) scaleX(0); opacity: 0; }
-      28%  { opacity: 1; }
-      72%  { transform: translateY(-50%) rotate(-22deg) scaleX(1); opacity: 1; }
-      100% { transform: translateY(-50%) rotate(-22deg) scaleX(1.06); opacity: 0; }
-    }
+    
 
-  
-    /* === v1.00 Circular Update-Check Button === */
-    .nm-ring-wrap {
-      width: 30px;
-      height: 30px;
-      border-radius: 9999px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, rgba(212, 180, 106, 0.28), rgba(147, 51, 234, 0.18));
-      border: 1px solid rgba(212, 180, 106, 0.55);
-      color: #F3DC9B;
-      flex-shrink: 0;
-    }
-    html.light-theme .nm-ring-wrap {
-      color: #7C520B;
-      background: linear-gradient(135deg, rgba(212, 180, 106, 0.22), rgba(255, 255, 255, 0.9));
-    }
-    .nm-circle-check-btn.is-checking .nm-ring-svg {
-      animation: nmSpinRing 0.78s linear infinite;
-    }
-    .nm-circle-check-btn.is-checking .nm-ring-wrap {
-      box-shadow: 0 0 0 4px rgba(212, 180, 106, 0.2);
-    }
-    @keyframes nmSpinRing {
-      to { transform: rotate(360deg); }
-    }
-    #nmUpdateStatus.is-ok {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #6EE7B7;
-    }
-    html.light-theme #nmUpdateStatus.is-ok {
-      background: #ECFDF5;
-      color: #065F46;
-      border-color: #6EE7B7;
-    }
-    #nmUpdateStatus.is-new {
-      background: rgba(212, 180, 106, 0.18);
-      border-color: rgba(212, 180, 106, 0.55);
-      color: #FDE68A;
-    }
-    html.light-theme #nmUpdateStatus.is-new {
-      background: #FFFBEB;
-      color: #92400E;
-      border-color: #FCD34D;
-    }
-    #nmUpdateStatus.is-err {
-      background: rgba(244, 63, 94, 0.14);
-      border-color: rgba(244, 63, 94, 0.4);
-      color: #FDA4AF;
-    }
-    html.light-theme #nmUpdateStatus.is-err {
-      background: #FFF1F2;
-      color: #9F1239;
-      border-color: #FDA4AF;
-    }
 
-    /* === v1.00 Solemn Minimalist Intro + Double-Cut Split Reveal (Pure GPU 120fps) === */
+    /* === v1.00 Unified Intro: Velvet Emboss + Sheen (61944.mp4) + Double-Cut Split (Pure GPU 120fps) === */
     #ghostIntroSplash {
       position: fixed;
       inset: 0;
@@ -2981,42 +2699,29 @@
       overflow: hidden;
       pointer-events: auto;
     }
-    #ghostIntroSplash.intro-done {
-      visibility: hidden;
-      pointer-events: none;
-    }
-    /* Two solid obsidian curtains that physically split diagonally apart on double cut */
+    #ghostIntroSplash.intro-done { visibility: hidden; pointer-events: none; }
     #ghostIntroSplash .split-half {
       position: fixed;
       inset: 0;
       z-index: 1;
-      background: #030406;
       will-change: transform, opacity;
+      background:
+        radial-gradient(circle at 52% 16%, rgba(168, 42, 138, 0.42) 0%, transparent 52%),
+        radial-gradient(circle at 48% 88%, rgba(28, 56, 118, 0.58) 0%, transparent 58%),
+        linear-gradient(180deg, #1E0F28 0%, #0E1326 48%, #070C18 100%);
     }
-    #ghostIntroSplash .split-half.top-half {
-      clip-path: polygon(0 0, 100% 0, 100% 42%, 0 58%);
-      background: radial-gradient(circle at 50% 48%, rgba(212, 180, 106, 0.06) 0%, #030406 62%);
-    }
-    #ghostIntroSplash .split-half.bottom-half {
-      clip-path: polygon(0 58%, 100% 42%, 100% 100%, 0 100%);
-      background: radial-gradient(circle at 50% 48%, rgba(212, 180, 106, 0.05) 0%, #030406 62%);
-    }
-    #ghostIntroSplash.intro-splitting .split-half.top-half {
-      animation: splitMoveUp 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    #ghostIntroSplash.intro-splitting .split-half.bottom-half {
-      animation: splitMoveDown 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes splitMoveUp {
+    #ghostIntroSplash .split-half.top-half { clip-path: polygon(0 0, 100% 0, 100% 42.6%, 0 58.6%); }
+    #ghostIntroSplash .split-half.bottom-half { clip-path: polygon(0 57.4%, 100% 41.4%, 100% 100%, 0 100%); }
+    #ghostIntroSplash.intro-splitting .split-half.top-half { animation: splitFadeUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    #ghostIntroSplash.intro-splitting .split-half.bottom-half { animation: splitFadeDown 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes splitFadeUp {
       0%   { transform: translate3d(0, 0, 0); opacity: 1; }
-      100% { transform: translate3d(-12%, -105%, 0); opacity: 0.92; }
+      100% { transform: translate3d(-10%, -102%, 0); opacity: 0; }
     }
-    @keyframes splitMoveDown {
+    @keyframes splitFadeDown {
       0%   { transform: translate3d(0, 0, 0); opacity: 1; }
-      100% { transform: translate3d(12%, 105%, 0); opacity: 0.92; }
+      100% { transform: translate3d(10%, 102%, 0); opacity: 0; }
     }
-
-    /* Double-cut blade lines */
     #ghostIntroSplash .intro-blade {
       position: fixed;
       left: -30%;
@@ -3035,15 +2740,11 @@
       box-shadow: 0 0 16px rgba(255, 255, 255, 0.88);
     }
     #ghostIntroSplash .intro-blade.b-two {
-      background: linear-gradient(90deg, transparent 0%, rgba(212, 180, 106, 0.85) 22%, #FFF9E6 50%, rgba(243, 220, 155, 0.95) 78%, transparent 100%);
-      box-shadow: 0 0 18px rgba(243, 220, 155, 0.92);
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 180, 106, 0.85) 22%, #FFF9E6 50%, rgba(192, 132, 252, 0.9) 78%, transparent 100%);
+      box-shadow: 0 0 18px rgba(243, 220, 155, 0.9);
     }
-    #ghostIntroSplash.intro-cut-1 .intro-blade.b-one {
-      animation: introBladeCut1 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    #ghostIntroSplash.intro-cut-2 .intro-blade.b-two {
-      animation: introBladeCut2 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    #ghostIntroSplash.intro-cut-1 .intro-blade.b-one { animation: introBladeCut1 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    #ghostIntroSplash.intro-cut-2 .intro-blade.b-two { animation: introBladeCut2 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes introBladeCut1 {
       0%   { opacity: 0; transform: translate3d(-40%, -50%, 0) rotate(-14deg) scaleX(0.06); }
       25%  { opacity: 1; transform: translate3d(0%, -50%, 0) rotate(-14deg) scaleX(1.04); }
@@ -3054,7 +2755,6 @@
       25%  { opacity: 1; transform: translate3d(0%, -50%, 0) rotate(14deg) scaleX(1.04); }
       100% { opacity: 0; transform: translate3d(-38%, -50%, 0) rotate(14deg) scaleX(0.15); }
     }
-
     #ghostIntroSplash .nf-stage {
       position: relative;
       z-index: 3;
@@ -3063,7 +2763,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: transparent;
       overflow: hidden;
     }
     #ghostIntroSplash .nf-emblem-wrap {
@@ -3077,104 +2776,80 @@
       padding: 0 28px;
       opacity: 0;
       will-change: transform, opacity;
-      animation: solemnPresence 1.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards !important;
-      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: velvetEmboss 1.72s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
     }
     #ghostIntroSplash.intro-splitting .nf-emblem-wrap {
+      animation: none !important;
       opacity: 0 !important;
+      visibility: hidden !important;
       transform: scale(1.06) !important;
+      transition: opacity 0.14s ease, transform 0.18s ease, visibility 0.14s ease !important;
     }
     #ghostIntroSplash .nf-logo-ring {
       position: relative;
-      width: 112px;
-      height: 112px;
-      border-radius: 26px;
-      border: 1px solid rgba(212, 180, 106, 0.48);
+      width: 116px;
+      height: 116px;
+      border-radius: 28px;
+      border: 1px solid rgba(229, 201, 133, 0.45);
       padding: 3px;
-      background: #06070A;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.85) !important;
+      background: rgba(10, 14, 24, 0.72);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.62);
       overflow: hidden;
-      opacity: 1 !important;
-      transform: none !important;
-      animation: none !important;
     }
-    /* Duplicate sliced image halves inside the logo ring */
+    #ghostIntroSplash .nf-logo-ring::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(118deg, transparent 38%, rgba(255, 255, 255, 0.42) 50%, transparent 62%);
+      transform: translate3d(-120%, 0, 0);
+      animation: logoSheenSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+      pointer-events: none;
+      z-index: 5;
+    }
+    @keyframes logoSheenSweep {
+      0%   { transform: translate3d(-120%, 0, 0); opacity: 0; }
+      30%  { opacity: 1; }
+      100% { transform: translate3d(120%, 0, 0); opacity: 0; }
+    }
     #ghostIntroSplash .nf-logo-ring img {
       position: absolute;
       inset: 3px;
       width: calc(100% - 6px);
       height: calc(100% - 6px);
       object-fit: cover;
-      border-radius: 22px;
+      border-radius: 24px;
       will-change: transform, opacity;
     }
-    #ghostIntroSplash .nf-logo-ring img.logo-slice-a {
-      clip-path: polygon(0 0, 100% 0, 100% 42%, 0 58%);
-    }
-    #ghostIntroSplash .nf-logo-ring img.logo-slice-b {
-      clip-path: polygon(0 58%, 100% 42%, 100% 100%, 0 100%);
-    }
-    #ghostIntroSplash.intro-cut-1 .nf-logo-ring img.logo-slice-a {
-      transform: translate3d(-4px, -3px, 0);
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    #ghostIntroSplash.intro-cut-1 .nf-logo-ring img.logo-slice-b {
-      transform: translate3d(4px, 3px, 0);
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    #ghostIntroSplash.intro-splitting .nf-logo-ring img.logo-slice-a {
-      transform: translate3d(-28px, -22px, 0) rotate(-4deg);
-      opacity: 0;
-      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
-    }
-    #ghostIntroSplash.intro-splitting .nf-logo-ring img.logo-slice-b {
-      transform: translate3d(28px, 22px, 0) rotate(4deg);
-      opacity: 0;
-      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
-    }
+    #ghostIntroSplash .nf-logo-ring img.logo-slice-a { clip-path: polygon(0 0, 100% 0, 100% 42.6%, 0 58.6%); }
+    #ghostIntroSplash .nf-logo-ring img.logo-slice-b { clip-path: polygon(0 57.4%, 100% 41.4%, 100% 100%, 0 100%); }
+    #ghostIntroSplash.intro-cut-1 .nf-logo-ring img.logo-slice-a { transform: translate3d(-4px, -3px, 0); transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    #ghostIntroSplash.intro-cut-1 .nf-logo-ring img.logo-slice-b { transform: translate3d(4px, 3px, 0); transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
     #ghostIntroSplash .nf-wordmark {
       margin-top: 22px;
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 800;
-      letter-spacing: 0.36em;
-      color: #F2E2B8;
-      text-shadow: none;
-      opacity: 1 !important;
-      transform: none !important;
-      animation: none !important;
+      letter-spacing: 0.34em;
+      background: linear-gradient(110deg, #F5E6BE 12%, #FFFFFF 46%, #C4B5FD 82%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
     #ghostIntroSplash .samurai-rule {
-      width: 120px;
-      height: 1px;
+      width: 126px;
+      height: 1.25px;
       margin: 14px auto 12px;
-      background: linear-gradient(90deg, transparent, rgba(212, 180, 106, 0.85), transparent);
+      background: linear-gradient(90deg, transparent, rgba(229, 201, 133, 0.88), rgba(192, 132, 252, 0.8), transparent);
       transform-origin: center;
       transform: scaleX(0);
       will-change: transform, opacity;
-      animation: solemnHairline 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
+      animation: solemnHairline 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards;
     }
-    #ghostIntroSplash .nf-motto {
-      font-size: 14px;
-      font-weight: 700;
-      color: rgba(229, 201, 133, 0.9);
-      letter-spacing: 0.02em;
-      opacity: 1 !important;
-      transform: none !important;
-      animation: none !important;
-    }
-    #ghostIntroSplash .nf-sub {
-      margin-top: 6px;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: rgba(203, 213, 225, 0.62);
-      opacity: 1 !important;
-      transform: none !important;
-      animation: none !important;
-    }
-    @keyframes solemnPresence {
-      0%   { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.95); }
-      50%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1.0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.02); }
+    #ghostIntroSplash .nf-motto { font-size: 14px; font-weight: 700; color: rgba(242, 226, 184, 0.94); }
+    #ghostIntroSplash .nf-sub { margin-top: 6px; font-size: 11.5px; font-weight: 500; color: rgba(226, 232, 240, 0.72); }
+    @keyframes velvetEmboss {
+      0%   { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.93); }
+      45%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1.0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.022); }
     }
     @keyframes solemnHairline {
       0%   { transform: scaleX(0); opacity: 0; }
@@ -3182,13 +2857,8 @@
     }
 
     /* === Compact Circular Update Check Button + Toast Pill === */
-    #checkUpdateBtn.is-checking .upd-ring-icon {
-      animation: updBtnSpin 0.85s linear infinite;
-    }
-    @keyframes updBtnSpin {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
+    #checkUpdateBtn.is-checking .upd-ring-icon { animation: updBtnSpin 0.85s linear infinite; }
+    @keyframes updBtnSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     #ghostUpdateToast {
       position: fixed;
       top: 72px;
@@ -3199,7 +2869,6 @@
       border-radius: 9999px;
       font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.01em;
       white-space: nowrap;
       max-width: calc(100vw - 24px);
       overflow: hidden;
@@ -3212,27 +2881,10 @@
       background: #0B1220;
       color: #F3DC9B;
     }
-    #ghostUpdateToast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-      pointer-events: auto;
-    }
-    #ghostUpdateToast.is-ok {
-      border-color: rgba(16, 185, 129, 0.55);
-      background: #06281E;
-      color: #A7F3D0;
-    }
-    #ghostUpdateToast.is-new {
-      border-color: rgba(245, 158, 11, 0.75);
-      background: #2B1B05;
-      color: #FDE68A;
-      cursor: pointer;
-    }
-    #ghostUpdateToast.is-err {
-      border-color: rgba(248, 113, 113, 0.55);
-      background: #2B0B0B;
-      color: #FECACA;
-    }
+    #ghostUpdateToast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    #ghostUpdateToast.is-ok { border-color: rgba(16, 185, 129, 0.55); background: #06281E; color: #A7F3D0; }
+    #ghostUpdateToast.is-new { border-color: rgba(245, 158, 11, 0.75); background: #2B1B05; color: #FDE68A; cursor: pointer; }
+    #ghostUpdateToast.is-err { border-color: rgba(248, 113, 113, 0.55); background: #2B0B0B; color: #FECACA; }
 
     /* === v1.00 Dynamic Alternating Katana Slash (Dark <-> Light, Pure GPU 120fps, Silent) === */
     #themeSlashOverlay {
@@ -3244,30 +2896,11 @@
       opacity: 0;
       visibility: hidden;
     }
-    #themeSlashOverlay.slash-active {
-      opacity: 1;
-      visibility: visible;
-    }
+    #themeSlashOverlay.slash-active { opacity: 1; visibility: visible; }
     #themeSlashOverlay .theme-slash-veil,
-    #themeSlashOverlay .theme-slash-blade {
-      position: fixed;
-      pointer-events: none;
-      will-change: transform, opacity;
-      opacity: 0;
-    }
-    #themeSlashOverlay .theme-slash-veil {
-      inset: -14%;
-    }
-    #themeSlashOverlay .theme-slash-blade {
-      left: -35%;
-      top: 50%;
-      width: 170%;
-      height: 2.5px;
-      border-radius: 9999px;
-      transform-origin: center center;
-    }
-
-    /* Mode 1: Switching TO LIGHT (Rising Dawn Cut: bottom-left -> top-right, -18deg) */
+    #themeSlashOverlay .theme-slash-blade { position: fixed; pointer-events: none; will-change: transform, opacity; opacity: 0; }
+    #themeSlashOverlay .theme-slash-veil { inset: -14%; }
+    #themeSlashOverlay .theme-slash-blade { left: -35%; top: 50%; width: 170%; height: 2.5px; border-radius: 9999px; transform-origin: center center; }
     #themeSlashOverlay.slash-to-light .theme-slash-veil {
       background: linear-gradient(112deg, transparent 36%, rgba(255, 252, 240, 0.28) 49%, rgba(243, 220, 155, 0.34) 50.5%, rgba(255, 255, 255, 0.14) 54%, transparent 66%);
       animation: slashVeilLight 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -3288,8 +2921,6 @@
       68%  { opacity: 0.9; transform: translate3d(10%, -50%, 0) rotate(-18deg) scaleX(1.0); }
       100% { opacity: 0; transform: translate3d(42%, -50%, 0) rotate(-18deg) scaleX(0.15); }
     }
-
-    /* Mode 2: Switching TO DARK (Descending Shadow Cut: top-right -> bottom-left, +22deg) */
     #themeSlashOverlay.slash-to-dark .theme-slash-veil {
       background: linear-gradient(68deg, transparent 36%, rgba(168, 85, 247, 0.22) 48%, rgba(226, 232, 240, 0.3) 50.5%, rgba(15, 23, 42, 0.36) 55%, transparent 66%);
       animation: slashVeilDark 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -3328,7 +2959,6 @@
     <div class="intro-blade b-one" aria-hidden="true"></div>
     <div class="intro-blade b-two" aria-hidden="true"></div>
     <div class="nf-stage">
-      <!-- Spectral prism warp ribbons (Netflix Ta-Dum feel) -->
       <div class="nf-emblem-wrap">
         <div class="nf-logo-ring">
           <img class="logo-slice-a" src="the_ghost_logo.jpg?v=2" alt="The Ghost" onerror="this.src='icon-192.png'" />
@@ -3340,7 +2970,6 @@
         <div class="nf-sub">جامعة ابن خلدون — تيارت • قسم علم الاجتماع</div>
       </div>
     </div>
-    <audio id="ghostIntroAudio" preload="none" src="intro.mp3"></audio>
   </div>
 
   <!-- Cinematic Date Entry Gate -->
@@ -4856,9 +4485,7 @@
       document.documentElement.classList.toggle('tab-hidden', document.hidden);
       if (!document.hidden) {
         const sp = document.getElementById('ghostIntroSplash');
-        if (sp && sp.classList.contains('intro-done')) {
-          try { sp.remove(); } catch (e) {}
-        }
+        if (sp && sp.classList.contains('intro-done')) { try { sp.remove(); } catch (e) {} }
         void document.body.offsetHeight;
       }
     });
@@ -6337,31 +5964,7 @@
     <div class="theme-slash-veil"></div>
     <div class="theme-slash-blade"></div>
   </div>
-  <!-- In-App Notifications & Circular Update-Check Modal (v1.00) -->
-  <div id="ghostNotifModal" role="dialog" aria-modal="true" aria-label="مركز الإشعارات وإصدار التطبيق">
-    <div class="nm-card space-y-4">
-      <div class="flex items-center justify-between gap-2 border-b border-[#D4B46A]/30 pb-3">
-        <div class="min-w-0">
-          <div class="font-black text-base text-[#E5C985] truncate" id="nmHeader">🔔 إشعارات The Ghost</div>
-          <div class="text-[11px] font-bold opacity-75 mt-0.5" id="nmVersionTag" dir="ltr">App Version 1.00</div>
-        </div>
-        <button type="button" id="nmCloseBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer shrink-0">✕</button>
-      </div>
-      <div id="nmUpdateStatus" class="hidden text-xs font-extrabold rounded-xl px-3 py-2 border text-center"></div>
-      <div id="nmBody" class="space-y-2.5 text-sm leading-relaxed"></div>
-      <div class="flex items-center justify-between gap-3 pt-2 border-t border-[#D4B46A]/20">
-        <button type="button" id="nmCheckUpdateBtn" class="nm-circle-check-btn flex items-center gap-2.5 pr-2 pl-4 py-2 rounded-full border border-[#D4B46A]/45 bg-[#D4B46A]/12 hover:bg-[#D4B46A]/22 cursor-pointer transition" title="فحص التحديثات">
-          <span class="nm-ring-wrap" aria-hidden="true">
-            <svg class="nm-ring-svg w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-              <polyline points="21 3 21 9 15 9" />
-            </svg>
-          </span>
-          <span id="nmCheckLabel" class="text-xs font-extrabold">التحقق من التحديثات</span>
-        </button>
-        <button type="button" id="nmDismissBtn" class="px-5 py-2.5 rounded-xl font-bold text-sm border border-[#D4B46A]/35 cursor-pointer hover:bg-white/10 transition">حسناً</button>
-      </div>
-    </div>
+  <!-- In-App Notifications & 3-Day Update Report Modal -->
   </div>
 
   <script>
@@ -6418,7 +6021,7 @@
 
     // Trigger reliable sound on ALL dashboard tiles & top buttons (EXCEPT theme toggle = silent!)
     document.addEventListener('pointerdown', (e) => {
-      const t = e.target && e.target.closest ? e.target.closest('#webetuDashboard .webetu-tile, #installAppBtn, #checkUpdateBtn, .wv-back-btn, #nmCloseBtn, #nmDismissBtn, #nmCheckUpdateBtn') : null;
+      const t = e.target && e.target.closest ? e.target.closest('#webetuDashboard .webetu-tile, #installAppBtn, #checkUpdateBtn, .wv-back-btn, #nmCloseBtn, #nmDismissBtn, #nmUpdateNowBtn') : null;
       if (t) window.ghostPlayUiSound('tick');
     }, { passive: true });
 
@@ -6430,35 +6033,24 @@
       tb.addEventListener('click', () => {
         sl.classList.remove('slash-active');
         void sl.offsetWidth;
-        const goingLight = !document.documentElement.classList.contains('light-theme');
-        sl.classList.remove('slash-active', 'slash-to-light', 'slash-to-dark');
-        void sl.offsetWidth;
-        sl.classList.add('slash-active', goingLight ? 'slash-to-light' : 'slash-to-dark');
-        setTimeout(() => sl.classList.remove('slash-active', 'slash-to-light', 'slash-to-dark'), 600);
+        sl.classList.add('slash-active');
+        setTimeout(() => sl.classList.remove('slash-active'), 600);
       });
     })();
 
-    // === 1. Solemn Minimalist Intro (Pure GPU, Zero Fluff, Plays Once Per Session, No Skip) ===
-    (function initSolemnIntroOnce() {
+    // === 1. Unified Intro: Velvet Emboss + Sheen + Double-Cut Split Cross-Fade (No Skip) ===
+    (function initUnifiedIntroOnce() {
       const splash = document.getElementById('ghostIntroSplash');
       if (!splash) return;
-
       let shouldSkip = false;
       try {
         const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
         const isReload = navEntry && navEntry.type === 'reload';
-        if (isReload || sessionStorage.getItem('ghost_intro_played') === '1') {
-          shouldSkip = true;
-        }
+        if (isReload || sessionStorage.getItem('ghost_intro_played') === '1') shouldSkip = true;
       } catch (e) {}
-
-      if (shouldSkip) {
-        splash.remove();
-        return;
-      }
+      if (shouldSkip) { splash.remove(); return; }
       try { sessionStorage.setItem('ghost_intro_played', '1'); } catch (e) {}
 
-      // Single restrained, deep sub-bass cinematic pulse
       function playSolemnTone() {
         try {
           const ctx = (typeof window.ghostGetAudioCtx === 'function') ? window.ghostGetAudioCtx() : null;
@@ -6468,29 +6060,22 @@
             const o = ctx.createOscillator(), g = ctx.createGain();
             o.type = i === 0 ? 'sine' : 'triangle';
             o.frequency.setValueAtTime(freq, now + 0.08);
-            o.frequency.exponentialRampToValueAtTime(freq * 0.78, now + 2.1);
+            o.frequency.exponentialRampToValueAtTime(freq * 0.78, now + 2.0);
             g.gain.setValueAtTime(0.0001, now + 0.08);
-            g.gain.linearRampToValueAtTime(i === 0 ? 0.22 : 0.045, now + 0.42);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + 2.25);
+            g.gain.linearRampToValueAtTime(i === 0 ? 0.20 : 0.04, now + 0.4);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 2.15);
             o.connect(g); g.connect(ctx.destination);
-            o.start(now + 0.08); o.stop(now + 2.3);
+            o.start(now + 0.08); o.stop(now + 2.2);
           });
         } catch (e) {}
       }
       playSolemnTone();
       document.addEventListener('pointerdown', playSolemnTone, { once: true });
 
-      // Act 2: First crisp cut (-14deg) -> slices the logo slightly
-      setTimeout(() => splash.classList.add('intro-cut-1'), 1700);
-      // Act 3: Second cross cut (+14deg) -> completes the double cut
+      setTimeout(() => splash.classList.add('intro-cut-1'), 1720);
       setTimeout(() => splash.classList.add('intro-cut-2'), 1940);
-      // Act 4: Both halves of the screen & logo split open directly into the live app
-      setTimeout(() => splash.classList.add('intro-splitting'), 2080);
-      // Clean DOM removal once split finishes
-      setTimeout(() => {
-        splash.classList.add('intro-done');
-        try { splash.remove(); } catch (e) {}
-      }, 2800);
+      setTimeout(() => splash.classList.add('intro-splitting'), 2060);
+      setTimeout(() => { splash.classList.add('intro-done'); try { splash.remove(); } catch (e) {} }, 2820);
     })();
 
     // === 2. PROGRES Webetu Instant Sub-Page Controller ===
@@ -6588,15 +6173,10 @@
           const val = s ? s.textContent.trim() : '';
           if (d && val) {
             if (d.textContent !== val) d.textContent = val;
-            if (cache[dstId] !== val) {
-              cache[dstId] = val;
-              changed = true;
-            }
+            if (cache[dstId] !== val) { cache[dstId] = val; changed = true; }
           }
         });
-        if (changed) {
-          try { localStorage.setItem('ghost_badge_cache_v1', JSON.stringify(cache)); } catch (e) {}
-        }
+        if (changed) { try { localStorage.setItem('ghost_badge_cache_v1', JSON.stringify(cache)); } catch (e) {} }
       }
       syncBadges();
       setTimeout(syncBadges, 300);
@@ -6604,12 +6184,11 @@
       setInterval(syncBadges, 1500);
     })();
 
-    // === 3. Direct Circular Update-Check Button ONLY (v1.00 — Notifications Button Removed) ===
+    // === 3. Direct Circular Update-Check Button ONLY (v1.00) ===
     (function initDirectUpdateCheck() {
       const APP_VERSION = '1.00';
       const btn = document.getElementById('checkUpdateBtn');
       if (!btn) return;
-
       let toast = document.getElementById('ghostUpdateToast');
       if (!toast) {
         toast = document.createElement('div');
@@ -6618,63 +6197,43 @@
         toast.setAttribute('aria-live', 'polite');
         document.body.appendChild(toast);
       }
-      let hideTimer = null;
-      let checking = false;
-
+      let hideTimer = null, checking = false;
       function showToast(kind, text, onClick) {
         clearTimeout(hideTimer);
         toast.className = 'show ' + kind;
         toast.textContent = text;
         toast.onclick = onClick || null;
-        if (!onClick) {
-          hideTimer = setTimeout(() => toast.classList.remove('show'), 3600);
-        }
+        if (!onClick) hideTimer = setTimeout(() => toast.classList.remove('show'), 3600);
       }
-      function parseVer(v) {
-        return String(v || '0').replace(/[^0-9.]/g, '').split('.').map(n => parseInt(n || '0', 10));
-      }
-      function isNewer(remote, local) {
-        const a = parseVer(remote), b = parseVer(local);
-        const len = Math.max(a.length, b.length);
-        for (let i = 0; i < len; i++) {
-          const x = a[i] || 0, y = b[i] || 0;
-          if (x > y) return true;
-          if (x < y) return false;
-        }
+      function parseVer(v) { return String(v || '0').replace(/[^0-9.]/g, '').split('.').map(n => parseInt(n || '0', 10)); }
+      function isNewer(r, l) {
+        const a = parseVer(r), b = parseVer(l), len = Math.max(a.length, b.length);
+        for (let i = 0; i < len; i++) { if ((a[i]||0) > (b[i]||0)) return true; if ((a[i]||0) < (b[i]||0)) return false; }
         return false;
       }
-
       btn.addEventListener('click', async () => {
         if (checking) return;
-        checking = true;
-        btn.classList.add('is-checking');
+        checking = true; btn.classList.add('is-checking');
         if (typeof window.ghostPlayUiSound === 'function') window.ghostPlayUiSound('confirm');
         try {
           const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
           await new Promise(r => setTimeout(r, 550));
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
-          const remoteVer = String(data.version || APP_VERSION);
-          if (isNewer(remoteVer, APP_VERSION)) {
-            showToast('is-new', '🚀 يتوفر تحديث جديد (' + remoteVer + ') — اضغط هنا للتحديث', () => {
-              if ('caches' in window) {
-                caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).finally(() => location.reload());
-              } else {
-                location.reload();
-              }
+          const rv = String(data.version || APP_VERSION);
+          if (isNewer(rv, APP_VERSION)) {
+            showToast('is-new', '🚀 يتوفر تحديث جديد (' + rv + ') — اضغط للتحديث', () => {
+              if ('caches' in window) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).finally(() => location.reload());
+              else location.reload();
             });
           } else {
             showToast('is-ok', '✓ أنت تستخدم أحدث إصدار (' + APP_VERSION + ')');
           }
         } catch (e) {
-          if (navigator.onLine === false) {
-            showToast('is-err', 'لا يوجد اتصال — الإصدار الحالي (' + APP_VERSION + ')');
-          } else {
-            showToast('is-ok', '✓ أنت تستخدم أحدث إصدار (' + APP_VERSION + ')');
-          }
+          showToast(navigator.onLine === false ? 'is-err' : 'is-ok',
+            navigator.onLine === false ? 'لا يوجد اتصال — الإصدار الحالي (' + APP_VERSION + ')' : '✓ أنت تستخدم أحدث إصدار (' + APP_VERSION + ')');
         } finally {
-          btn.classList.remove('is-checking');
-          checking = false;
+          btn.classList.remove('is-checking'); checking = false;
         }
       });
     })();
