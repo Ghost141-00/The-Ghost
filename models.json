@@ -402,16 +402,6 @@
     "path": "models/environment_sustainable_dev_l3_s6.pdf"
   },
   {
-    "id": "l3-s5-governance-ethics",
-    "module": "الحوكمة وأخلاقيات المهنة",
-    "title": "نموذج امتحان — الحوكمة وأخلاقيات المهنة (السداسي الخامس)",
-    "year": "L3",
-    "specialization": "علم الاجتماع العام",
-    "semester": "S5",
-    "sizeLabel": "311 KB",
-    "path": "models/governance_ethics_l3_s5.pdf"
-  },
-  {
     "id": "l3-s5-founding-studies",
     "module": "الدراسات المؤسسة لعلم الاجتماع",
     "title": "نموذج امتحان — الدراسات المؤسسة لعلم الاجتماع (السداسي الخامس)",
@@ -495,10 +485,10 @@
   {
     "id": "l3-s6-contemporary-theories",
     "module": "النظريات المعاصرة في علم الاجتماع",
-    "title": "نموذج امتحان — النظريات المعاصرة في علم الاجتماع (السداسي السادس)",
+    "title": "نموذج امتحان — النظريات المعاصرة في علم الاجتماع (السداسي الخامس)",
     "year": "L3",
     "specialization": "علم الاجتماع العام",
-    "semester": "S6",
+    "semester": "S5",
     "sizeLabel": "267 KB",
     "path": "models/contemporary_theories_l3_s6.pdf",
     "academicYear": "2025 / 2026"
