@@ -73,7 +73,8 @@ jobs:
 
           payload = {
               "app_id": app_id,
-              "included_segments": ["Total Subscriptions"],
+              "target_channel": "push",
+              "included_segments": ["Subscribed Users"],
               "headings": {"en": title, "ar": title},
               "contents": {"en": body, "ar": body},
               "url": "https://the-ghost-cfy.pages.dev"
