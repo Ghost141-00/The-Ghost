@@ -870,7 +870,6 @@
       pointer-events: none;
       overflow: hidden;
       visibility: hidden;
-      contain: strict;
     }
     #themeRippleOverlay.active {
       visibility: visible;
@@ -2970,10 +2969,17 @@
       border-color: #FDA4AF;
     }
 
-    /* === v1.00 Photorealistic Optical Canvas Intro (Zero Cartoon CSS Bars) === */
+    /* === v1.00 Original Samurai Intro ("Dawn of the Ghost") === */
     #ghostIntroSplash {
-      background: #000000 !important;
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease !important;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 42%, #140D1A 0%, #07090F 58%, #020306 100%) !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.62s ease !important;
     }
     #ghostIntroSplash.intro-done {
       opacity: 0;
@@ -2987,10 +2993,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #000000;
+      background: transparent;
       overflow: hidden;
     }
-    #nfOpticalCanvas {
+    #samuraiCanvas {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -3006,28 +3012,69 @@
       align-items: center;
       justify-content: center;
       text-align: center;
+      padding: 0 24px;
+      opacity: 0;
       will-change: transform, opacity;
-      animation: nfLogoDissolve 3.7s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+      animation: samuraiCrestReveal 2.65s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards !important;
     }
     #ghostIntroSplash .nf-logo-ring {
+      width: 122px;
+      height: 122px;
+      border-radius: 28px;
+      border: 1.5px solid rgba(229, 201, 133, 0.72);
+      padding: 4px;
+      background: rgba(8, 10, 16, 0.85);
+      box-shadow: 0 0 36px rgba(212, 180, 106, 0.34), 0 0 72px rgba(220, 38, 38, 0.22) !important;
       opacity: 1 !important;
       transform: none !important;
       animation: none !important;
-      box-shadow: 0 0 42px rgba(212, 180, 106, 0.38), 0 0 90px rgba(0, 0, 0, 0.9) !important;
     }
-    #ghostIntroSplash .nf-wordmark,
-    #ghostIntroSplash .nf-motto,
+    #ghostIntroSplash .nf-logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 23px;
+    }
+    #ghostIntroSplash .nf-wordmark {
+      margin-top: 20px;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 0.28em;
+      color: #F6E3B0;
+      text-shadow: 0 4px 24px rgba(212, 180, 106, 0.55);
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+    }
+    #ghostIntroSplash .samurai-rule {
+      width: 136px;
+      height: 1.5px;
+      margin: 12px auto 10px;
+      background: linear-gradient(90deg, transparent, #DC2626 28%, #F3DC9B 50%, #DC2626 72%, transparent);
+      opacity: 0.9;
+    }
+    #ghostIntroSplash .nf-motto {
+      font-size: 15px;
+      font-weight: 800;
+      color: #E5C985;
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+    }
     #ghostIntroSplash .nf-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(241, 245, 249, 0.78);
       opacity: 1 !important;
       transform: none !important;
       animation: none !important;
     }
-    @keyframes nfLogoDissolve {
-      0%   { opacity: 0; transform: scale(0.9); }
-      10%  { opacity: 1; transform: scale(0.96); }
-      31%  { opacity: 1; transform: scale(1.05); }
-      39%  { opacity: 0; transform: scaleX(1.18) scaleY(0.24); }
-      100% { opacity: 0; transform: scaleX(1.25) scaleY(0.1); }
+    @keyframes samuraiCrestReveal {
+      0%   { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.92); }
+      32%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1.0); }
+      82%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1.025); }
+      100% { opacity: 1; transform: translate3d(0, -4px, 0) scale(1.035); }
     }
 
     /* === Compact Circular Update Check Button + Toast Pill === */
@@ -3152,12 +3199,13 @@
   <div id="ghostIntroSplash" role="presentation" aria-hidden="false">
     <div class="nf-stage">
       <!-- Spectral prism warp ribbons (Netflix Ta-Dum feel) -->
-      <canvas id="nfOpticalCanvas" aria-hidden="true"></canvas>
+      <canvas id="samuraiCanvas" aria-hidden="true"></canvas>
       <div class="nf-emblem-wrap">
         <div class="nf-logo-ring">
           <img src="the_ghost_logo.jpg?v=2" alt="The Ghost" onerror="this.src='icon-192.png'" />
         </div>
         <div class="nf-wordmark" dir="ltr">THE GHOST</div>
+        <div class="samurai-rule" aria-hidden="true"></div>
         <div class="nf-motto">« بالعلم نرتقي نحو العلا »</div>
         <div class="nf-sub">جامعة ابن خلدون — تيارت • قسم علم الاجتماع</div>
       </div>
@@ -4681,6 +4729,7 @@
         if (sp && sp.classList.contains('intro-done')) {
           try { sp.remove(); } catch (e) {}
         }
+        void document.body.offsetHeight;
       }
     });
     window.addEventListener('pageshow', (ev) => {
@@ -6256,8 +6305,8 @@
       });
     })();
 
-    // === 1. Pure Netflix-Style Intro (PLAYS ONCE PER SESSION, NEVER ON PULL-TO-REFRESH) ===
-    (function initNetflixIntroOnce() {
+    // === 1. Original Samurai Intro ("Dawn of the Ghost" — Plays Once Per Session, No Skip) ===
+    (function initSamuraiIntroOnce() {
       const splash = document.getElementById('ghostIntroSplash');
       if (!splash) return;
 
@@ -6276,9 +6325,65 @@
       }
       try { sessionStorage.setItem('ghost_intro_played', '1'); } catch (e) {}
 
-      // Photorealistic additive optical light-ray engine (Horizontal Netflix-grade spectrum)
-      (function startOpticalIntroCanvas() {
-        const canvas = document.getElementById('nfOpticalCanvas');
+      // Original synthesized Samurai audio: Deep Taiko Drum + Crisp Steel Katana Unsheathe
+      function playSamuraiAudio() {
+        try {
+          const ctx = (typeof window.ghostGetAudioCtx === 'function') ? window.ghostGetAudioCtx() : null;
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
+          // Deep Taiko drum beat 1 (grounding presence)
+          const t1 = ctx.createOscillator(), g1 = ctx.createGain();
+          t1.type = 'sine';
+          t1.frequency.setValueAtTime(132, now + 0.05);
+          t1.frequency.exponentialRampToValueAtTime(40, now + 0.42);
+          g1.gain.setValueAtTime(0.001, now + 0.05);
+          g1.gain.linearRampToValueAtTime(0.28, now + 0.08);
+          g1.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+          t1.connect(g1); g1.connect(ctx.destination);
+          t1.start(now + 0.05); t1.stop(now + 0.68);
+
+          // Metallic Katana unsheathe shimmer at 0.92s
+          const bufLen = Math.floor(ctx.sampleRate * 0.45);
+          const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.34));
+          const noise = ctx.createBufferSource();
+          noise.buffer = buf;
+          const hp = ctx.createBiquadFilter();
+          hp.type = 'bandpass';
+          hp.frequency.setValueAtTime(2400, now + 0.92);
+          hp.frequency.exponentialRampToValueAtTime(6400, now + 1.28);
+          hp.Q.value = 3.2;
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.001, now + 0.92);
+          ng.gain.linearRampToValueAtTime(0.14, now + 0.99);
+          ng.gain.exponentialRampToValueAtTime(0.001, now + 1.38);
+          noise.connect(hp); hp.connect(ng); ng.connect(ctx.destination);
+          noise.start(now + 0.92);
+
+          // Resonant Taiko + Shakuhachi-like fifth harmonic tail on reveal (1.05s)
+          [55, 110, 164.81, 329.63].forEach((freq, idx) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = idx === 0 ? 'sine' : (idx === 1 ? 'triangle' : 'sine');
+            o.frequency.setValueAtTime(freq, now + 1.05);
+            if (idx === 0) o.frequency.exponentialRampToValueAtTime(38, now + 2.1);
+            const pk = idx === 0 ? 0.24 : (idx === 1 ? 0.08 : 0.032);
+            g.gain.setValueAtTime(0.001, now + 1.05);
+            g.gain.linearRampToValueAtTime(pk, now + 1.15);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 2.45);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(now + 1.05); o.stop(now + 2.5);
+          });
+        } catch (e) {}
+      }
+
+      playSamuraiAudio();
+      document.addEventListener('pointerdown', playSamuraiAudio, { once: true });
+
+      // Canvas Engine: Full Moon + Sumi-e Mist + Drifting Sakura Petals + Katana Slash + Sparks
+      (function startSamuraiCanvas() {
+        const canvas = document.getElementById('samuraiCanvas');
         if (!canvas || !canvas.getContext) return;
         const ctx = canvas.getContext('2d', { alpha: true });
         if (!ctx) return;
@@ -6294,115 +6399,158 @@
         }
         resize();
 
-        // Rich cinema palette inspired by optical prism dispersion (zero flat neon bars)
-        const colors = [
-          [229, 9, 20],    // crimson
-          [185, 28, 28],   // deep red
-          [234, 88, 12],   // burnt amber
-          [212, 180, 106], // ghost gold
-          [253, 230, 138], // warm ivory gold
-          [255, 250, 240], // film white
-          [244, 63, 94],   // soft rose
-          [192, 132, 252], // soft violet
-          [147, 51, 234],  // deep purple
-          [56, 189, 248],  // optical cyan
-          [14, 165, 233],  // sapphire
-          [30, 64, 175]    // deep indigo
-        ];
+        // Generate 30 graceful drifting sakura petals
+        const petals = [];
+        for (let i = 0; i < 30; i++) {
+          petals.push({
+            x: Math.random() * W * 1.2 - W * 0.1,
+            y: Math.random() * H,
+            r: 4 + Math.random() * 6.5,
+            vx: -(0.7 + Math.random() * 1.5),
+            vy: 0.45 + Math.random() * 1.15,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.045,
+            sway: Math.random() * Math.PI * 2,
+            alpha: 0.35 + Math.random() * 0.5,
+            crimson: Math.random() < 0.28
+          });
+        }
 
-        // Deterministic PRNG for repeatable cinematic composition
-        let seed = 14100;
-        function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-
-        const rays = [];
-        const COUNT = 118;
-        for (let i = 0; i < COUNT; i++) {
-          const norm = ((i + 0.5) / COUNT) * 2 - 1; // -1 (top) to +1 (bottom)
-          // Weight warm gold/crimson/white near top-center, violet/cyan/blue toward lower half
-          const palIdx = Math.min(colors.length - 1, Math.max(0, Math.floor(((norm + 1) * 0.5) * colors.length + (rand() - 0.5) * 2.2)));
-          const c = colors[palIdx];
-          rays.push({
-            norm,
-            r: c[0], g: c[1], b: c[2],
-            thickness: 1.1 + rand() * 5.2 + (Math.abs(norm) < 0.14 ? 4.5 : 0),
-            speed: 0.85 + rand() * 0.45,
-            alpha: 0.24 + rand() * 0.56,
-            phase: rand() * 0.18,
-            drift: (rand() - 0.5) * 0.08
+        // Ember sparks spawned along the katana slash path
+        const sparks = [];
+        for (let i = 0; i < 42; i++) {
+          const prog = Math.random();
+          sparks.push({
+            prog,
+            offX: (Math.random() - 0.5) * 26,
+            offY: (Math.random() - 0.5) * 26,
+            vx: (Math.random() - 0.5) * 3.8,
+            vy: -0.6 - Math.random() * 2.8,
+            size: 1.2 + Math.random() * 2.8,
+            life: 0.45 + Math.random() * 0.75,
+            gold: Math.random() < 0.7
           });
         }
 
         const startT = performance.now();
         let rafId = 0;
-        const TOTAL = 3750;
+        const TOTAL = 4150;
 
         function frame(now) {
+          if (document.hidden) return;
           const t = (now - startT) / 1000;
           ctx.clearRect(0, 0, W, H);
 
-          // Act 1 (0 - 1.05s): subtle ambient warm pulse behind logo
-          if (t < 1.25) {
-            const p = Math.sin(Math.min(1, t / 1.1) * Math.PI);
-            const rg = ctx.createRadialGradient(W * 0.5, H * 0.5, 4, W * 0.5, H * 0.5, Math.max(W, H) * 0.36);
-            rg.addColorStop(0, `rgba(212,180,106,${(p * 0.16).toFixed(3)})`);
-            rg.addColorStop(0.5, `rgba(147,51,234,${(p * 0.06).toFixed(3)})`);
-            rg.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = rg;
-            ctx.fillRect(0, 0, W, H);
+          const cx = W * 0.5, cy = H * 0.42;
+          const moonR = Math.min(W, H) * 0.255;
+
+          // 1. Soft atmospheric crimson-gold moon glow behind the crest
+          const moonIn = Math.min(1, t / 0.9);
+          const halo = ctx.createRadialGradient(cx, cy, moonR * 0.25, cx, cy, moonR * 2.35);
+          halo.addColorStop(0, `rgba(220, 38, 38, ${(0.22 * moonIn).toFixed(3)})`);
+          halo.addColorStop(0.45, `rgba(212, 180, 106, ${(0.09 * moonIn).toFixed(3)})`);
+          halo.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = halo;
+          ctx.fillRect(0, 0, W, H);
+
+          // Crisp minimalist Enso/Moon disc
+          const disc = ctx.createRadialGradient(cx, cy - moonR * 0.15, moonR * 0.1, cx, cy, moonR);
+          disc.addColorStop(0, `rgba(255, 240, 212, ${(0.22 * moonIn).toFixed(3)})`);
+          disc.addColorStop(0.65, `rgba(185, 28, 28, ${(0.18 * moonIn).toFixed(3)})`);
+          disc.addColorStop(1, `rgba(127, 29, 29, ${(0.04 * moonIn).toFixed(3)})`);
+          ctx.beginPath();
+          ctx.arc(cx, cy, moonR * (0.94 + moonIn * 0.06), 0, Math.PI * 2);
+          ctx.fillStyle = disc;
+          ctx.fill();
+
+          // Delicate golden Enso brush ring
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, moonR * 1.01, -Math.PI * 0.72, -Math.PI * 0.72 + Math.PI * 1.82 * Math.min(1, t / 1.15));
+          ctx.strokeStyle = `rgba(229, 201, 133, ${(0.34 * moonIn).toFixed(3)})`;
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+          ctx.restore();
+
+          // 2. Drifting Sakura Petals across the breeze
+          for (let i = 0; i < petals.length; i++) {
+            const p = petals[i];
+            p.x += p.vx + Math.sin(t * 1.8 + p.sway) * 0.65;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            if (p.x < -30) p.x = W + 25;
+            if (p.y > H + 30) p.y = -20;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.scale(1, 0.58 + 0.35 * Math.sin(t * 3 + p.sway));
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.r, p.r * 0.62, 0, 0, Math.PI * 2);
+            ctx.fillStyle = p.crimson
+              ? `rgba(220, 38, 38, ${(p.alpha * 0.78).toFixed(3)})`
+              : `rgba(255, 214, 224, ${(p.alpha * 0.82).toFixed(3)})`;
+            ctx.fill();
+            ctx.restore();
           }
 
-          // Act 2 & 3 (1.05s - 3.65s): horizontal optical prism filaments + additive film bloom
-          if (t >= 1.02) {
-            const local = (t - 1.02) / 2.55; // 0 -> 1
-            const eased = 1 - Math.pow(1 - Math.min(1, local), 3.2);
-            const expand = Math.pow(Math.max(0, local), 1.65);
-            const fadeOut = local > 0.72 ? Math.max(0, 1 - (local - 0.72) / 0.28) : 1;
-            const cy = H * 0.5;
+          // 3. Razor-Sharp Diagonal Katana Flash (0.88s - 1.58s)
+          if (t >= 0.88 && t <= 1.65) {
+            const st = (t - 0.88) / 0.77; // 0 -> 1
+            const slashAlpha = st < 0.22 ? (st / 0.22) : Math.max(0, 1 - (st - 0.22) / 0.78);
+            const sx1 = -W * 0.12, sy1 = H * 0.64;
+            const sx2 = W * 1.12,  sy2 = H * 0.28;
+            const ex = sx1 + (sx2 - sx1) * Math.min(1, st * 2.4);
+            const ey = sy1 + (sy2 - sy1) * Math.min(1, st * 2.4);
 
+            ctx.save();
             ctx.globalCompositeOperation = 'lighter';
+            // Soft crimson-gold afterglow trail
+            ctx.beginPath();
+            ctx.moveTo(sx1, sy1);
+            ctx.lineTo(ex, ey);
+            ctx.strokeStyle = `rgba(229, 201, 133, ${(slashAlpha * 0.55).toFixed(3)})`;
+            ctx.lineWidth = 14 * (1 - st * 0.55);
+            ctx.lineCap = 'round';
+            ctx.stroke();
 
-            // Central horizontal anamorphic lens streak
-            const flareAlpha = Math.sin(Math.min(1, local * 1.45) * Math.PI) * fadeOut;
-            if (flareAlpha > 0.01) {
-              const fg = ctx.createLinearGradient(0, cy - 28 * (1 + expand * 1.6), 0, cy + 28 * (1 + expand * 1.6));
-              fg.addColorStop(0, 'rgba(212,180,106,0)');
-              fg.addColorStop(0.42, `rgba(243,220,155,${(flareAlpha * 0.35).toFixed(3)})`);
-              fg.addColorStop(0.5, `rgba(255,255,255,${(flareAlpha * 0.82).toFixed(3)})`);
-              fg.addColorStop(0.58, `rgba(192,132,252,${(flareAlpha * 0.28).toFixed(3)})`);
-              fg.addColorStop(1, 'rgba(56,189,248,0)');
-              ctx.fillStyle = fg;
-              ctx.fillRect(0, cy - 42 * (1 + expand * 1.6), W, 84 * (1 + expand * 1.6));
+            // White steel blade core
+            ctx.beginPath();
+            ctx.moveTo(sx1, sy1);
+            ctx.lineTo(ex, ey);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(slashAlpha * 0.98).toFixed(3)})`;
+            ctx.lineWidth = 3.2;
+            ctx.stroke();
+
+            // Brief flash bloom right at cut peak
+            if (st > 0.12 && st < 0.45) {
+              const fa = Math.sin(((st - 0.12) / 0.33) * Math.PI);
+              ctx.fillStyle = `rgba(255, 248, 225, ${(fa * 0.16).toFixed(3)})`;
+              ctx.fillRect(0, 0, W, H);
             }
+            ctx.restore();
+          }
 
-            // 118 layered optical filaments fanning cleanly upward & downward across full width
-            for (let i = 0; i < rays.length; i++) {
-              const ray = rays[i];
-              const rt = Math.max(0, Math.min(1, (local - ray.phase * 0.45) * ray.speed));
-              if (rt <= 0) continue;
-              const spread = (0.04 + expand * 1.08) * H * 0.56;
-              const y = cy + ray.norm * spread;
-              const h = ray.thickness * (0.45 + expand * 2.35);
-              const a = ray.alpha * Math.min(1, rt * 3.0) * fadeOut;
-              if (a <= 0.008) continue;
-
-              // Soft feathered horizontal glow (Gaussian-like vertical falloff)
-              const g = ctx.createLinearGradient(0, y - h, 0, y + h);
-              g.addColorStop(0, `rgba(${ray.r},${ray.g},${ray.b},0)`);
-              g.addColorStop(0.35, `rgba(${ray.r},${ray.g},${ray.b},${(a * 0.52).toFixed(3)})`);
-              g.addColorStop(0.5, `rgba(${Math.min(255, ray.r + 38)},${Math.min(255, ray.g + 38)},${Math.min(255, ray.b + 38)},${a.toFixed(3)})`);
-              g.addColorStop(0.65, `rgba(${ray.r},${ray.g},${ray.b},${(a * 0.52).toFixed(3)})`);
-              g.addColorStop(1, `rgba(${ray.r},${ray.g},${ray.b},0)`);
-              ctx.fillStyle = g;
-              ctx.fillRect(0, y - h, W, h * 2);
+          // 4. Golden & Crimson Steel Sparks drifting upward after the cut
+          if (t >= 0.95 && t <= 2.65) {
+            const st = t - 0.95;
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            for (let i = 0; i < sparks.length; i++) {
+              const sp = sparks[i];
+              if (st > sp.life) continue;
+              const a = Math.max(0, 1 - st / sp.life);
+              const bx = (-W * 0.05) + (W * 1.1) * sp.prog + sp.offX + sp.vx * st * 26;
+              const by = (H * 0.62) + (H * 0.30 - H * 0.62) * sp.prog + sp.offY + sp.vy * st * 34;
+              ctx.beginPath();
+              ctx.arc(bx, by, sp.size * (0.5 + a * 0.5), 0, Math.PI * 2);
+              ctx.fillStyle = sp.gold
+                ? `rgba(253, 230, 138, ${(a * 0.9).toFixed(3)})`
+                : `rgba(248, 113, 113, ${(a * 0.85).toFixed(3)})`;
+              ctx.fill();
             }
-
-            // Subtle vignette edge depth so it feels like a cinema lens, never flat
-            ctx.globalCompositeOperation = 'source-over';
-            const vg = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.25, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
-            vg.addColorStop(0, 'rgba(0,0,0,0)');
-            vg.addColorStop(1, `rgba(0,0,0,${(0.38 * eased * fadeOut).toFixed(3)})`);
-            ctx.fillStyle = vg;
-            ctx.fillRect(0, 0, W, H);
+            ctx.restore();
           }
 
           if (now - startT < TOTAL && document.body.contains(splash)) {
@@ -6412,59 +6560,10 @@
         rafId = requestAnimationFrame(frame);
       })();
 
-      // Optional user-supplied intro.mp3 OR synthesized Taiko Ta-Dum + Katana Wind
-      function playIntroAudio() {
-        try {
-          const audioEl = document.getElementById('ghostIntroAudio');
-          if (audioEl) {
-            audioEl.volume = 0.85;
-            const pr = audioEl.play();
-            if (pr && pr.catch) pr.catch(() => playSynthTaDum());
-            return;
-          }
-        } catch (e) {}
-        playSynthTaDum();
-      }
-      function playSynthTaDum() {
-        try {
-          const ctx = (typeof window.ghostGetAudioCtx === 'function') ? window.ghostGetAudioCtx() : null;
-          if (!ctx) return;
-          const now = ctx.currentTime;
-          // Beat 1: deep crisp strike
-          const b1 = ctx.createOscillator(), g1 = ctx.createGain();
-          b1.type = 'sine';
-          b1.frequency.setValueAtTime(145, now + 0.04);
-          b1.frequency.exponentialRampToValueAtTime(42, now + 0.28);
-          g1.gain.setValueAtTime(0.001, now + 0.04);
-          g1.gain.linearRampToValueAtTime(0.28, now + 0.065);
-          g1.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
-          b1.connect(g1); g1.connect(ctx.destination);
-          b1.start(now + 0.04); b1.stop(now + 0.36);
-
-          // Beat 2: resonant cinematic impact + warm harmonic fifth chord swell
-          [55, 110, 164.81, 220].forEach((freq, idx) => {
-            const o = ctx.createOscillator();
-            const g = ctx.createGain();
-            o.type = idx === 0 ? 'sine' : (idx === 1 ? 'triangle' : 'sine');
-            o.frequency.setValueAtTime(freq * (idx === 0 ? 1.55 : 1), now + 0.34);
-            if (idx === 0) o.frequency.exponentialRampToValueAtTime(36, now + 1.45);
-            const peak = idx === 0 ? 0.34 : (idx === 1 ? 0.14 : 0.065);
-            g.gain.setValueAtTime(0.001, now + 0.34);
-            g.gain.linearRampToValueAtTime(peak, now + 0.42);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 1.95);
-            o.connect(g); g.connect(ctx.destination);
-            o.start(now + 0.34); o.stop(now + 2.0);
-          });
-        } catch (e) {}
-      }
-
-      playIntroAudio();
-      document.addEventListener('pointerdown', playIntroAudio, { once: true });
-
       setTimeout(() => {
         splash.classList.add('intro-done');
-        setTimeout(() => { try { splash.remove(); } catch (e) {} }, 750);
-      }, 3650);
+        setTimeout(() => { try { splash.remove(); } catch (e) {} }, 680);
+      }, 3750);
     })();
 
     // === 2. PROGRES Webetu Instant Sub-Page Controller ===
