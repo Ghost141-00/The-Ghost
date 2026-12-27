@@ -2924,6 +2924,126 @@
     }
     #ghostIntroSplash .nf-motto { font-size: 14px; font-weight: 700; color: rgba(242, 226, 184, 0.94); }
     #ghostIntroSplash .nf-sub { margin-top: 6px; font-size: 11.5px; font-weight: 500; color: rgba(226, 232, 240, 0.72); }
+
+    /* === Vergil Judgment Cut End: Dimensional Shatter Intro (Pure GPU, Pure GPU Only) === */
+    #ghostIntroSplash .jce-tint {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.28) 0%, rgba(30, 58, 138, 0.26) 46%, rgba(4, 6, 14, 0.65) 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 4;
+      will-change: opacity;
+    }
+    #ghostIntroSplash.jce-charge .jce-tint {
+      animation: jceTintPulse 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes jceTintPulse {
+      0%   { opacity: 0; }
+      22%  { opacity: 0.95; }
+      72%  { opacity: 0.72; }
+      100% { opacity: 0; }
+    }
+    #ghostIntroSplash .jce-slash-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 6;
+    }
+    #ghostIntroSplash .jce-slash {
+      position: absolute;
+      left: -30%;
+      width: 160%;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent 0%, rgba(56,189,248,0.85) 18%, #FFFFFF 50%, rgba(167,139,250,0.85) 82%, transparent 100%);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.95), 0 0 4px #FFFFFF;
+      transform-origin: center center;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    #ghostIntroSplash .jce-crack-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 7;
+      will-change: opacity, transform;
+    }
+    #ghostIntroSplash.jce-cracked .jce-crack-svg {
+      animation: jceCrackAppear 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes jceCrackAppear {
+      0%   { opacity: 0; transform: scale(1.06); }
+      18%  { opacity: 1; transform: scale(1); }
+      78%  { opacity: 0.92; transform: scale(1.01); }
+      100% { opacity: 0; transform: scale(1.12); }
+    }
+    #ghostIntroSplash .jce-shards {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0;
+    }
+    #ghostIntroSplash.jce-shatter .jce-shards {
+      opacity: 1;
+    }
+    #ghostIntroSplash.jce-shatter .split-half {
+      opacity: 0 !important;
+      transition: opacity 0.08s linear;
+    }
+    #ghostIntroSplash .jce-shard {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(30, 58, 138, 0.42), transparent 55%),
+        linear-gradient(160deg, #040711 0%, #091326 52%, #05080F 100%);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    #ghostIntroSplash .jce-shard::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(125,211,252,0.18) 0%, transparent 45%, rgba(196,181,253,0.16) 100%);
+      pointer-events: none;
+    }
+    #ghostIntroSplash .jce-shard.s1 { clip-path: polygon(0% 0%, 44% 0%, 34% 44%, 0% 38%); }
+    #ghostIntroSplash .jce-shard.s2 { clip-path: polygon(44% 0%, 100% 0%, 100% 34%, 64% 42%, 34% 44%); }
+    #ghostIntroSplash .jce-shard.s3 { clip-path: polygon(0% 38%, 34% 44%, 28% 76%, 0% 82%); }
+    #ghostIntroSplash .jce-shard.s4 { clip-path: polygon(34% 44%, 64% 42%, 72% 72%, 28% 76%); }
+    #ghostIntroSplash .jce-shard.s5 { clip-path: polygon(64% 42%, 100% 34%, 100% 100%, 72% 72%); }
+    #ghostIntroSplash .jce-shard.s6 { clip-path: polygon(0% 82%, 28% 76%, 72% 72%, 100% 100%, 0% 100%); }
+    #ghostIntroSplash .jce-flash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, rgba(186,230,253,0.92) 32%, rgba(129,140,248,0.5) 64%, transparent 92%);
+      opacity: 0;
+      z-index: 9;
+      will-change: opacity, transform;
+    }
+    #ghostIntroSplash.jce-shatter .jce-flash {
+      animation: jceFlashBang 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes jceFlashBang {
+      0%   { opacity: 0; transform: scale(0.86); }
+      18%  { opacity: 1; transform: scale(1.02); }
+      100% { opacity: 0; transform: scale(1.18); }
+    }
+    #ghostIntroSplash.jce-shatter .nf-stage {
+      animation: jceEmblemShatter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes jceEmblemShatter {
+      0%   { opacity: 1; transform: scale(1); }
+      30%  { opacity: 1; transform: scale(1.08); }
+      100% { opacity: 0; transform: scale(1.22); }
+    }
     @keyframes velvetEmboss {
       0%   { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.93); }
       45%  { opacity: 1; transform: translate3d(0, 0, 0) scale(1.0); }
@@ -3043,8 +3163,45 @@
   <div id="ghostIntroSplash" role="presentation" aria-hidden="false">
     <div class="split-half top-half" aria-hidden="true"></div>
     <div class="split-half bottom-half" aria-hidden="true"></div>
+    <div class="jce-shards" aria-hidden="true">
+      <div class="jce-shard s1"></div>
+      <div class="jce-shard s2"></div>
+      <div class="jce-shard s3"></div>
+      <div class="jce-shard s4"></div>
+      <div class="jce-shard s5"></div>
+      <div class="jce-shard s6"></div>
+    </div>
+    <div class="jce-tint" aria-hidden="true"></div>
     <div class="intro-blade b-one" aria-hidden="true"></div>
     <div class="intro-blade b-two" aria-hidden="true"></div>
+    <div id="jceSlashLayer" class="jce-slash-layer" aria-hidden="true"></div>
+    <svg id="jceCrackSvg" class="jce-crack-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+      <g stroke="#E0F2FE" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.95">
+        <path d="M0,380 L340,440 L440,0"/>
+        <path d="M340,440 L640,420 L1000,340"/>
+        <path d="M340,440 L280,760 L0,820"/>
+        <path d="M640,420 L720,720 L1000,1000"/>
+        <path d="M280,760 L720,720"/>
+      </g>
+      <g stroke="#38BDF8" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.38">
+        <path d="M0,380 L340,440 L440,0"/>
+        <path d="M340,440 L640,420 L1000,340"/>
+        <path d="M340,440 L280,760 L0,820"/>
+        <path d="M640,420 L720,720 L1000,1000"/>
+        <path d="M280,760 L720,720"/>
+      </g>
+      <g stroke="#C4B5FD" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.85">
+        <path d="M340,440 L500,500 L640,420"/>
+        <path d="M500,500 L280,760"/>
+        <path d="M500,500 L720,720"/>
+        <path d="M500,500 L440,0"/>
+        <path d="M500,500 L180,140"/>
+        <path d="M500,500 L860,180"/>
+        <path d="M500,500 L880,600"/>
+        <path d="M500,500 L120,620"/>
+      </g>
+    </svg>
+    <div class="jce-flash" aria-hidden="true"></div>
     <div class="nf-stage">
       <div class="nf-emblem-wrap">
         <div class="nf-logo-ring">
@@ -6298,10 +6455,94 @@
       playSolemnTone();
       document.addEventListener('pointerdown', playSolemnTone, { once: true });
 
-      setTimeout(() => splash.classList.add('intro-cut-1'), 1720);
-      setTimeout(() => splash.classList.add('intro-cut-2'), 1940);
-      setTimeout(() => splash.classList.add('intro-splitting'), 2060);
-      setTimeout(() => { splash.classList.add('intro-done'); try { splash.remove(); } catch (e) {} }, 2820);
+      // Build 14 intersecting razor-thin Judgment Cut dimensional slashes
+      const slashLayer = document.getElementById('jceSlashLayer');
+      const slashSpecs = [
+        { top: '18%', rot: -24, h: 2.2, d: 0 },
+        { top: '42%', rot: 14,  h: 2.8, d: 35 },
+        { top: '66%', rot: -36, h: 2.0, d: 65 },
+        { top: '30%', rot: 48,  h: 2.4, d: 90 },
+        { top: '54%', rot: -8,  h: 3.0, d: 120 },
+        { top: '78%', rot: 26,  h: 1.8, d: 145 },
+        { top: '48%', rot: 72,  h: 2.2, d: 175 },
+        { top: '24%', rot: -58, h: 2.0, d: 205 },
+        { top: '60%', rot: 38,  h: 2.4, d: 230 },
+        { top: '36%', rot: -16, h: 2.6, d: 255 },
+        { top: '50%', rot: 0,   h: 3.2, d: 280 },
+        { top: '72%', rot: -44, h: 1.9, d: 310 },
+        { top: '44%', rot: 84,  h: 2.1, d: 335 },
+        { top: '28%', rot: 20,  h: 2.0, d: 360 }
+      ];
+
+      // Phase 1: Iaijutsu cold charge & initial gleam
+      setTimeout(() => {
+        splash.classList.add('jce-charge');
+        splash.classList.add('intro-cut-1');
+      }, 1220);
+
+      // Phase 2: Dimensional Slash Flurry (Judgment Cut End lines + glass cracks)
+      setTimeout(() => {
+        splash.classList.add('intro-cut-2');
+        splash.classList.add('jce-cracked');
+        if (slashLayer) {
+          slashSpecs.forEach((sp, i) => {
+            const el = document.createElement('span');
+            el.className = 'jce-slash';
+            el.style.top = sp.top;
+            el.style.height = sp.h + 'px';
+            if (i % 3 === 1) {
+              el.style.background = 'linear-gradient(90deg, transparent 0%, rgba(168,85,247,0.88) 20%, #FFFFFF 50%, rgba(56,189,248,0.92) 80%, transparent 100%)';
+              el.style.boxShadow = '0 0 14px rgba(168,85,247,0.95), 0 0 4px #FFFFFF';
+            }
+            slashLayer.appendChild(el);
+            if (el.animate) {
+              const dir = i % 2 === 0 ? -1 : 1;
+              el.animate(
+                [
+                  { opacity: 0, transform: `translate3d(${dir * 42}%, -50%, 0) rotate(${sp.rot}deg) scaleX(0.08)`, offset: 0 },
+                  { opacity: 1, transform: `translate3d(0%, -50%, 0) rotate(${sp.rot}deg) scaleX(1.06)`, offset: 0.22 },
+                  { opacity: 0.92, transform: `translate3d(0%, -50%, 0) rotate(${sp.rot}deg) scaleX(1.0)`, offset: 0.72 },
+                  { opacity: 0, transform: `translate3d(${-dir * 28}%, -50%, 0) rotate(${sp.rot}deg) scaleX(0.2)`, offset: 1 }
+                ],
+                { duration: 680, delay: sp.d, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+              );
+            }
+          });
+        }
+      }, 1420);
+
+      // Phase 3: Snap! Blinding flash + 6 dimensional glass shards shatter outward
+      setTimeout(() => {
+        splash.classList.add('jce-shatter');
+        const shards = Array.from(splash.querySelectorAll('.jce-shard'));
+        const vectors = [
+          { x: -38, y: -44, r: -14, s: 0.90 },
+          { x: 34,  y: -48, r: 12,  s: 0.90 },
+          { x: -46, y: 12,  r: -10, s: 0.88 },
+          { x: 0,   y: -14, r: 6,   s: 0.84 },
+          { x: 46,  y: 22,  r: 16,  s: 0.88 },
+          { x: -12, y: 52,  r: -8,  s: 0.90 }
+        ];
+        shards.forEach((sh, idx) => {
+          const v = vectors[idx % vectors.length];
+          if (sh.animate) {
+            sh.animate(
+              [
+                { transform: 'translate3d(0, 0, 0) rotate(0deg) scale(1)', opacity: 1, offset: 0 },
+                { transform: `translate3d(${v.x * 0.14}vw, ${v.y * 0.14}vh, 0) rotate(${v.r * 0.2}deg) scale(0.985)`, opacity: 1, offset: 0.16 },
+                { transform: `translate3d(${v.x}vw, ${v.y}vh, 0) rotate(${v.r}deg) scale(${v.s})`, opacity: 0, offset: 1 }
+              ],
+              { duration: 760, delay: idx * 22, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+            );
+          }
+        });
+      }, 2240);
+
+      // Clean exit
+      setTimeout(() => {
+        splash.classList.add('intro-done');
+        try { splash.remove(); } catch (e) {}
+      }, 3080);
     })();
 
     // === 2. PROGRES Webetu Instant Sub-Page Controller ===
