@@ -2970,10 +2970,10 @@
       border-color: #FDA4AF;
     }
 
-    /* === v1.00 VIP Horizontal Netflix-Style Spectrum Fan-Out Intro (Exact 90° Rotation) === */
+    /* === v1.00 Photorealistic Optical Canvas Intro (Zero Cartoon CSS Bars) === */
     #ghostIntroSplash {
       background: #000000 !important;
-      transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.58s ease !important;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease !important;
     }
     #ghostIntroSplash.intro-done {
       opacity: 0;
@@ -2990,7 +2990,14 @@
       background: #000000;
       overflow: hidden;
     }
-    /* Emblem Phase 1 -> Phase 2 (Zoom in on Ta-Dum, then compress into horizontal beam) */
+    #nfOpticalCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
     #ghostIntroSplash .nf-emblem-wrap {
       position: relative;
       z-index: 4;
@@ -3000,13 +3007,13 @@
       justify-content: center;
       text-align: center;
       will-change: transform, opacity;
-      animation: nfEmblemToBeam 3.85s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+      animation: nfLogoDissolve 3.7s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
     }
     #ghostIntroSplash .nf-logo-ring {
       opacity: 1 !important;
       transform: none !important;
       animation: none !important;
-      box-shadow: 0 0 38px rgba(212, 180, 106, 0.52), 0 0 85px rgba(168, 85, 247, 0.28) !important;
+      box-shadow: 0 0 42px rgba(212, 180, 106, 0.38), 0 0 90px rgba(0, 0, 0, 0.9) !important;
     }
     #ghostIntroSplash .nf-wordmark,
     #ghostIntroSplash .nf-motto,
@@ -3015,86 +3022,65 @@
       transform: none !important;
       animation: none !important;
     }
-    @keyframes nfEmblemToBeam {
-      0%   { opacity: 0; transform: scale(0.86); }
-      10%  { opacity: 1; transform: scale(0.95); }
-      31%  { opacity: 1; transform: scale(1.06); }
-      38%  { opacity: 1; transform: scaleX(1.38) scaleY(0.14); }
-      43%  { opacity: 0; transform: scaleX(2.1) scaleY(0.02); }
-      100% { opacity: 0; transform: scaleX(2.2) scaleY(0.02); }
+    @keyframes nfLogoDissolve {
+      0%   { opacity: 0; transform: scale(0.9); }
+      10%  { opacity: 1; transform: scale(0.96); }
+      31%  { opacity: 1; transform: scale(1.05); }
+      39%  { opacity: 0; transform: scaleX(1.18) scaleY(0.24); }
+      100% { opacity: 0; transform: scaleX(1.25) scaleY(0.1); }
     }
 
-    /* Central Horizontal Laser Core (Act 2: 1.2s–1.85s, exact horizontal mirror of 00:02) */
-    #ghostIntroSplash .nf-h-core-beam {
-      position: absolute;
-      left: -5%;
-      right: -5%;
-      top: 50%;
-      height: 18px;
-      z-index: 3;
-      pointer-events: none;
-      transform: translate3d(0, -50%, 0) scaleY(0);
-      opacity: 0;
-      background: linear-gradient(180deg,
-        #78350F 0%,
-        #D4B46A 14%,
-        #FFFFFF 32%,
-        #F59E0B 48%,
-        #FFFFFF 62%,
-        #C084FC 82%,
-        #38BDF8 100%);
-      box-shadow: 0 0 32px rgba(243, 220, 155, 0.95), 0 0 70px rgba(212, 180, 106, 0.65);
-      will-change: transform, opacity;
-      animation: nfCoreFlash 3.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    /* === Compact Circular Update Check Button + Toast Pill === */
+    #checkUpdateBtn.is-checking .upd-ring-icon {
+      animation: updBtnSpin 0.85s linear infinite;
     }
-    @keyframes nfCoreFlash {
-      0%, 28% { opacity: 0; transform: translate3d(0, -50%, 0) scaleY(0.05) scaleX(0.25); }
-      35%     { opacity: 1; transform: translate3d(0, -50%, 0) scaleY(1.25) scaleX(1.0); }
-      46%     { opacity: 1; transform: translate3d(0, -50%, 0) scaleY(2.8) scaleX(1.04); }
-      58%     { opacity: 0.75; transform: translate3d(0, -50%, 0) scaleY(5.2) scaleX(1.06); }
-      72%     { opacity: 0; transform: translate3d(0, -50%, 0) scaleY(6.5) scaleX(1.08); }
-      100%    { opacity: 0; }
+    @keyframes updBtnSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
     }
-
-    /* Full-Width Horizontal Spectrum Curtain (Act 3: 32 dense vertical-fanning stripes) */
-    #ghostIntroSplash .nf-ribbon-core {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      display: block !important;
-      pointer-events: none;
+    #ghostUpdateToast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      z-index: 95;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      max-width: calc(100vw - 24px);
       overflow: hidden;
-      background: #000000;
-      animation: none !important;
-    }
-    #ghostIntroSplash .nf-h-stripe {
-      position: absolute;
-      left: -4%;
-      right: -4%;
-      top: 50%;
-      border-radius: 0;
+      text-overflow: ellipsis;
+      pointer-events: none;
       opacity: 0;
-      will-change: transform, opacity;
-      transform: translate3d(0, -50%, 0) scaleY(0.15);
-      animation: nfStripeFan var(--dur, 1.95s) cubic-bezier(0.19, 1, 0.22, 1) var(--del, 1.42s) forwards;
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(212, 180, 106, 0.45);
+      background: #0B1220;
+      color: #F3DC9B;
     }
-    @keyframes nfStripeFan {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, -50%, 0) scaleY(0.2);
-      }
-      16% {
-        opacity: var(--op, 0.96);
-        transform: translate3d(0, calc(-50% + var(--y1, 0vh)), 0) scaleY(0.85);
-      }
-      62% {
-        opacity: var(--op, 0.96);
-        transform: translate3d(0, calc(-50% + var(--y2, 0vh)), 0) scaleY(var(--sy, 1.8));
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(0, calc(-50% + var(--y3, 0vh)), 0) scaleY(var(--sy2, 2.6));
-      }
+    #ghostUpdateToast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    #ghostUpdateToast.is-ok {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: #06281E;
+      color: #A7F3D0;
+    }
+    #ghostUpdateToast.is-new {
+      border-color: rgba(245, 158, 11, 0.75);
+      background: #2B1B05;
+      color: #FDE68A;
+      cursor: pointer;
+    }
+    #ghostUpdateToast.is-err {
+      border-color: rgba(248, 113, 113, 0.55);
+      background: #2B0B0B;
+      color: #FECACA;
     }
 
     /* === v1.00 VIP Physical Katana-Slash Theme Wave (60-120fps Silent GPU) === */
@@ -3166,8 +3152,7 @@
   <div id="ghostIntroSplash" role="presentation" aria-hidden="false">
     <div class="nf-stage">
       <!-- Spectral prism warp ribbons (Netflix Ta-Dum feel) -->
-      <div class="nf-ribbon-core" id="nfSpectrumCurtain" aria-hidden="true"></div>
-      <div class="nf-h-core-beam" aria-hidden="true"></div>
+      <canvas id="nfOpticalCanvas" aria-hidden="true"></canvas>
       <div class="nf-emblem-wrap">
         <div class="nf-logo-ring">
           <img src="the_ghost_logo.jpg?v=2" alt="The Ghost" onerror="this.src='icon-192.png'" />
@@ -3276,10 +3261,9 @@
     <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 relative flex items-center justify-between">
       <!-- Right side (RTL start): 3-bar menu button -->
       <div class="flex items-center gap-1.5 z-10 shrink-0">
-        <button id="notifBellBtn" type="button" aria-label="الإشعارات والتحديثات" title="الإشعارات وما هو جديد"
+        <button id="checkUpdateBtn" type="button" aria-label="التحقق من التحديثات" title="التحقق من توفر إصدار جديد"
           class="nav-action-pill relative flex items-center justify-center">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span id="notifUnreadDot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-[#06090F]"></span>
+          <svg class="upd-ring-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
         </button>
 
       </div>
@@ -4692,6 +4676,19 @@
     });
     document.addEventListener('visibilitychange', () => {
       document.documentElement.classList.toggle('tab-hidden', document.hidden);
+      if (!document.hidden) {
+        const sp = document.getElementById('ghostIntroSplash');
+        if (sp && sp.classList.contains('intro-done')) {
+          try { sp.remove(); } catch (e) {}
+        }
+      }
+    });
+    window.addEventListener('pageshow', (ev) => {
+      if (ev && ev.persisted) {
+        document.documentElement.classList.remove('tab-hidden');
+        const sp = document.getElementById('ghostIntroSplash');
+        if (sp) { try { sp.remove(); } catch (e) {} }
+      }
     });
     window.addEventListener('unhandledrejection', (e) => {
       if (e && typeof e.preventDefault === 'function') e.preventDefault();
@@ -6242,7 +6239,7 @@
 
     // Trigger reliable sound on ALL dashboard tiles & top buttons (EXCEPT theme toggle = silent!)
     document.addEventListener('pointerdown', (e) => {
-      const t = e.target && e.target.closest ? e.target.closest('#webetuDashboard .webetu-tile, #installAppBtn, #notifBellBtn, .wv-back-btn, #nmCloseBtn, #nmDismissBtn, #nmCheckUpdateBtn') : null;
+      const t = e.target && e.target.closest ? e.target.closest('#webetuDashboard .webetu-tile, #installAppBtn, #checkUpdateBtn, .wv-back-btn, #nmCloseBtn, #nmDismissBtn, #nmCheckUpdateBtn') : null;
       if (t) window.ghostPlayUiSound('tick');
     }, { passive: true });
 
@@ -6279,46 +6276,141 @@
       }
       try { sessionStorage.setItem('ghost_intro_played', '1'); } catch (e) {}
 
-      // Build 32 crisp full-width horizontal spectral stripes (exact 90°-rotated Netflix prism fan-out)
-      const curtain = document.getElementById('nfSpectrumCurtain');
-      if (curtain && !curtain.children.length) {
-        const palette = [
-          // Top half (Gold / Crimson / Amber -> Warm White)
-          '#5B120F', '#9A2417', '#D9481E', '#B45309', '#E5C985', '#FDE68A',
-          '#FFFFFF', '#F3DC9B', '#D4B46A', '#92400E', '#000000', '#F59E0B',
-          '#FFF8E1', '#DC2626', '#7F1D1D', '#E5C985',
-          // Bottom half (White / Rose / Violet / Electric Blue / Cyan)
-          '#FFFFFF', '#FDE68A', '#FB7185', '#E11D48', '#C084FC', '#9333EA',
-          '#4C1D95', '#000000', '#38BDF8', '#0284C7', '#67E8F9', '#A855F7',
-          '#E0F2FE', '#1E3A8A', '#0EA5E9', '#312E81'
-        ];
-        const total = palette.length;
-        const frag = document.createDocumentFragment();
-        for (let i = 0; i < total; i++) {
-          const s = document.createElement('span');
-          s.className = 'nf-h-stripe';
-          // Normalized offset from center (-1 to +1)
-          const norm = ((i + 0.5) / total) * 2 - 1;
-          const hPx = (i % 5 === 0) ? 14 : (i % 3 === 0 ? 10 : (i % 2 === 0 ? 7 : 5));
-          const color = palette[i];
-          const isBlackGap = color === '#000000';
-          s.style.height = hPx + 'px';
-          s.style.background = isBlackGap ? '#000000' : color;
-          if (!isBlackGap && (color === '#FFFFFF' || color === '#F3DC9B' || color === '#38BDF8' || color === '#C084FC' || color === '#FDE68A')) {
-            s.style.boxShadow = '0 0 18px ' + color;
-          }
-          s.style.setProperty('--y1', (norm * 4.5).toFixed(2) + 'vh');
-          s.style.setProperty('--y2', (norm * 46).toFixed(2) + 'vh');
-          s.style.setProperty('--y3', (norm * 54).toFixed(2) + 'vh');
-          s.style.setProperty('--sy', (isBlackGap ? 2.2 : (1.7 + Math.abs(norm) * 1.4)).toFixed(2));
-          s.style.setProperty('--sy2', (isBlackGap ? 2.8 : (2.4 + Math.abs(norm) * 1.9)).toFixed(2));
-          s.style.setProperty('--op', isBlackGap ? '1' : '0.96');
-          s.style.setProperty('--del', (1.36 + Math.abs(norm) * 0.22).toFixed(3) + 's');
-          s.style.setProperty('--dur', (2.15 + Math.abs(norm) * 0.28).toFixed(3) + 's');
-          frag.appendChild(s);
+      // Photorealistic additive optical light-ray engine (Horizontal Netflix-grade spectrum)
+      (function startOpticalIntroCanvas() {
+        const canvas = document.getElementById('nfOpticalCanvas');
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext('2d', { alpha: true });
+        if (!ctx) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let W = 0, H = 0;
+        function resize() {
+          W = window.innerWidth;
+          H = window.innerHeight;
+          canvas.width = Math.max(1, Math.round(W * dpr));
+          canvas.height = Math.max(1, Math.round(H * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
-        curtain.appendChild(frag);
-      }
+        resize();
+
+        // Rich cinema palette inspired by optical prism dispersion (zero flat neon bars)
+        const colors = [
+          [229, 9, 20],    // crimson
+          [185, 28, 28],   // deep red
+          [234, 88, 12],   // burnt amber
+          [212, 180, 106], // ghost gold
+          [253, 230, 138], // warm ivory gold
+          [255, 250, 240], // film white
+          [244, 63, 94],   // soft rose
+          [192, 132, 252], // soft violet
+          [147, 51, 234],  // deep purple
+          [56, 189, 248],  // optical cyan
+          [14, 165, 233],  // sapphire
+          [30, 64, 175]    // deep indigo
+        ];
+
+        // Deterministic PRNG for repeatable cinematic composition
+        let seed = 14100;
+        function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+        const rays = [];
+        const COUNT = 118;
+        for (let i = 0; i < COUNT; i++) {
+          const norm = ((i + 0.5) / COUNT) * 2 - 1; // -1 (top) to +1 (bottom)
+          // Weight warm gold/crimson/white near top-center, violet/cyan/blue toward lower half
+          const palIdx = Math.min(colors.length - 1, Math.max(0, Math.floor(((norm + 1) * 0.5) * colors.length + (rand() - 0.5) * 2.2)));
+          const c = colors[palIdx];
+          rays.push({
+            norm,
+            r: c[0], g: c[1], b: c[2],
+            thickness: 1.1 + rand() * 5.2 + (Math.abs(norm) < 0.14 ? 4.5 : 0),
+            speed: 0.85 + rand() * 0.45,
+            alpha: 0.24 + rand() * 0.56,
+            phase: rand() * 0.18,
+            drift: (rand() - 0.5) * 0.08
+          });
+        }
+
+        const startT = performance.now();
+        let rafId = 0;
+        const TOTAL = 3750;
+
+        function frame(now) {
+          const t = (now - startT) / 1000;
+          ctx.clearRect(0, 0, W, H);
+
+          // Act 1 (0 - 1.05s): subtle ambient warm pulse behind logo
+          if (t < 1.25) {
+            const p = Math.sin(Math.min(1, t / 1.1) * Math.PI);
+            const rg = ctx.createRadialGradient(W * 0.5, H * 0.5, 4, W * 0.5, H * 0.5, Math.max(W, H) * 0.36);
+            rg.addColorStop(0, `rgba(212,180,106,${(p * 0.16).toFixed(3)})`);
+            rg.addColorStop(0.5, `rgba(147,51,234,${(p * 0.06).toFixed(3)})`);
+            rg.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = rg;
+            ctx.fillRect(0, 0, W, H);
+          }
+
+          // Act 2 & 3 (1.05s - 3.65s): horizontal optical prism filaments + additive film bloom
+          if (t >= 1.02) {
+            const local = (t - 1.02) / 2.55; // 0 -> 1
+            const eased = 1 - Math.pow(1 - Math.min(1, local), 3.2);
+            const expand = Math.pow(Math.max(0, local), 1.65);
+            const fadeOut = local > 0.72 ? Math.max(0, 1 - (local - 0.72) / 0.28) : 1;
+            const cy = H * 0.5;
+
+            ctx.globalCompositeOperation = 'lighter';
+
+            // Central horizontal anamorphic lens streak
+            const flareAlpha = Math.sin(Math.min(1, local * 1.45) * Math.PI) * fadeOut;
+            if (flareAlpha > 0.01) {
+              const fg = ctx.createLinearGradient(0, cy - 28 * (1 + expand * 1.6), 0, cy + 28 * (1 + expand * 1.6));
+              fg.addColorStop(0, 'rgba(212,180,106,0)');
+              fg.addColorStop(0.42, `rgba(243,220,155,${(flareAlpha * 0.35).toFixed(3)})`);
+              fg.addColorStop(0.5, `rgba(255,255,255,${(flareAlpha * 0.82).toFixed(3)})`);
+              fg.addColorStop(0.58, `rgba(192,132,252,${(flareAlpha * 0.28).toFixed(3)})`);
+              fg.addColorStop(1, 'rgba(56,189,248,0)');
+              ctx.fillStyle = fg;
+              ctx.fillRect(0, cy - 42 * (1 + expand * 1.6), W, 84 * (1 + expand * 1.6));
+            }
+
+            // 118 layered optical filaments fanning cleanly upward & downward across full width
+            for (let i = 0; i < rays.length; i++) {
+              const ray = rays[i];
+              const rt = Math.max(0, Math.min(1, (local - ray.phase * 0.45) * ray.speed));
+              if (rt <= 0) continue;
+              const spread = (0.04 + expand * 1.08) * H * 0.56;
+              const y = cy + ray.norm * spread;
+              const h = ray.thickness * (0.45 + expand * 2.35);
+              const a = ray.alpha * Math.min(1, rt * 3.0) * fadeOut;
+              if (a <= 0.008) continue;
+
+              // Soft feathered horizontal glow (Gaussian-like vertical falloff)
+              const g = ctx.createLinearGradient(0, y - h, 0, y + h);
+              g.addColorStop(0, `rgba(${ray.r},${ray.g},${ray.b},0)`);
+              g.addColorStop(0.35, `rgba(${ray.r},${ray.g},${ray.b},${(a * 0.52).toFixed(3)})`);
+              g.addColorStop(0.5, `rgba(${Math.min(255, ray.r + 38)},${Math.min(255, ray.g + 38)},${Math.min(255, ray.b + 38)},${a.toFixed(3)})`);
+              g.addColorStop(0.65, `rgba(${ray.r},${ray.g},${ray.b},${(a * 0.52).toFixed(3)})`);
+              g.addColorStop(1, `rgba(${ray.r},${ray.g},${ray.b},0)`);
+              ctx.fillStyle = g;
+              ctx.fillRect(0, y - h, W, h * 2);
+            }
+
+            // Subtle vignette edge depth so it feels like a cinema lens, never flat
+            ctx.globalCompositeOperation = 'source-over';
+            const vg = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.25, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+            vg.addColorStop(0, 'rgba(0,0,0,0)');
+            vg.addColorStop(1, `rgba(0,0,0,${(0.38 * eased * fadeOut).toFixed(3)})`);
+            ctx.fillStyle = vg;
+            ctx.fillRect(0, 0, W, H);
+          }
+
+          if (now - startT < TOTAL && document.body.contains(splash)) {
+            rafId = requestAnimationFrame(frame);
+          }
+        }
+        rafId = requestAnimationFrame(frame);
+      })();
 
       // Optional user-supplied intro.mp3 OR synthesized Taiko Ta-Dum + Katana Wind
       function playIntroAudio() {
@@ -6486,59 +6578,36 @@
       setInterval(syncBadges, 1500);
     })();
 
-    // === 3. In-App Notification Center + Circular Update Check (v1.00) ===
-    (function initUpdateAndNotifCenter() {
+    // === 3. Direct Circular Update-Check Button ONLY (v1.00 — Notifications Button Removed) ===
+    (function initDirectUpdateCheck() {
       const APP_VERSION = '1.00';
-      const DEFAULT_NOTES = [
-        '✨ تصميم زجاجي واقعي 4K للوضعين الداكن والنهاري بدون أي تهنج.',
-        '⚡ نظام الخانات السريع مع عارض PDF شامل لجميع الهواتف والمتصفحات.',
-        '🎬 مقدمة أفقية سينمائية جديدة بأشرطة ضوئية متقاربة ومؤثر صوتي أصلي.',
-        '🗡️ حركة قطع سيف فيزيائية فاخرة عند التبديل بين الوضع الليلي والنهاري.',
-        '🔄 زر دائري جديد للتحقق الفوري من توفر إصدار أحدث للتطبيق.'
-      ];
+      const btn = document.getElementById('checkUpdateBtn');
+      if (!btn) return;
 
-      const bellBtn = document.getElementById('notifBellBtn');
-      const updBtn = document.getElementById('checkUpdateBtn');
-      const dot = document.getElementById('notifUnreadDot');
-      const modal = document.getElementById('ghostNotifModal');
-      const bodyEl = document.getElementById('nmBody');
-      const headerEl = document.getElementById('nmHeader');
-      const versionTag = document.getElementById('nmVersionTag');
-      const statusEl = document.getElementById('nmUpdateStatus');
-      const closeBtn = document.getElementById('nmCloseBtn');
-      const dismissBtn = document.getElementById('nmDismissBtn');
-      const checkBtn = document.getElementById('nmCheckUpdateBtn');
-      const checkLabel = document.getElementById('nmCheckLabel');
-      if (!modal || !bodyEl) return;
-
-      function setStatus(kind, text) {
-        if (!statusEl) return;
-        statusEl.className = 'text-xs font-extrabold rounded-xl px-3 py-2 border text-center ' + kind;
-        statusEl.textContent = text;
-        statusEl.classList.remove('hidden');
+      let toast = document.getElementById('ghostUpdateToast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'ghostUpdateToast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+        document.body.appendChild(toast);
       }
+      let hideTimer = null;
+      let checking = false;
 
-      function renderReport(ver, items) {
-        headerEl.textContent = '🔔 إشعارات The Ghost';
-        if (versionTag) versionTag.textContent = 'الإصدار ' + ver;
-        bodyEl.innerHTML = items.map(t => `<div class="p-2.5 rounded-xl bg-white/5 border border-[#D4B46A]/20">${t}</div>`).join('');
-        modal.classList.add('nm-open');
-        try {
-          localStorage.setItem('ghost_seen_version', ver);
-          localStorage.setItem('ghost_cached_notes', JSON.stringify({ version: ver, items }));
-        } catch (e) {}
-        if (dot) dot.classList.add('hidden');
+      function showToast(kind, text, onClick) {
+        clearTimeout(hideTimer);
+        toast.className = 'show ' + kind;
+        toast.textContent = text;
+        toast.onclick = onClick || null;
+        if (!onClick) {
+          hideTimer = setTimeout(() => toast.classList.remove('show'), 3600);
+        }
       }
-
-      function closeModal() { modal.classList.remove('nm-open'); }
-      if (closeBtn) closeBtn.addEventListener('click', closeModal);
-      if (dismissBtn) dismissBtn.addEventListener('click', closeModal);
-      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-
       function parseVer(v) {
         return String(v || '0').replace(/[^0-9.]/g, '').split('.').map(n => parseInt(n || '0', 10));
       }
-      function isNewerVersion(remote, local) {
+      function isNewer(remote, local) {
         const a = parseVer(remote), b = parseVer(local);
         const len = Math.max(a.length, b.length);
         for (let i = 0; i < len; i++) {
@@ -6549,60 +6618,39 @@
         return false;
       }
 
-      async function checkForUpdates(fromButton) {
-        if (checkBtn) checkBtn.classList.add('is-checking');
-        if (checkLabel) checkLabel.textContent = 'جارٍ الفحص...';
-        if (fromButton && typeof window.ghostPlayUiSound === 'function') window.ghostPlayUiSound('confirm');
+      btn.addEventListener('click', async () => {
+        if (checking) return;
+        checking = true;
+        btn.classList.add('is-checking');
+        if (typeof window.ghostPlayUiSound === 'function') window.ghostPlayUiSound('confirm');
         try {
           const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
-          await new Promise(r => setTimeout(r, fromButton ? 650 : 0));
-          if (res.ok) {
-            const data = await res.json();
-            const remoteVer = String(data.version || APP_VERSION);
-            const notes = (Array.isArray(data.notes) && data.notes.length) ? data.notes : DEFAULT_NOTES;
-            renderReport(APP_VERSION, notes);
-            if (isNewerVersion(remoteVer, APP_VERSION)) {
-              setStatus('is-new', `🚀 يتوفر إصدار جديد: ${remoteVer} (إصدارك الحالي ${APP_VERSION})`);
-              if (dot) dot.classList.remove('hidden');
-            } else {
-              setStatus('is-ok', `✓ أنت تستخدم أحدث إصدار (${APP_VERSION})`);
-            }
+          await new Promise(r => setTimeout(r, 550));
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const remoteVer = String(data.version || APP_VERSION);
+          if (isNewer(remoteVer, APP_VERSION)) {
+            showToast('is-new', '🚀 يتوفر تحديث جديد (' + remoteVer + ') — اضغط هنا للتحديث', () => {
+              if ('caches' in window) {
+                caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).finally(() => location.reload());
+              } else {
+                location.reload();
+              }
+            });
           } else {
-            throw new Error('HTTP ' + res.status);
+            showToast('is-ok', '✓ أنت تستخدم أحدث إصدار (' + APP_VERSION + ')');
           }
         } catch (e) {
-          let notes = DEFAULT_NOTES;
-          try {
-            const cached = JSON.parse(localStorage.getItem('ghost_cached_notes') || 'null');
-            if (cached && Array.isArray(cached.items) && cached.items.length) notes = cached.items;
-          } catch (_) {}
-          renderReport(APP_VERSION, notes);
-          if (fromButton) {
-            setStatus(navigator.onLine === false ? 'is-err' : 'is-ok',
-              navigator.onLine === false
-                ? `لا يوجد اتصال — الإصدار الحالي (${APP_VERSION})`
-                : `✓ أنت تستخدم أحدث إصدار (${APP_VERSION})`);
+          if (navigator.onLine === false) {
+            showToast('is-err', 'لا يوجد اتصال — الإصدار الحالي (' + APP_VERSION + ')');
+          } else {
+            showToast('is-ok', '✓ أنت تستخدم أحدث إصدار (' + APP_VERSION + ')');
           }
         } finally {
-          if (checkBtn) checkBtn.classList.remove('is-checking');
-          if (checkLabel) checkLabel.textContent = 'التحقق من التحديثات';
+          btn.classList.remove('is-checking');
+          checking = false;
         }
-      }
-
-      if (bellBtn) bellBtn.addEventListener('click', () => {
-        window.ghostPlayUiSound('open');
-        if (statusEl) statusEl.classList.add('hidden');
-        renderReport(APP_VERSION, DEFAULT_NOTES);
       });
-      if (updBtn) updBtn.addEventListener('click', () => {
-        window.ghostPlayUiSound('open');
-        checkForUpdates(true);
-      });
-      if (checkBtn) checkBtn.addEventListener('click', () => checkForUpdates(true));
-
-      try {
-        if (dot && localStorage.getItem('ghost_seen_version') !== APP_VERSION) dot.classList.remove('hidden');
-      } catch (e) {}
     })();
   </script>
 

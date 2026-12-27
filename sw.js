@@ -1,27 +1,27 @@
-/* The Ghost — Lightweight Offline & Data-Saving Service Worker */
-const CACHE_NAME = 'the-ghost-v1';
+// The Ghost v1.00 — Fast Shell Service Worker (Fixes Background Resume Black Screen)
+const CACHE_NAME = 'the-ghost-shell-v1.00';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './assets/banner-dark.webp',
-  './assets/banner-light.webp',
-  './the_ghost_logo.jpg?v=2'
+  './icon-192.png',
+  './the_ghost_logo.jpg'
 ];
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(CORE_ASSETS.map((url) => cache.add(url))))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(CORE_ASSETS.map((url) => cache.add(url)))
+    )
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
   );
 });
 
@@ -32,39 +32,60 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  const isDataOrPage =
-    req.mode === 'navigate' ||
-    url.pathname.endsWith('.json') ||
-    url.pathname.endsWith('.html') ||
-    url.pathname.endsWith('/');
+  // Never cache PDFs in SW (avoid storage bloat)
+  if (url.pathname.endsWith('.pdf')) return;
 
-  if (isDataOrPage) {
-    // Network-First: always show fresh updates, fall back to cache when offline
+  // Always Network-First for version.json & data JSON files (fallback to cache offline)
+  if (url.pathname.endsWith('.json')) {
     event.respondWith(
       fetch(req)
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
           }
           return res;
         })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+        .catch(() => caches.match(req))
     );
     return;
   }
 
-  // Cache-First for images/banners/icons/PDFs already opened to save mobile data
+  // Instant Stale-While-Revalidate for HTML navigation & app shell
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/' || url.pathname.endsWith('/')) {
+    event.respondWith(
+      caches.match('./index.html').then((cached) => {
+        const net = fetch(req)
+          .then((res) => {
+            if (res && res.ok) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((c) => {
+                c.put('./index.html', copy.clone());
+                c.put(req, copy);
+              }).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => cached);
+        return cached || net;
+      })
+    );
+    return;
+  }
+
+  // Fast cache-first with background refresh for icons/images/assets
   event.respondWith(
     caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((res) => {
-        if (res && res.ok && !url.pathname.endsWith('.pdf')) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-        }
-        return res;
-      });
+      const net = fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || net;
     })
   );
 });
