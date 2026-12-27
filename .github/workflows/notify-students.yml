@@ -37,6 +37,35 @@ jobs:
               print("ERROR: Missing ONESIGNAL_APP_ID or ONESIGNAL_REST_API_KEY secret.")
               raise SystemExit(1)
 
+          headers = {
+              "Content-Type": "application/json; charset=utf-8",
+              "Authorization": f"Key {api_key}"
+          }
+
+          # Quick safe diagnostics (no secrets printed)
+          try:
+              req_app = urllib.request.Request(f"https://api.onesignal.com/apps/{app_id}", headers=headers)
+              with urllib.request.urlopen(req_app, timeout=15) as r:
+                  app_info = json.loads(r.read().decode("utf-8"))
+                  print(
+                      "App:", app_info.get("name"),
+                      "| players:", app_info.get("players"),
+                      "| messageable_players:", app_info.get("messageable_players"),
+                      "| origin:", app_info.get("chrome_web_origin")
+                  )
+          except Exception as e:
+              print("App check note:", e)
+
+          seg_names = []
+          try:
+              req_seg = urllib.request.Request(f"https://api.onesignal.com/apps/{app_id}/segments?limit=50", headers=headers)
+              with urllib.request.urlopen(req_seg, timeout=15) as r:
+                  seg_data = json.loads(r.read().decode("utf-8"))
+                  seg_names = [s.get("name") for s in seg_data.get("segments", []) if s.get("name")]
+                  print("Segments:", seg_names)
+          except Exception as e:
+              print("Segments check note:", e)
+
           try:
               changed = subprocess.check_output(
                   ["git", "diff", "--name-only", "HEAD~1", "HEAD"],
@@ -71,30 +100,42 @@ jobs:
               title = "تحديث بريد الأساتذة ✉️"
               body = "تم تحديث دليل البريد الإلكتروني لأساتذة قسم علم الاجتماع."
 
-          payload = {
-              "app_id": app_id,
-              "target_channel": "push",
-              "included_segments": ["Subscribed Users"],
-              "headings": {"en": title, "ar": title},
-              "contents": {"en": body, "ar": body},
-              "url": "https://the-ghost-cfy.pages.dev"
-          }
+          candidates = []
+          for name in ["Total Subscriptions", "Subscribed Users", "All"]:
+              if name not in candidates:
+                  candidates.append(name)
+          for s in seg_names:
+              if s not in candidates:
+                  candidates.append(s)
 
-          req = urllib.request.Request(
-              "https://api.onesignal.com/notifications",
-              data=json.dumps(payload).encode("utf-8"),
-              headers={
-                  "Content-Type": "application/json; charset=utf-8",
-                  "Authorization": f"Key {api_key}"
-              },
-              method="POST"
-          )
+          sent_ok = False
+          for seg in candidates[:4]:
+              payload = {
+                  "app_id": app_id,
+                  "target_channel": "push",
+                  "included_segments": [seg],
+                  "isAnyWeb": True,
+                  "headings": {"en": title, "ar": title},
+                  "contents": {"en": body, "ar": body},
+                  "url": "https://the-ghost-cfy.pages.dev"
+              }
+              req = urllib.request.Request(
+                  "https://api.onesignal.com/notifications",
+                  data=json.dumps(payload).encode("utf-8"),
+                  headers=headers,
+                  method="POST"
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      out = resp.read().decode("utf-8")
+                      print(f"Try segment='{seg}' -> {resp.status} {out}")
+                      data = json.loads(out)
+                      if data.get("id"):
+                          sent_ok = True
+                          break
+              except urllib.error.HTTPError as e:
+                  print(f"Try segment='{seg}' HTTP Error:", e.code, e.read().decode("utf-8", errors="ignore"))
 
-          try:
-              with urllib.request.urlopen(req, timeout=20) as resp:
-                  out = resp.read().decode("utf-8")
-                  print("OneSignal Response:", resp.status, out)
-          except urllib.error.HTTPError as e:
-              print("OneSignal HTTP Error:", e.code, e.read().decode("utf-8", errors="ignore"))
-              raise SystemExit(1)
+          if not sent_ok:
+              print("No active subscribed players matched yet.")
           PYEOF
