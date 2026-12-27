@@ -261,7 +261,7 @@
         linear-gradient(160deg, #04060A 0%, #0A1522 52%, #070B12 100%);
       color: #F8F5EE;
       overflow-y: auto;
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.36s ease;
     }
     #entryGate.gate-exit {
       opacity: 0;
@@ -2424,7 +2424,8 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #000000;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(212, 180, 106, 0.14) 0%, rgba(88, 28, 135, 0.10) 28%, #04060A 72%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2969,44 +2970,50 @@
       border-color: #FDA4AF;
     }
 
-    /* === v1.00 VIP Horizontal Physics Intro (Smooth Deceleration Ribbons) === */
+    /* === v1.00 VIP Horizontal Physics Intro (Luminous Converging Ribbons) === */
     #ghostIntroSplash .nf-ribbon-core {
       position: absolute;
       inset: 0;
+      z-index: 1;
       display: flex;
       flex-direction: column;
-      align-items: stretch;
+      align-items: center;
       justify-content: center;
-      gap: 11px;
+      gap: 20px;
       pointer-events: none;
       overflow: hidden;
+      animation: none !important;
+    }
+    #ghostIntroSplash .nf-emblem-wrap {
+      position: relative;
+      z-index: 3;
     }
     #ghostIntroSplash .nf-bar {
       width: 100%;
-      height: 3.5px;
+      height: 7px;
       border-radius: 9999px;
       opacity: 0;
       will-change: transform, opacity;
-      transform: translateX(-110%);
+      transform: translate3d(-110vw, 0, 0);
     }
-    #ghostIntroSplash .nf-bar.b1 { height: 2.5px; background: linear-gradient(90deg, transparent, #9333EA, #F3DC9B, transparent); animation: nfHorizLeft 1.95s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards; }
-    #ghostIntroSplash .nf-bar.b2 { height: 4px;   background: linear-gradient(90deg, transparent, #D4B46A, #FFF8E1, transparent); animation: nfHorizRight 2.05s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards; }
-    #ghostIntroSplash .nf-bar.b3 { height: 3px;   background: linear-gradient(90deg, transparent, #38BDF8, #E5C985, transparent); animation: nfHorizLeft 2.15s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards; }
-    #ghostIntroSplash .nf-bar.b4 { height: 5px;   background: linear-gradient(90deg, transparent, #FFF5D6, #D4B46A, #A855F7, transparent); animation: nfHorizRight 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.34s forwards; }
-    #ghostIntroSplash .nf-bar.b5 { height: 3px;   background: linear-gradient(90deg, transparent, #C084FC, #F3DC9B, transparent); animation: nfHorizLeft 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards; }
-    #ghostIntroSplash .nf-bar.b6 { height: 4px;   background: linear-gradient(90deg, transparent, #E5C985, #38BDF8, transparent); animation: nfHorizRight 2.0s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards; }
-    #ghostIntroSplash .nf-bar.b7 { height: 2.5px; background: linear-gradient(90deg, transparent, #D4B46A, #9333EA, transparent); animation: nfHorizLeft 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards; }
+    #ghostIntroSplash .nf-bar.b1 { height: 5px;  background: linear-gradient(90deg, transparent, #9333EA 25%, #F3DC9B 55%, transparent); box-shadow: 0 0 18px rgba(147, 51, 234, 0.7); animation: nfHorizLeft 2.15s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards; }
+    #ghostIntroSplash .nf-bar.b2 { height: 9px;  background: linear-gradient(90deg, transparent, #D4B46A 22%, #FFF8E1 52%, transparent); box-shadow: 0 0 26px rgba(212, 180, 106, 0.85); animation: nfHorizRight 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards; }
+    #ghostIntroSplash .nf-bar.b3 { height: 7px;  background: linear-gradient(90deg, transparent, #38BDF8 24%, #E5C985 52%, transparent); box-shadow: 0 0 22px rgba(56, 189, 248, 0.7); animation: nfHorizLeft 2.3s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards; }
+    #ghostIntroSplash .nf-bar.b4 { height: 14px; background: linear-gradient(90deg, transparent, #FFFFFF 22%, #E5C985 50%, #A855F7 78%, transparent); box-shadow: 0 0 38px rgba(243, 220, 155, 0.95), 0 0 68px rgba(168, 85, 247, 0.55); animation: nfHorizRight 2.35s cubic-bezier(0.16, 1, 0.3, 1) 0.26s forwards; }
+    #ghostIntroSplash .nf-bar.b5 { height: 7px;  background: linear-gradient(90deg, transparent, #C084FC 24%, #F3DC9B 54%, transparent); box-shadow: 0 0 22px rgba(192, 132, 252, 0.75); animation: nfHorizLeft 2.25s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards; }
+    #ghostIntroSplash .nf-bar.b6 { height: 9px;  background: linear-gradient(90deg, transparent, #E5C985 22%, #38BDF8 56%, transparent); box-shadow: 0 0 26px rgba(229, 201, 133, 0.8); animation: nfHorizRight 2.15s cubic-bezier(0.16, 1, 0.3, 1) 0.10s forwards; }
+    #ghostIntroSplash .nf-bar.b7 { height: 5px;  background: linear-gradient(90deg, transparent, #D4B46A 25%, #9333EA 55%, transparent); box-shadow: 0 0 18px rgba(147, 51, 234, 0.7); animation: nfHorizLeft 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards; }
     @keyframes nfHorizLeft {
-      0%   { opacity: 0; transform: translateX(-115%) scaleX(0.45); }
-      28%  { opacity: 0.95; transform: translateX(0%) scaleX(1.02); }
-      65%  { opacity: 0.85; transform: translateX(0%) scaleX(0.28); }
-      100% { opacity: 0; transform: translateX(0%) scaleX(0.02); }
+      0%   { opacity: 0; transform: translate3d(-115vw, 0, 0) scaleX(0.55); }
+      24%  { opacity: 1; transform: translate3d(-4vw, 0, 0) scaleX(1.04); }
+      58%  { opacity: 0.92; transform: translate3d(0, 0, 0) scaleX(0.55); }
+      100% { opacity: 0; transform: translate3d(0, 0, 0) scaleX(0.06); }
     }
     @keyframes nfHorizRight {
-      0%   { opacity: 0; transform: translateX(115%) scaleX(0.45); }
-      28%  { opacity: 0.95; transform: translateX(0%) scaleX(1.02); }
-      65%  { opacity: 0.85; transform: translateX(0%) scaleX(0.28); }
-      100% { opacity: 0; transform: translateX(0%) scaleX(0.02); }
+      0%   { opacity: 0; transform: translate3d(115vw, 0, 0) scaleX(0.55); }
+      24%  { opacity: 1; transform: translate3d(4vw, 0, 0) scaleX(1.04); }
+      58%  { opacity: 0.92; transform: translate3d(0, 0, 0) scaleX(0.55); }
+      100% { opacity: 0; transform: translate3d(0, 0, 0) scaleX(0.06); }
     }
 
     /* === v1.00 VIP Physical Katana-Slash Theme Wave (60-120fps Silent GPU) === */
@@ -3416,6 +3423,7 @@
           <span class="wt-label" data-wt-key="profShort">بريد الأساتذة</span>
           <span class="webetu-tile-count" id="wtProfBadge">دليل</span>
         </button>
+        <script>(function(){try{var c=JSON.parse(localStorage.getItem('ghost_badge_cache_v1')||'{}');['wtLecturesBadge','wtSummariesBadge','wtExamsBadge','wtStudyBadge','wtModelsBadge','wtProfBadge'].forEach(function(id){if(c[id]){var el=document.getElementById(id);if(el)el.textContent=c[id];}});}catch(e){}})();</script>
 
         <button type="button" data-open-view="share" class="webetu-tile gs-silver">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
@@ -6249,7 +6257,7 @@
       setTimeout(() => {
         splash.classList.add('intro-done');
         setTimeout(() => { try { splash.remove(); } catch (e) {} }, 750);
-      }, 4300);
+      }, 3400);
     })();
 
     // === 2. PROGRES Webetu Instant Sub-Page Controller ===
@@ -6338,16 +6346,29 @@
           ['modelsTotalBadge', 'wtModelsBadge'],
           ['professorsCountBadge', 'wtProfBadge']
         ];
+        let cache = {};
+        try { cache = JSON.parse(localStorage.getItem('ghost_badge_cache_v1') || '{}'); } catch (e) {}
+        let changed = false;
         map.forEach(([srcId, dstId]) => {
           const s = document.getElementById(srcId);
           const d = document.getElementById(dstId);
-          if (s && d && s.textContent.trim()) {
-            d.textContent = s.textContent.trim();
+          const val = s ? s.textContent.trim() : '';
+          if (d && val) {
+            if (d.textContent !== val) d.textContent = val;
+            if (cache[dstId] !== val) {
+              cache[dstId] = val;
+              changed = true;
+            }
           }
         });
+        if (changed) {
+          try { localStorage.setItem('ghost_badge_cache_v1', JSON.stringify(cache)); } catch (e) {}
+        }
       }
+      syncBadges();
+      setTimeout(syncBadges, 300);
+      setTimeout(syncBadges, 900);
       setInterval(syncBadges, 1500);
-      setTimeout(syncBadges, 600);
     })();
 
     // === 3. In-App Notification Center + Circular Update Check (v1.00) ===
