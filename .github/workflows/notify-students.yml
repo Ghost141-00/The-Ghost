@@ -1,0 +1,99 @@
+name: Auto Push Notification (OneSignal)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'version.json'
+      - 'models.json'
+      - 'files.json'
+      - 'exams.json'
+      - 'study.json'
+      - 'professors.json'
+      - 'index.html'
+  workflow_dispatch:
+
+jobs:
+  send-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Detect changes & send OneSignal push
+        env:
+          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+        run: |
+          python3 - << 'PYEOF'
+          import json, os, subprocess, urllib.request, urllib.error
+
+          app_id = os.environ.get("ONESIGNAL_APP_ID", "").strip()
+          api_key = os.environ.get("ONESIGNAL_REST_API_KEY", "").strip()
+          if not app_id or not api_key:
+              print("ERROR: Missing ONESIGNAL_APP_ID or ONESIGNAL_REST_API_KEY secret.")
+              raise SystemExit(1)
+
+          try:
+              changed = subprocess.check_output(
+                  ["git", "diff", "--name-only", "HEAD~1", "HEAD"],
+                  text=True
+              ).splitlines()
+          except Exception:
+              changed = ["manual"]
+
+          print("Changed files:", changed)
+
+          title = "تحديث جديد في The Ghost"
+          body = "تم تحديث منصة The Ghost — افتح التطبيق للاطلاع على الجديد."
+
+          if "version.json" in changed:
+              try:
+                  with open("version.json", "r", encoding="utf-8") as f:
+                      v = json.load(f).get("version", "")
+                  title = f"تحديث جديد للتطبيق ({v})" if v else "تحديث جديد للتطبيق"
+                  body = "تم إصدار نسخة جديدة من تطبيق The Ghost. افتح التطبيق للتحقق."
+              except Exception:
+                  pass
+          elif "models.json" in changed:
+              title = "نماذج امتحانات جديدة 📚"
+              body = "تمت إضافة أو تحديث نماذج الامتحانات في منصة The Ghost."
+          elif "files.json" in changed:
+              title = "دروس وملخصات جديدة 📄"
+              body = "تمت إضافة ملفات دراسية جديدة في مكتبة The Ghost."
+          elif "exams.json" in changed or "study.json" in changed:
+              title = "تحديث الرزمانة 📅"
+              body = "تم تحديث رزمانة الامتحانات أو الدراسة على منصة The Ghost."
+          elif "professors.json" in changed:
+              title = "تحديث بريد الأساتذة ✉️"
+              body = "تم تحديث دليل البريد الإلكتروني لأساتذة قسم علم الاجتماع."
+
+          payload = {
+              "app_id": app_id,
+              "included_segments": ["Total Subscriptions"],
+              "headings": {"en": title, "ar": title},
+              "contents": {"en": body, "ar": body},
+              "url": "https://the-ghost-cfy.pages.dev"
+          }
+
+          req = urllib.request.Request(
+              "https://api.onesignal.com/notifications",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Content-Type": "application/json; charset=utf-8",
+                  "Authorization": f"Key {api_key}"
+              },
+              method="POST"
+          )
+
+          try:
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  out = resp.read().decode("utf-8")
+                  print("OneSignal Response:", resp.status, out)
+          except urllib.error.HTTPError as e:
+              print("OneSignal HTTP Error:", e.code, e.read().decode("utf-8", errors="ignore"))
+              raise SystemExit(1)
+          PYEOF
