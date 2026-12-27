@@ -2657,8 +2657,6 @@
       text-align: center;
       line-height: 1.3;
       overflow: hidden;
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
       cursor: pointer;
       transform: translateZ(0);
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
@@ -2844,7 +2842,6 @@
       justify-content: center;
       padding: 1rem;
       background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(8px);
     }
     #ghostNotifModal.nm-open { display: flex; }
     .nm-card {
@@ -2913,6 +2910,158 @@
       28%  { opacity: 1; }
       72%  { transform: translateY(-50%) rotate(-22deg) scaleX(1); opacity: 1; }
       100% { transform: translateY(-50%) rotate(-22deg) scaleX(1.06); opacity: 0; }
+    }
+
+  
+    /* === v1.00 Circular Update-Check Button === */
+    .nm-ring-wrap {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(212, 180, 106, 0.28), rgba(147, 51, 234, 0.18));
+      border: 1px solid rgba(212, 180, 106, 0.55);
+      color: #F3DC9B;
+      flex-shrink: 0;
+    }
+    html.light-theme .nm-ring-wrap {
+      color: #7C520B;
+      background: linear-gradient(135deg, rgba(212, 180, 106, 0.22), rgba(255, 255, 255, 0.9));
+    }
+    .nm-circle-check-btn.is-checking .nm-ring-svg {
+      animation: nmSpinRing 0.78s linear infinite;
+    }
+    .nm-circle-check-btn.is-checking .nm-ring-wrap {
+      box-shadow: 0 0 0 4px rgba(212, 180, 106, 0.2);
+    }
+    @keyframes nmSpinRing {
+      to { transform: rotate(360deg); }
+    }
+    #nmUpdateStatus.is-ok {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6EE7B7;
+    }
+    html.light-theme #nmUpdateStatus.is-ok {
+      background: #ECFDF5;
+      color: #065F46;
+      border-color: #6EE7B7;
+    }
+    #nmUpdateStatus.is-new {
+      background: rgba(212, 180, 106, 0.18);
+      border-color: rgba(212, 180, 106, 0.55);
+      color: #FDE68A;
+    }
+    html.light-theme #nmUpdateStatus.is-new {
+      background: #FFFBEB;
+      color: #92400E;
+      border-color: #FCD34D;
+    }
+    #nmUpdateStatus.is-err {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #FDA4AF;
+    }
+    html.light-theme #nmUpdateStatus.is-err {
+      background: #FFF1F2;
+      color: #9F1239;
+      border-color: #FDA4AF;
+    }
+
+    /* === v1.00 VIP Horizontal Physics Intro (Smooth Deceleration Ribbons) === */
+    #ghostIntroSplash .nf-ribbon-core {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 11px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #ghostIntroSplash .nf-bar {
+      width: 100%;
+      height: 3.5px;
+      border-radius: 9999px;
+      opacity: 0;
+      will-change: transform, opacity;
+      transform: translateX(-110%);
+    }
+    #ghostIntroSplash .nf-bar.b1 { height: 2.5px; background: linear-gradient(90deg, transparent, #9333EA, #F3DC9B, transparent); animation: nfHorizLeft 1.95s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards; }
+    #ghostIntroSplash .nf-bar.b2 { height: 4px;   background: linear-gradient(90deg, transparent, #D4B46A, #FFF8E1, transparent); animation: nfHorizRight 2.05s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards; }
+    #ghostIntroSplash .nf-bar.b3 { height: 3px;   background: linear-gradient(90deg, transparent, #38BDF8, #E5C985, transparent); animation: nfHorizLeft 2.15s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards; }
+    #ghostIntroSplash .nf-bar.b4 { height: 5px;   background: linear-gradient(90deg, transparent, #FFF5D6, #D4B46A, #A855F7, transparent); animation: nfHorizRight 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.34s forwards; }
+    #ghostIntroSplash .nf-bar.b5 { height: 3px;   background: linear-gradient(90deg, transparent, #C084FC, #F3DC9B, transparent); animation: nfHorizLeft 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards; }
+    #ghostIntroSplash .nf-bar.b6 { height: 4px;   background: linear-gradient(90deg, transparent, #E5C985, #38BDF8, transparent); animation: nfHorizRight 2.0s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards; }
+    #ghostIntroSplash .nf-bar.b7 { height: 2.5px; background: linear-gradient(90deg, transparent, #D4B46A, #9333EA, transparent); animation: nfHorizLeft 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards; }
+    @keyframes nfHorizLeft {
+      0%   { opacity: 0; transform: translateX(-115%) scaleX(0.45); }
+      28%  { opacity: 0.95; transform: translateX(0%) scaleX(1.02); }
+      65%  { opacity: 0.85; transform: translateX(0%) scaleX(0.28); }
+      100% { opacity: 0; transform: translateX(0%) scaleX(0.02); }
+    }
+    @keyframes nfHorizRight {
+      0%   { opacity: 0; transform: translateX(115%) scaleX(0.45); }
+      28%  { opacity: 0.95; transform: translateX(0%) scaleX(1.02); }
+      65%  { opacity: 0.85; transform: translateX(0%) scaleX(0.28); }
+      100% { opacity: 0; transform: translateX(0%) scaleX(0.02); }
+    }
+
+    /* === v1.00 VIP Physical Katana-Slash Theme Wave (60-120fps Silent GPU) === */
+    #themeSlashOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      contain: strict;
+    }
+    #themeSlashOverlay.slash-active {
+      opacity: 1;
+      visibility: visible;
+    }
+    #themeSlashOverlay .theme-slash-veil {
+      position: fixed;
+      inset: -12%;
+      background: linear-gradient(122deg, transparent 34%, rgba(212, 180, 106, 0.22) 48%, rgba(255, 252, 240, 0.34) 50%, rgba(168, 85, 247, 0.16) 53%, transparent 66%);
+      transform: translate3d(-115%, 0, 0) skewX(-18deg);
+      will-change: transform, opacity;
+      opacity: 0;
+    }
+    #themeSlashOverlay .theme-slash-blade {
+      position: fixed;
+      left: -30%;
+      top: 50%;
+      width: 165%;
+      height: 3.5px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 180, 106, 0.85) 20%, #FFFFFF 50%, rgba(243, 220, 155, 0.95) 80%, transparent 100%);
+      box-shadow: 0 0 18px rgba(243, 220, 155, 0.9), 0 0 42px rgba(168, 85, 247, 0.45);
+      transform-origin: center center;
+      transform: translate3d(0, -50%, 0) rotate(-21deg) scaleX(0);
+      will-change: transform, opacity;
+      opacity: 0;
+    }
+    #themeSlashOverlay.slash-active .theme-slash-veil {
+      animation: vipKatanaVeil 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #themeSlashOverlay.slash-active .theme-slash-blade {
+      animation: vipKatanaBlade 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes vipKatanaVeil {
+      0%   { opacity: 0; transform: translate3d(-110%, 0, 0) skewX(-18deg); }
+      25%  { opacity: 1; }
+      100% { opacity: 0; transform: translate3d(110%, 0, 0) skewX(-18deg); }
+    }
+    @keyframes vipKatanaBlade {
+      0%   { opacity: 0; transform: translate3d(-35%, -50%, 0) rotate(-21deg) scaleX(0.05); }
+      18%  { opacity: 1; transform: translate3d(0%, -50%, 0) rotate(-21deg) scaleX(1.04); }
+      65%  { opacity: 0.92; transform: translate3d(8%, -50%, 0) rotate(-21deg) scaleX(1.0); }
+      100% { opacity: 0; transform: translate3d(38%, -50%, 0) rotate(-21deg) scaleX(0.18); }
     }
 
   </style>
@@ -5930,17 +6079,29 @@
     <div class="theme-slash-veil"></div>
     <div class="theme-slash-blade"></div>
   </div>
-  <!-- In-App Notifications & 3-Day Update Report Modal -->
-  <div id="ghostNotifModal" role="dialog" aria-modal="true" aria-label="تقرير التحديثات والإشعارات">
+  <!-- In-App Notifications & Circular Update-Check Modal (v1.00) -->
+  <div id="ghostNotifModal" role="dialog" aria-modal="true" aria-label="مركز الإشعارات وإصدار التطبيق">
     <div class="nm-card space-y-4">
       <div class="flex items-center justify-between gap-2 border-b border-[#D4B46A]/30 pb-3">
-        <div class="font-black text-base text-[#E5C985]" id="nmHeader">🔔 إشعارات وتحديثات The Ghost</div>
-        <button type="button" id="nmCloseBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer">✕</button>
+        <div class="min-w-0">
+          <div class="font-black text-base text-[#E5C985] truncate" id="nmHeader">🔔 إشعارات The Ghost</div>
+          <div class="text-[11px] font-bold opacity-75 mt-0.5" id="nmVersionTag" dir="ltr">App Version 1.00</div>
+        </div>
+        <button type="button" id="nmCloseBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-sm font-bold cursor-pointer shrink-0">✕</button>
       </div>
+      <div id="nmUpdateStatus" class="hidden text-xs font-extrabold rounded-xl px-3 py-2 border text-center"></div>
       <div id="nmBody" class="space-y-2.5 text-sm leading-relaxed"></div>
-      <div class="flex items-center gap-2 pt-2">
-        <button type="button" id="nmUpdateNowBtn" class="flex-1 py-2.5 rounded-xl font-extrabold text-sm cursor-pointer" style="background:linear-gradient(135deg,#D4B46A,#B8964C);color:#0B0F19;">🔄 تحديث التطبيق الآن</button>
-        <button type="button" id="nmDismissBtn" class="px-4 py-2.5 rounded-xl font-bold text-sm border border-[#D4B46A]/35 cursor-pointer">حسناً</button>
+      <div class="flex items-center justify-between gap-3 pt-2 border-t border-[#D4B46A]/20">
+        <button type="button" id="nmCheckUpdateBtn" class="nm-circle-check-btn flex items-center gap-2.5 pr-2 pl-4 py-2 rounded-full border border-[#D4B46A]/45 bg-[#D4B46A]/12 hover:bg-[#D4B46A]/22 cursor-pointer transition" title="فحص التحديثات">
+          <span class="nm-ring-wrap" aria-hidden="true">
+            <svg class="nm-ring-svg w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+          </span>
+          <span id="nmCheckLabel" class="text-xs font-extrabold">التحقق من التحديثات</span>
+        </button>
+        <button type="button" id="nmDismissBtn" class="px-5 py-2.5 rounded-xl font-bold text-sm border border-[#D4B46A]/35 cursor-pointer hover:bg-white/10 transition">حسناً</button>
       </div>
     </div>
   </div>
@@ -5999,7 +6160,7 @@
 
     // Trigger reliable sound on ALL dashboard tiles & top buttons (EXCEPT theme toggle = silent!)
     document.addEventListener('pointerdown', (e) => {
-      const t = e.target && e.target.closest ? e.target.closest('#webetuDashboard .webetu-tile, #installAppBtn, #notifBellBtn, .wv-back-btn, #nmCloseBtn, #nmDismissBtn, #nmUpdateNowBtn') : null;
+      const t = e.target && e.target.closest ? e.target.closest('#webetuDashboard .webetu-tile, #installAppBtn, #notifBellBtn, .wv-back-btn, #nmCloseBtn, #nmDismissBtn, #nmCheckUpdateBtn') : null;
       if (t) window.ghostPlayUiSound('tick');
     }, { passive: true });
 
@@ -6012,7 +6173,7 @@
         sl.classList.remove('slash-active');
         void sl.offsetWidth;
         sl.classList.add('slash-active');
-        setTimeout(() => sl.classList.remove('slash-active'), 600);
+        setTimeout(() => sl.classList.remove('slash-active'), 720);
       });
     })();
 
@@ -6051,22 +6212,33 @@
       }
       function playSynthTaDum() {
         try {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          const ctx = new AC();
+          const ctx = (typeof window.ghostGetAudioCtx === 'function') ? window.ghostGetAudioCtx() : null;
+          if (!ctx) return;
           const now = ctx.currentTime;
-          // Ta-Dum double Taiko impact
-          [0.05, 0.28].forEach((offset, idx) => {
-            const osc = ctx.createOscillator();
+          // Beat 1: deep crisp strike
+          const b1 = ctx.createOscillator(), g1 = ctx.createGain();
+          b1.type = 'sine';
+          b1.frequency.setValueAtTime(145, now + 0.04);
+          b1.frequency.exponentialRampToValueAtTime(42, now + 0.28);
+          g1.gain.setValueAtTime(0.001, now + 0.04);
+          g1.gain.linearRampToValueAtTime(0.28, now + 0.065);
+          g1.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          b1.connect(g1); g1.connect(ctx.destination);
+          b1.start(now + 0.04); b1.stop(now + 0.36);
+
+          // Beat 2: resonant cinematic impact + warm harmonic fifth chord swell
+          [55, 110, 164.81, 220].forEach((freq, idx) => {
+            const o = ctx.createOscillator();
             const g = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(idx === 0 ? 128 : 98, now + offset);
-            osc.frequency.exponentialRampToValueAtTime(32, now + offset + (idx === 0 ? 0.22 : 1.05));
-            g.gain.setValueAtTime(0.001, now + offset);
-            g.gain.linearRampToValueAtTime(idx === 0 ? 0.26 : 0.34, now + offset + 0.03);
-            g.gain.exponentialRampToValueAtTime(0.001, now + offset + (idx === 0 ? 0.26 : 1.25));
-            osc.connect(g); g.connect(ctx.destination);
-            osc.start(now + offset); osc.stop(now + offset + (idx === 0 ? 0.3 : 1.3));
+            o.type = idx === 0 ? 'sine' : (idx === 1 ? 'triangle' : 'sine');
+            o.frequency.setValueAtTime(freq * (idx === 0 ? 1.55 : 1), now + 0.34);
+            if (idx === 0) o.frequency.exponentialRampToValueAtTime(36, now + 1.45);
+            const peak = idx === 0 ? 0.34 : (idx === 1 ? 0.14 : 0.065);
+            g.gain.setValueAtTime(0.001, now + 0.34);
+            g.gain.linearRampToValueAtTime(peak, now + 0.42);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 1.95);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(now + 0.34); o.stop(now + 2.0);
           });
         } catch (e) {}
       }
@@ -6178,18 +6350,15 @@
       setTimeout(syncBadges, 600);
     })();
 
-    // === 3. In-App Notification Center + Automatic/Manual 3-Day Update Check ===
+    // === 3. In-App Notification Center + Circular Update Check (v1.00) ===
     (function initUpdateAndNotifCenter() {
-      const APP_VERSION = '2026.12.26';
-      const APK_URL = 'https://github.com/Ghost141-00/The-Ghost/releases/download/v1.0.0/the-ghost.apk';
-      const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
-
+      const APP_VERSION = '1.00';
       const DEFAULT_NOTES = [
-        '✨ تصميم زجاجي ألماسي موحّد باللونين الذهبي والفضي للوضعين الداكن والمضيء.',
-        '⚡ نظام الخانات الفوري المستوحى من PROGRES Webetu بدون تمرير.',
-        '🎬 مقدمة سينمائية جديدة (تظهر مرة واحدة عند فتح التطبيق).',
-        '🌐 تفعيل تبديل اللغات الـ 9 مع مؤثرات صوتية وتفاعلية عند الاختيار.',
-        '🔔 مركز إشعارات مدمج وتذكير تلقائي بتحديث التطبيق كل 3 أيام.'
+        '✨ تصميم زجاجي واقعي 4K للوضعين الداكن والنهاري بدون أي تهنج.',
+        '⚡ نظام الخانات السريع مع عارض PDF شامل لجميع الهواتف والمتصفحات.',
+        '🎬 مقدمة أفقية سينمائية جديدة بأشرطة ضوئية متقاربة ومؤثر صوتي أصلي.',
+        '🗡️ حركة قطع سيف فيزيائية فاخرة عند التبديل بين الوضع الليلي والنهاري.',
+        '🔄 زر دائري جديد للتحقق الفوري من توفر إصدار أحدث للتطبيق.'
       ];
 
       const bellBtn = document.getElementById('notifBellBtn');
@@ -6198,18 +6367,29 @@
       const modal = document.getElementById('ghostNotifModal');
       const bodyEl = document.getElementById('nmBody');
       const headerEl = document.getElementById('nmHeader');
+      const versionTag = document.getElementById('nmVersionTag');
+      const statusEl = document.getElementById('nmUpdateStatus');
       const closeBtn = document.getElementById('nmCloseBtn');
       const dismissBtn = document.getElementById('nmDismissBtn');
-      const updateNowBtn = document.getElementById('nmUpdateNowBtn');
+      const checkBtn = document.getElementById('nmCheckUpdateBtn');
+      const checkLabel = document.getElementById('nmCheckLabel');
       if (!modal || !bodyEl) return;
 
-      function renderReport(title, items) {
-        headerEl.textContent = title;
+      function setStatus(kind, text) {
+        if (!statusEl) return;
+        statusEl.className = 'text-xs font-extrabold rounded-xl px-3 py-2 border text-center ' + kind;
+        statusEl.textContent = text;
+        statusEl.classList.remove('hidden');
+      }
+
+      function renderReport(ver, items) {
+        headerEl.textContent = '🔔 إشعارات The Ghost';
+        if (versionTag) versionTag.textContent = 'الإصدار ' + ver;
         bodyEl.innerHTML = items.map(t => `<div class="p-2.5 rounded-xl bg-white/5 border border-[#D4B46A]/20">${t}</div>`).join('');
         modal.classList.add('nm-open');
         try {
-          localStorage.setItem('ghost_seen_version', APP_VERSION);
-          localStorage.setItem('ghost_cached_notes', JSON.stringify({ title, items }));
+          localStorage.setItem('ghost_seen_version', ver);
+          localStorage.setItem('ghost_cached_notes', JSON.stringify({ version: ver, items }));
         } catch (e) {}
         if (dot) dot.classList.add('hidden');
       }
@@ -6219,63 +6399,73 @@
       if (dismissBtn) dismissBtn.addEventListener('click', closeModal);
       modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
-      async function performUpdateCheck(manual) {
-        try { localStorage.setItem('ghost_last_update_check', String(Date.now())); } catch (e) {}
-        if (manual && typeof window.ghostPlayUiSound === 'function') window.ghostPlayUiSound('confirm');
+      function parseVer(v) {
+        return String(v || '0').replace(/[^0-9.]/g, '').split('.').map(n => parseInt(n || '0', 10));
+      }
+      function isNewerVersion(remote, local) {
+        const a = parseVer(remote), b = parseVer(local);
+        const len = Math.max(a.length, b.length);
+        for (let i = 0; i < len; i++) {
+          const x = a[i] || 0, y = b[i] || 0;
+          if (x > y) return true;
+          if (x < y) return false;
+        }
+        return false;
+      }
+
+      async function checkForUpdates(fromButton) {
+        if (checkBtn) checkBtn.classList.add('is-checking');
+        if (checkLabel) checkLabel.textContent = 'جارٍ الفحص...';
+        if (fromButton && typeof window.ghostPlayUiSound === 'function') window.ghostPlayUiSound('confirm');
         try {
-          const res = await fetch('updates.json?t=' + Date.now(), { cache: 'no-store' });
+          const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+          await new Promise(r => setTimeout(r, fromButton ? 650 : 0));
           if (res.ok) {
             const data = await res.json();
-            if (Array.isArray(data.notes) && data.notes.length) {
-              renderReport(`🚀 تحديث جديد (${data.version || APP_VERSION})`, data.notes);
-              return;
+            const remoteVer = String(data.version || APP_VERSION);
+            const notes = (Array.isArray(data.notes) && data.notes.length) ? data.notes : DEFAULT_NOTES;
+            renderReport(APP_VERSION, notes);
+            if (isNewerVersion(remoteVer, APP_VERSION)) {
+              setStatus('is-new', `🚀 يتوفر إصدار جديد: ${remoteVer} (إصدارك الحالي ${APP_VERSION})`);
+              if (dot) dot.classList.remove('hidden');
+            } else {
+              setStatus('is-ok', `✓ أنت تستخدم أحدث إصدار (${APP_VERSION})`);
             }
+          } else {
+            throw new Error('HTTP ' + res.status);
           }
-        } catch (e) {}
-        try {
-          const cached = JSON.parse(localStorage.getItem('ghost_cached_notes') || 'null');
-          if (cached && Array.isArray(cached.items) && cached.items.length) {
-            renderReport(cached.title + (navigator.onLine ? '' : ' (دون إنترنت)'), cached.items);
-            return;
+        } catch (e) {
+          let notes = DEFAULT_NOTES;
+          try {
+            const cached = JSON.parse(localStorage.getItem('ghost_cached_notes') || 'null');
+            if (cached && Array.isArray(cached.items) && cached.items.length) notes = cached.items;
+          } catch (_) {}
+          renderReport(APP_VERSION, notes);
+          if (fromButton) {
+            setStatus(navigator.onLine === false ? 'is-err' : 'is-ok',
+              navigator.onLine === false
+                ? `لا يوجد اتصال — الإصدار الحالي (${APP_VERSION})`
+                : `✓ أنت تستخدم أحدث إصدار (${APP_VERSION})`);
           }
-        } catch (e) {}
-        renderReport(`🔔 ما الجديد في الإصدار ${APP_VERSION}`, DEFAULT_NOTES);
+        } finally {
+          if (checkBtn) checkBtn.classList.remove('is-checking');
+          if (checkLabel) checkLabel.textContent = 'التحقق من التحديثات';
+        }
       }
 
       if (bellBtn) bellBtn.addEventListener('click', () => {
         window.ghostPlayUiSound('open');
-        performUpdateCheck(true);
+        if (statusEl) statusEl.classList.add('hidden');
+        renderReport(APP_VERSION, DEFAULT_NOTES);
       });
       if (updBtn) updBtn.addEventListener('click', () => {
         window.ghostPlayUiSound('open');
-        performUpdateCheck(true);
+        checkForUpdates(true);
       });
-      if (updateNowBtn) updateNowBtn.addEventListener('click', async () => {
-        window.ghostPlayUiSound('confirm');
-        try {
-          if ('caches' in window) {
-            const keys = await caches.keys();
-            await Promise.all(keys.map(k => caches.delete(k)));
-          }
-        } catch (e) {}
-        const a = document.createElement('a');
-        a.href = APK_URL;
-        a.setAttribute('download', 'the-ghost.apk');
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        closeModal();
-      });
+      if (checkBtn) checkBtn.addEventListener('click', () => checkForUpdates(true));
 
-      // Mark unread dot if new version OR 3+ days since last check
       try {
-        const seen = localStorage.getItem('ghost_seen_version');
-        const lastCheck = Number(localStorage.getItem('ghost_last_update_check') || 0);
-        const overdue = (Date.now() - lastCheck) >= THREE_DAYS_MS;
-        if (dot && (seen !== APP_VERSION || overdue)) dot.classList.remove('hidden');
-        if (overdue && lastCheck > 0) {
-          setTimeout(() => performUpdateCheck(false), 3800);
-        }
+        if (dot && localStorage.getItem('ghost_seen_version') !== APP_VERSION) dot.classList.remove('hidden');
       } catch (e) {}
     })();
   </script>
