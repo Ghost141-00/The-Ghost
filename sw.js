@@ -1,5 +1,5 @@
 // The Ghost v1.01 — Network-First HTML + Fast Asset Cache (Instant Updates & Offline Safe)
-const CACHE_NAME = 'the-ghost-shell-v1.02-slash-fix';
+const CACHE_NAME = 'the-ghost-shell-v1.03-final';
 const CORE_ASSETS = [
   './',
   './index.html',

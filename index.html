@@ -4976,7 +4976,6 @@
     (function initThemeToggle() {
       const btn = document.getElementById('themeToggleBtn');
       const meta = document.getElementById('themeColorMeta');
-      const sl = document.getElementById('themeSlashOverlay');
       if (!btn) return;
 
       function syncAria(isLight) {
@@ -5010,7 +5009,8 @@
         // Atomic 1-frame theme swap
         applyThemeAtomic(nextLight);
 
-        // Dynamic alternating silent katana slash
+        // Dynamic alternating silent katana slash (looked up on click so DOM is 100% ready!)
+        const sl = document.getElementById('themeSlashOverlay');
         if (sl) {
           sl.classList.remove('slash-active', 'slash-to-light', 'slash-to-dark');
           void sl.offsetWidth;
