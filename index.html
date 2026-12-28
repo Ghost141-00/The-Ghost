@@ -2804,43 +2804,46 @@
     #ghostUpdateToast.is-new { border-color: rgba(245, 158, 11, 0.75); background: #2B1B05; color: #FDE68A; cursor: pointer; }
     #ghostUpdateToast.is-err { border-color: rgba(248, 113, 113, 0.55); background: #2B0B0B; color: #FECACA; }
 
-    /* === Cinema Edition: Alternating Katana Slash + Echo Trail + Steel Sparks + Micro-Recoil (Pure GPU 120fps, Silent) === */
+    /* === Katana Slash v1.02 (100% Bulletproof GPU 120fps — No contain:strict, No body transform bug) === */
     #themeSlashOverlay {
       position: fixed;
-      inset: 0;
-      z-index: 9999;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 2147483000;
       pointer-events: none;
       overflow: hidden;
       opacity: 0;
       visibility: hidden;
-      contain: strict;
+      display: none;
     }
-    #themeSlashOverlay.slash-active { opacity: 1; visibility: visible; }
+    #themeSlashOverlay.slash-active {
+      display: block;
+      opacity: 1;
+      visibility: visible;
+    }
     #themeSlashOverlay .theme-slash-veil,
     #themeSlashOverlay .theme-slash-flash,
     #themeSlashOverlay .theme-slash-blade,
     #themeSlashOverlay .theme-slash-echo,
     #themeSlashOverlay .theme-slash-spark {
-      position: fixed;
+      position: absolute;
       pointer-events: none;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       opacity: 0;
     }
-    #themeSlashOverlay.slash-active .theme-slash-veil,
-    #themeSlashOverlay.slash-active .theme-slash-blade,
-    #themeSlashOverlay.slash-active .theme-slash-echo,
-    #themeSlashOverlay.slash-active .theme-slash-flash,
-    #themeSlashOverlay.slash-active .theme-slash-spark {
-      will-change: transform, opacity;
+    #themeSlashOverlay .theme-slash-veil {
+      top: -20%; left: -20%; width: 140%; height: 140%;
     }
-    #themeSlashOverlay .theme-slash-veil { inset: -18%; }
-    #themeSlashOverlay .theme-slash-flash { inset: 0; }
+    #themeSlashOverlay .theme-slash-flash {
+      top: 0; left: 0; width: 100%; height: 100%;
+    }
     #themeSlashOverlay .theme-slash-blade {
       left: -40%;
       top: 50%;
       width: 180%;
-      height: 3.5px;
+      height: 5px;
       border-radius: 9999px;
       transform-origin: center center;
     }
@@ -2848,74 +2851,74 @@
       left: -40%;
       top: 50%;
       width: 180%;
-      height: 2px;
+      height: 2.5px;
       border-radius: 9999px;
       transform-origin: center center;
     }
     #themeSlashOverlay .theme-slash-spark {
       left: 50%;
       top: 50%;
-      width: 24px;
-      height: 2px;
+      width: 28px;
+      height: 2.5px;
       border-radius: 9999px;
       display: block;
     }
 
     /* --- Light Mode (Dawn Gold Steel, Rising -18deg) --- */
     #themeSlashOverlay.slash-to-light .theme-slash-veil {
-      background: linear-gradient(110deg, transparent 30%, rgba(255, 251, 235, 0.28) 45%, rgba(243, 220, 155, 0.48) 50%, rgba(255, 255, 255, 0.30) 53%, transparent 70%);
+      background: linear-gradient(110deg, transparent 28%, rgba(255, 251, 235, 0.36) 44%, rgba(243, 220, 155, 0.58) 50%, rgba(255, 255, 255, 0.38) 54%, transparent 72%);
       animation: slashVeilLight 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     #themeSlashOverlay.slash-to-light .theme-slash-flash {
-      background: radial-gradient(circle at 50% 50%, rgba(255, 252, 238, 0.62), rgba(245, 198, 92, 0.22) 42%, transparent 74%);
-      animation: slashImpactFlash 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 252, 238, 0.72), rgba(245, 198, 92, 0.28) 44%, transparent 76%);
+      animation: slashImpactFlash 0.40s cubic-bezier(0.22, 1, 0.36, 1) 0.03s forwards;
     }
     #themeSlashOverlay.slash-to-light .theme-slash-blade {
-      background: linear-gradient(90deg, transparent 0%, rgba(245, 198, 92, 0.9) 18%, #FFFBEB 46%, #FFFFFF 50%, #FDE68A 56%, rgba(245, 198, 92, 0.85) 82%, transparent 100%);
-      box-shadow: 0 0 14px rgba(255, 248, 220, 0.98), 0 0 36px rgba(245, 198, 92, 0.72);
-      animation: slashBladeLight 0.50s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      background: linear-gradient(90deg, transparent 0%, rgba(245, 198, 92, 0.95) 16%, #FFFBEB 46%, #FFFFFF 50%, #FDE68A 56%, rgba(245, 198, 92, 0.9) 84%, transparent 100%);
+      box-shadow: 0 0 18px rgba(255, 248, 220, 1), 0 0 42px rgba(245, 198, 92, 0.85);
+      animation: slashBladeLight 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     #themeSlashOverlay.slash-to-light .theme-slash-echo {
-      background: linear-gradient(90deg, transparent 0%, rgba(251, 191, 36, 0.75) 28%, #FFFFFF 50%, rgba(253, 230, 138, 0.7) 72%, transparent 100%);
-      box-shadow: 0 0 12px rgba(253, 230, 138, 0.75);
-      animation: slashEchoLight 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.07s forwards;
+      background: linear-gradient(90deg, transparent 0%, rgba(251, 191, 36, 0.85) 26%, #FFFFFF 50%, rgba(253, 230, 138, 0.8) 74%, transparent 100%);
+      box-shadow: 0 0 14px rgba(253, 230, 138, 0.85);
+      animation: slashEchoLight 0.50s cubic-bezier(0.16, 1, 0.3, 1) 0.07s forwards;
     }
     #themeSlashOverlay.slash-to-light .theme-slash-spark {
       background: linear-gradient(90deg, transparent, #FFFBEB 45%, #F59E0B);
-      box-shadow: 0 0 8px rgba(253, 230, 138, 0.9);
+      box-shadow: 0 0 10px rgba(253, 230, 138, 0.95);
     }
 
     /* --- Dark Mode (Moonlight Violet Steel, Descending +22deg) --- */
     #themeSlashOverlay.slash-to-dark .theme-slash-veil {
-      background: linear-gradient(68deg, transparent 30%, rgba(139, 92, 246, 0.28) 45%, rgba(226, 232, 240, 0.38) 50%, rgba(15, 23, 42, 0.48) 55%, transparent 70%);
+      background: linear-gradient(68deg, transparent 28%, rgba(139, 92, 246, 0.38) 44%, rgba(226, 232, 240, 0.46) 50%, rgba(15, 23, 42, 0.54) 56%, transparent 72%);
       animation: slashVeilDark 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     #themeSlashOverlay.slash-to-dark .theme-slash-flash {
-      background: radial-gradient(circle at 50% 50%, rgba(243, 232, 255, 0.56), rgba(147, 51, 234, 0.24) 42%, transparent 74%);
-      animation: slashImpactFlash 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
+      background: radial-gradient(circle at 50% 50%, rgba(243, 232, 255, 0.66), rgba(147, 51, 234, 0.32) 44%, transparent 76%);
+      animation: slashImpactFlash 0.40s cubic-bezier(0.22, 1, 0.36, 1) 0.03s forwards;
     }
     #themeSlashOverlay.slash-to-dark .theme-slash-blade {
-      background: linear-gradient(90deg, transparent 0%, rgba(168, 85, 247, 0.9) 18%, #E9D5FF 46%, #F8FAFC 50%, #C084FC 56%, rgba(148, 163, 184, 0.9) 82%, transparent 100%);
-      box-shadow: 0 0 14px rgba(233, 213, 255, 0.96), 0 0 36px rgba(168, 85, 247, 0.72);
-      animation: slashBladeDark 0.50s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      background: linear-gradient(90deg, transparent 0%, rgba(168, 85, 247, 0.95) 16%, #E9D5FF 46%, #F8FAFC 50%, #C084FC 56%, rgba(148, 163, 184, 0.95) 84%, transparent 100%);
+      box-shadow: 0 0 18px rgba(233, 213, 255, 1), 0 0 42px rgba(168, 85, 247, 0.85);
+      animation: slashBladeDark 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     #themeSlashOverlay.slash-to-dark .theme-slash-echo {
-      background: linear-gradient(90deg, transparent 0%, rgba(192, 132, 252, 0.78) 28%, #F8FAFC 50%, rgba(129, 140, 248, 0.7) 72%, transparent 100%);
-      box-shadow: 0 0 12px rgba(192, 132, 252, 0.75);
-      animation: slashEchoDark 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.07s forwards;
+      background: linear-gradient(90deg, transparent 0%, rgba(192, 132, 252, 0.88) 26%, #F8FAFC 50%, rgba(129, 140, 248, 0.8) 74%, transparent 100%);
+      box-shadow: 0 0 14px rgba(192, 132, 252, 0.85);
+      animation: slashEchoDark 0.50s cubic-bezier(0.16, 1, 0.3, 1) 0.07s forwards;
     }
     #themeSlashOverlay.slash-to-dark .theme-slash-spark {
       background: linear-gradient(90deg, transparent, #F8FAFC 45%, #A855F7);
-      box-shadow: 0 0 8px rgba(192, 132, 252, 0.9);
+      box-shadow: 0 0 10px rgba(192, 132, 252, 0.95);
     }
 
     /* Sparks radial trajectories */
-    #themeSlashOverlay.slash-active .s1 { animation: slashSpark1 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.07s forwards; }
-    #themeSlashOverlay.slash-active .s2 { animation: slashSpark2 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.09s forwards; }
-    #themeSlashOverlay.slash-active .s3 { animation: slashSpark3 0.50s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards; }
-    #themeSlashOverlay.slash-active .s4 { animation: slashSpark4 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.10s forwards; }
-    #themeSlashOverlay.slash-active .s5 { animation: slashSpark5 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards; }
-    #themeSlashOverlay.slash-active .s6 { animation: slashSpark6 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.11s forwards; }
+    #themeSlashOverlay.slash-active .s1 { animation: slashSpark1 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards; }
+    #themeSlashOverlay.slash-active .s2 { animation: slashSpark2 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards; }
+    #themeSlashOverlay.slash-active .s3 { animation: slashSpark3 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards; }
+    #themeSlashOverlay.slash-active .s4 { animation: slashSpark4 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.09s forwards; }
+    #themeSlashOverlay.slash-active .s5 { animation: slashSpark5 0.50s cubic-bezier(0.16, 1, 0.3, 1) 0.07s forwards; }
+    #themeSlashOverlay.slash-active .s6 { animation: slashSpark6 0.47s cubic-bezier(0.16, 1, 0.3, 1) 0.10s forwards; }
 
     @keyframes slashImpactFlash {
       0%   { opacity: 0; }
@@ -2924,74 +2927,74 @@
     }
     @keyframes slashVeilLight {
       0%   { opacity: 0; transform: translate3d(-112%, 0, 0) skewX(-16deg); }
-      22%  { opacity: 1; }
+      24%  { opacity: 1; }
       100% { opacity: 0; transform: translate3d(112%, 0, 0) skewX(-16deg); }
     }
     @keyframes slashBladeLight {
-      0%   { opacity: 0; transform: translate3d(-42%, -50%, 0) rotate(-18deg) scaleX(0.04) scaleY(0.6); }
+      0%   { opacity: 0; transform: translate3d(-42%, -50%, 0) rotate(-18deg) scaleX(0.05) scaleY(0.6); }
       18%  { opacity: 1; transform: translate3d(0%, -50%, 0) rotate(-18deg) scaleX(1.08) scaleY(1.35); }
-      62%  { opacity: 0.92; transform: translate3d(10%, -50%, 0) rotate(-18deg) scaleX(1.0) scaleY(1.0); }
+      62%  { opacity: 0.94; transform: translate3d(10%, -50%, 0) rotate(-18deg) scaleX(1.0) scaleY(1.0); }
       100% { opacity: 0; transform: translate3d(44%, -50%, 0) rotate(-18deg) scaleX(0.12) scaleY(0.35); }
     }
     @keyframes slashEchoLight {
-      0%   { opacity: 0; transform: translate3d(-34%, -160%, 0) rotate(-14deg) scaleX(0.06); }
-      24%  { opacity: 0.85; transform: translate3d(4%, -160%, 0) rotate(-14deg) scaleX(0.95); }
-      100% { opacity: 0; transform: translate3d(40%, -160%, 0) rotate(-14deg) scaleX(0.1); }
+      0%   { opacity: 0; transform: translate3d(-34%, -600%, 0) rotate(-14deg) scaleX(0.06); }
+      24%  { opacity: 0.9; transform: translate3d(4%, -600%, 0) rotate(-14deg) scaleX(0.95); }
+      100% { opacity: 0; transform: translate3d(40%, -600%, 0) rotate(-14deg) scaleX(0.1); }
     }
     @keyframes slashVeilDark {
       0%   { opacity: 0; transform: translate3d(112%, 0, 0) skewX(18deg); }
-      22%  { opacity: 1; }
+      24%  { opacity: 1; }
       100% { opacity: 0; transform: translate3d(-112%, 0, 0) skewX(18deg); }
     }
     @keyframes slashBladeDark {
-      0%   { opacity: 0; transform: translate3d(42%, -50%, 0) rotate(22deg) scaleX(0.04) scaleY(0.6); }
+      0%   { opacity: 0; transform: translate3d(42%, -50%, 0) rotate(22deg) scaleX(0.05) scaleY(0.6); }
       18%  { opacity: 1; transform: translate3d(0%, -50%, 0) rotate(22deg) scaleX(1.08) scaleY(1.35); }
-      62%  { opacity: 0.92; transform: translate3d(-10%, -50%, 0) rotate(22deg) scaleX(1.0) scaleY(1.0); }
+      62%  { opacity: 0.94; transform: translate3d(-10%, -50%, 0) rotate(22deg) scaleX(1.0) scaleY(1.0); }
       100% { opacity: 0; transform: translate3d(-44%, -50%, 0) rotate(22deg) scaleX(0.12) scaleY(0.35); }
     }
     @keyframes slashEchoDark {
-      0%   { opacity: 0; transform: translate3d(34%, 80%, 0) rotate(18deg) scaleX(0.06); }
-      24%  { opacity: 0.85; transform: translate3d(-4%, 80%, 0) rotate(18deg) scaleX(0.95); }
-      100% { opacity: 0; transform: translate3d(-40%, 80%, 0) rotate(18deg) scaleX(0.1); }
+      0%   { opacity: 0; transform: translate3d(34%, 520%, 0) rotate(18deg) scaleX(0.06); }
+      24%  { opacity: 0.9; transform: translate3d(-4%, 520%, 0) rotate(18deg) scaleX(0.95); }
+      100% { opacity: 0; transform: translate3d(-40%, 520%, 0) rotate(18deg) scaleX(0.1); }
     }
     @keyframes slashSpark1 {
       0%   { opacity: 0; transform: translate3d(-22vw, 7vh, 0) rotate(-150deg) scaleX(0.4); }
-      25%  { opacity: 1; transform: translate3d(-22vw, 7vh, 0) rotate(-150deg) scaleX(1.6); }
+      25%  { opacity: 1; transform: translate3d(-22vw, 7vh, 0) rotate(-150deg) scaleX(1.7); }
       100% { opacity: 0; transform: translate3d(calc(-22vw - 95px), calc(7vh - 58px), 0) rotate(-150deg) scaleX(0.2); }
     }
     @keyframes slashSpark2 {
       0%   { opacity: 0; transform: translate3d(-6vw, 2vh, 0) rotate(42deg) scaleX(0.4); }
-      25%  { opacity: 1; transform: translate3d(-6vw, 2vh, 0) rotate(42deg) scaleX(1.4); }
+      25%  { opacity: 1; transform: translate3d(-6vw, 2vh, 0) rotate(42deg) scaleX(1.5); }
       100% { opacity: 0; transform: translate3d(calc(-6vw + 88px), calc(2vh + 76px), 0) rotate(42deg) scaleX(0.2); }
     }
     @keyframes slashSpark3 {
       0%   { opacity: 0; transform: translate3d(12vw, -4vh, 0) rotate(-128deg) scaleX(0.4); }
-      25%  { opacity: 1; transform: translate3d(12vw, -4vh, 0) rotate(-128deg) scaleX(1.7); }
+      25%  { opacity: 1; transform: translate3d(12vw, -4vh, 0) rotate(-128deg) scaleX(1.8); }
       100% { opacity: 0; transform: translate3d(calc(12vw - 82px), calc(-4vh - 86px), 0) rotate(-128deg) scaleX(0.2); }
     }
     @keyframes slashSpark4 {
       0%   { opacity: 0; transform: translate3d(26vw, -9vh, 0) rotate(26deg) scaleX(0.4); }
-      25%  { opacity: 1; transform: translate3d(26vw, -9vh, 0) rotate(26deg) scaleX(1.5); }
+      25%  { opacity: 1; transform: translate3d(26vw, -9vh, 0) rotate(26deg) scaleX(1.6); }
       100% { opacity: 0; transform: translate3d(calc(26vw + 104px), calc(-9vh + 52px), 0) rotate(26deg) scaleX(0.2); }
     }
     @keyframes slashSpark5 {
       0%   { opacity: 0; transform: translate3d(2vw, 0vh, 0) rotate(125deg) scaleX(0.4); }
-      25%  { opacity: 1; transform: translate3d(2vw, 0vh, 0) rotate(125deg) scaleX(1.5); }
+      25%  { opacity: 1; transform: translate3d(2vw, 0vh, 0) rotate(125deg) scaleX(1.6); }
       100% { opacity: 0; transform: translate3d(calc(2vw - 72px), calc(0vh + 88px), 0) rotate(125deg) scaleX(0.2); }
     }
     @keyframes slashSpark6 {
       0%   { opacity: 0; transform: translate3d(18vw, -6vh, 0) rotate(-46deg) scaleX(0.4); }
-      25%  { opacity: 1; transform: translate3d(18vw, -6vh, 0) rotate(-46deg) scaleX(1.4); }
+      25%  { opacity: 1; transform: translate3d(18vw, -6vh, 0) rotate(-46deg) scaleX(1.5); }
       100% { opacity: 0; transform: translate3d(calc(18vw + 76px), calc(-6vh - 78px), 0) rotate(-46deg) scaleX(0.2); }
     }
 
-    /* Subtle dynamic micro-recoil on theme cut */
-    html.theme-slash-recoil body {
+    /* Subtle dynamic micro-recoil on #webetuDashboard (NOT body — never breaks fixed overlays!) */
+    html.theme-slash-recoil #webetuDashboard {
       animation: ghostCinemaRecoil 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes ghostCinemaRecoil {
       0%   { transform: scale(1); }
-      32%  { transform: scale(0.992); }
+      32%  { transform: scale(0.990); }
       100% { transform: scale(1); }
     }
 
@@ -3009,12 +3012,6 @@
     @keyframes ghostTileCinemaIn {
       0%   { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.965); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #themeSlashOverlay { display: none !important; }
-      html.theme-slash-recoil body,
-      #webetuDashboard .webetu-tile.cinema-enter { animation: none !important; }
     }
 
   </style>
@@ -5014,7 +5011,7 @@
         applyThemeAtomic(nextLight);
 
         // Dynamic alternating silent katana slash
-        if (sl && !(reduceMotionQuery && reduceMotionQuery.matches)) {
+        if (sl) {
           sl.classList.remove('slash-active', 'slash-to-light', 'slash-to-dark');
           void sl.offsetWidth;
           sl.classList.add('slash-active', nextLight ? 'slash-to-light' : 'slash-to-dark');
