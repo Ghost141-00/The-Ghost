@@ -863,88 +863,6 @@
     html.theme-swap-instant *::after {
       transition: none !important;
     }
-    #themeRippleOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      pointer-events: none;
-      overflow: hidden;
-      visibility: hidden;
-      contain: strict;
-    }
-    #themeRippleOverlay.active {
-      visibility: visible;
-    }
-    /* Two static-clipped screen halves that slide apart cleanly along a -22deg iaijutsu cut */
-    .katana-half {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      will-change: transform, opacity;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      opacity: 0;
-    }
-    .katana-half-top {
-      clip-path: polygon(0% 0%, 100% 0%, 100% 29%, 0% 71%);
-    }
-    .katana-half-bottom {
-      clip-path: polygon(0% 71%, 100% 29%, 100% 100%, 0% 100%);
-    }
-    /* Diagonal razor-sharp blade core (centered on the exact cut line, rotated -22deg) */
-    .katana-blade-wrap {
-      position: fixed;
-      left: 50%;
-      top: 50%;
-      width: 150vmax;
-      height: 0;
-      transform: translate(-50%, -50%) rotate(-22.8deg);
-      pointer-events: none;
-    }
-    .katana-blade-core {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: -2px;
-      height: 4px;
-      border-radius: 9999px;
-      transform-origin: right center;
-      transform: scaleX(0);
-      opacity: 0;
-      will-change: transform, opacity;
-    }
-    .katana-blade-aura {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: -22px;
-      height: 44px;
-      transform-origin: right center;
-      transform: scaleX(0);
-      opacity: 0;
-      will-change: transform, opacity;
-    }
-    .katana-flash {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      will-change: opacity;
-    }
-    .katana-spark {
-      position: fixed;
-      left: 50%;
-      top: 50%;
-      width: 18px;
-      height: 2px;
-      border-radius: 9999px;
-      opacity: 0;
-      pointer-events: none;
-      will-change: transform, opacity;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #themeRippleOverlay { display: none !important; }
-    }
     /* Crisp light-mode glow moderation so borders look refined, not harsh */
     html.light-theme .glow-frame::before {
       opacity: 0.46;
@@ -1566,7 +1484,7 @@
     /* === The Ghost Main Hero Title Breathing Glow (ONLY main page, NOT entryGate) === */
     header h1.ghost-title {
       animation: ghostHeroBreath 4.8s ease-in-out infinite !important;
-      will-change: filter, opacity;
+      will-change: opacity;
     }
     @keyframes ghostHeroBreath {
       0%, 100% {
@@ -2886,7 +2804,7 @@
     #ghostUpdateToast.is-new { border-color: rgba(245, 158, 11, 0.75); background: #2B1B05; color: #FDE68A; cursor: pointer; }
     #ghostUpdateToast.is-err { border-color: rgba(248, 113, 113, 0.55); background: #2B0B0B; color: #FECACA; }
 
-    /* === v1.00 Dynamic Alternating Katana Slash (Dark <-> Light, Pure GPU 120fps, Silent) === */
+    /* === Cinema Edition: Alternating Katana Slash + Echo Trail + Steel Sparks + Micro-Recoil (Pure GPU 120fps, Silent) === */
     #themeSlashOverlay {
       position: fixed;
       inset: 0;
@@ -2895,51 +2813,208 @@
       overflow: hidden;
       opacity: 0;
       visibility: hidden;
+      contain: strict;
     }
     #themeSlashOverlay.slash-active { opacity: 1; visibility: visible; }
     #themeSlashOverlay .theme-slash-veil,
-    #themeSlashOverlay .theme-slash-blade { position: fixed; pointer-events: none; will-change: transform, opacity; opacity: 0; }
-    #themeSlashOverlay .theme-slash-veil { inset: -14%; }
-    #themeSlashOverlay .theme-slash-blade { left: -35%; top: 50%; width: 170%; height: 2.5px; border-radius: 9999px; transform-origin: center center; }
+    #themeSlashOverlay .theme-slash-flash,
+    #themeSlashOverlay .theme-slash-blade,
+    #themeSlashOverlay .theme-slash-echo,
+    #themeSlashOverlay .theme-slash-spark {
+      position: fixed;
+      pointer-events: none;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      opacity: 0;
+    }
+    #themeSlashOverlay.slash-active .theme-slash-veil,
+    #themeSlashOverlay.slash-active .theme-slash-blade,
+    #themeSlashOverlay.slash-active .theme-slash-echo,
+    #themeSlashOverlay.slash-active .theme-slash-flash,
+    #themeSlashOverlay.slash-active .theme-slash-spark {
+      will-change: transform, opacity;
+    }
+    #themeSlashOverlay .theme-slash-veil { inset: -18%; }
+    #themeSlashOverlay .theme-slash-flash { inset: 0; }
+    #themeSlashOverlay .theme-slash-blade {
+      left: -40%;
+      top: 50%;
+      width: 180%;
+      height: 3.5px;
+      border-radius: 9999px;
+      transform-origin: center center;
+    }
+    #themeSlashOverlay .theme-slash-echo {
+      left: -40%;
+      top: 50%;
+      width: 180%;
+      height: 2px;
+      border-radius: 9999px;
+      transform-origin: center center;
+    }
+    #themeSlashOverlay .theme-slash-spark {
+      left: 50%;
+      top: 50%;
+      width: 24px;
+      height: 2px;
+      border-radius: 9999px;
+      display: block;
+    }
+
+    /* --- Light Mode (Dawn Gold Steel, Rising -18deg) --- */
     #themeSlashOverlay.slash-to-light .theme-slash-veil {
-      background: linear-gradient(112deg, transparent 36%, rgba(255, 252, 240, 0.28) 49%, rgba(243, 220, 155, 0.34) 50.5%, rgba(255, 255, 255, 0.14) 54%, transparent 66%);
-      animation: slashVeilLight 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 251, 235, 0.28) 45%, rgba(243, 220, 155, 0.48) 50%, rgba(255, 255, 255, 0.30) 53%, transparent 70%);
+      animation: slashVeilLight 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #themeSlashOverlay.slash-to-light .theme-slash-flash {
+      background: radial-gradient(circle at 50% 50%, rgba(255, 252, 238, 0.62), rgba(245, 198, 92, 0.22) 42%, transparent 74%);
+      animation: slashImpactFlash 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
     }
     #themeSlashOverlay.slash-to-light .theme-slash-blade {
-      background: linear-gradient(90deg, transparent 0%, rgba(243, 220, 155, 0.9) 22%, #FFFFFF 50%, rgba(253, 230, 138, 0.92) 78%, transparent 100%);
-      box-shadow: 0 0 18px rgba(255, 248, 220, 0.95);
-      animation: slashBladeLight 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      background: linear-gradient(90deg, transparent 0%, rgba(245, 198, 92, 0.9) 18%, #FFFBEB 46%, #FFFFFF 50%, #FDE68A 56%, rgba(245, 198, 92, 0.85) 82%, transparent 100%);
+      box-shadow: 0 0 14px rgba(255, 248, 220, 0.98), 0 0 36px rgba(245, 198, 92, 0.72);
+      animation: slashBladeLight 0.50s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    @keyframes slashVeilLight {
-      0%   { opacity: 0; transform: translate3d(-108%, 0, 0) skewX(-16deg); }
-      28%  { opacity: 1; }
-      100% { opacity: 0; transform: translate3d(108%, 0, 0) skewX(-16deg); }
+    #themeSlashOverlay.slash-to-light .theme-slash-echo {
+      background: linear-gradient(90deg, transparent 0%, rgba(251, 191, 36, 0.75) 28%, #FFFFFF 50%, rgba(253, 230, 138, 0.7) 72%, transparent 100%);
+      box-shadow: 0 0 12px rgba(253, 230, 138, 0.75);
+      animation: slashEchoLight 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.07s forwards;
     }
-    @keyframes slashBladeLight {
-      0%   { opacity: 0; transform: translate3d(-38%, -50%, 0) rotate(-18deg) scaleX(0.06); }
-      20%  { opacity: 1; transform: translate3d(0%, -50%, 0) rotate(-18deg) scaleX(1.04); }
-      68%  { opacity: 0.9; transform: translate3d(10%, -50%, 0) rotate(-18deg) scaleX(1.0); }
-      100% { opacity: 0; transform: translate3d(42%, -50%, 0) rotate(-18deg) scaleX(0.15); }
+    #themeSlashOverlay.slash-to-light .theme-slash-spark {
+      background: linear-gradient(90deg, transparent, #FFFBEB 45%, #F59E0B);
+      box-shadow: 0 0 8px rgba(253, 230, 138, 0.9);
     }
+
+    /* --- Dark Mode (Moonlight Violet Steel, Descending +22deg) --- */
     #themeSlashOverlay.slash-to-dark .theme-slash-veil {
-      background: linear-gradient(68deg, transparent 36%, rgba(168, 85, 247, 0.22) 48%, rgba(226, 232, 240, 0.3) 50.5%, rgba(15, 23, 42, 0.36) 55%, transparent 66%);
-      animation: slashVeilDark 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      background: linear-gradient(68deg, transparent 30%, rgba(139, 92, 246, 0.28) 45%, rgba(226, 232, 240, 0.38) 50%, rgba(15, 23, 42, 0.48) 55%, transparent 70%);
+      animation: slashVeilDark 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #themeSlashOverlay.slash-to-dark .theme-slash-flash {
+      background: radial-gradient(circle at 50% 50%, rgba(243, 232, 255, 0.56), rgba(147, 51, 234, 0.24) 42%, transparent 74%);
+      animation: slashImpactFlash 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
     }
     #themeSlashOverlay.slash-to-dark .theme-slash-blade {
-      background: linear-gradient(90deg, transparent 0%, rgba(192, 132, 252, 0.85) 22%, #F8FAFC 50%, rgba(148, 163, 184, 0.92) 78%, transparent 100%);
-      box-shadow: 0 0 18px rgba(192, 132, 252, 0.85);
-      animation: slashBladeDark 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      background: linear-gradient(90deg, transparent 0%, rgba(168, 85, 247, 0.9) 18%, #E9D5FF 46%, #F8FAFC 50%, #C084FC 56%, rgba(148, 163, 184, 0.9) 82%, transparent 100%);
+      box-shadow: 0 0 14px rgba(233, 213, 255, 0.96), 0 0 36px rgba(168, 85, 247, 0.72);
+      animation: slashBladeDark 0.50s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #themeSlashOverlay.slash-to-dark .theme-slash-echo {
+      background: linear-gradient(90deg, transparent 0%, rgba(192, 132, 252, 0.78) 28%, #F8FAFC 50%, rgba(129, 140, 248, 0.7) 72%, transparent 100%);
+      box-shadow: 0 0 12px rgba(192, 132, 252, 0.75);
+      animation: slashEchoDark 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.07s forwards;
+    }
+    #themeSlashOverlay.slash-to-dark .theme-slash-spark {
+      background: linear-gradient(90deg, transparent, #F8FAFC 45%, #A855F7);
+      box-shadow: 0 0 8px rgba(192, 132, 252, 0.9);
+    }
+
+    /* Sparks radial trajectories */
+    #themeSlashOverlay.slash-active .s1 { animation: slashSpark1 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.07s forwards; }
+    #themeSlashOverlay.slash-active .s2 { animation: slashSpark2 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.09s forwards; }
+    #themeSlashOverlay.slash-active .s3 { animation: slashSpark3 0.50s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards; }
+    #themeSlashOverlay.slash-active .s4 { animation: slashSpark4 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.10s forwards; }
+    #themeSlashOverlay.slash-active .s5 { animation: slashSpark5 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards; }
+    #themeSlashOverlay.slash-active .s6 { animation: slashSpark6 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.11s forwards; }
+
+    @keyframes slashImpactFlash {
+      0%   { opacity: 0; }
+      24%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes slashVeilLight {
+      0%   { opacity: 0; transform: translate3d(-112%, 0, 0) skewX(-16deg); }
+      22%  { opacity: 1; }
+      100% { opacity: 0; transform: translate3d(112%, 0, 0) skewX(-16deg); }
+    }
+    @keyframes slashBladeLight {
+      0%   { opacity: 0; transform: translate3d(-42%, -50%, 0) rotate(-18deg) scaleX(0.04) scaleY(0.6); }
+      18%  { opacity: 1; transform: translate3d(0%, -50%, 0) rotate(-18deg) scaleX(1.08) scaleY(1.35); }
+      62%  { opacity: 0.92; transform: translate3d(10%, -50%, 0) rotate(-18deg) scaleX(1.0) scaleY(1.0); }
+      100% { opacity: 0; transform: translate3d(44%, -50%, 0) rotate(-18deg) scaleX(0.12) scaleY(0.35); }
+    }
+    @keyframes slashEchoLight {
+      0%   { opacity: 0; transform: translate3d(-34%, -160%, 0) rotate(-14deg) scaleX(0.06); }
+      24%  { opacity: 0.85; transform: translate3d(4%, -160%, 0) rotate(-14deg) scaleX(0.95); }
+      100% { opacity: 0; transform: translate3d(40%, -160%, 0) rotate(-14deg) scaleX(0.1); }
     }
     @keyframes slashVeilDark {
-      0%   { opacity: 0; transform: translate3d(108%, 0, 0) skewX(18deg); }
-      28%  { opacity: 1; }
-      100% { opacity: 0; transform: translate3d(-108%, 0, 0) skewX(18deg); }
+      0%   { opacity: 0; transform: translate3d(112%, 0, 0) skewX(18deg); }
+      22%  { opacity: 1; }
+      100% { opacity: 0; transform: translate3d(-112%, 0, 0) skewX(18deg); }
     }
     @keyframes slashBladeDark {
-      0%   { opacity: 0; transform: translate3d(38%, -50%, 0) rotate(22deg) scaleX(0.06); }
-      20%  { opacity: 1; transform: translate3d(0%, -50%, 0) rotate(22deg) scaleX(1.04); }
-      68%  { opacity: 0.9; transform: translate3d(-10%, -50%, 0) rotate(22deg) scaleX(1.0); }
-      100% { opacity: 0; transform: translate3d(-42%, -50%, 0) rotate(22deg) scaleX(0.15); }
+      0%   { opacity: 0; transform: translate3d(42%, -50%, 0) rotate(22deg) scaleX(0.04) scaleY(0.6); }
+      18%  { opacity: 1; transform: translate3d(0%, -50%, 0) rotate(22deg) scaleX(1.08) scaleY(1.35); }
+      62%  { opacity: 0.92; transform: translate3d(-10%, -50%, 0) rotate(22deg) scaleX(1.0) scaleY(1.0); }
+      100% { opacity: 0; transform: translate3d(-44%, -50%, 0) rotate(22deg) scaleX(0.12) scaleY(0.35); }
+    }
+    @keyframes slashEchoDark {
+      0%   { opacity: 0; transform: translate3d(34%, 80%, 0) rotate(18deg) scaleX(0.06); }
+      24%  { opacity: 0.85; transform: translate3d(-4%, 80%, 0) rotate(18deg) scaleX(0.95); }
+      100% { opacity: 0; transform: translate3d(-40%, 80%, 0) rotate(18deg) scaleX(0.1); }
+    }
+    @keyframes slashSpark1 {
+      0%   { opacity: 0; transform: translate3d(-22vw, 7vh, 0) rotate(-150deg) scaleX(0.4); }
+      25%  { opacity: 1; transform: translate3d(-22vw, 7vh, 0) rotate(-150deg) scaleX(1.6); }
+      100% { opacity: 0; transform: translate3d(calc(-22vw - 95px), calc(7vh - 58px), 0) rotate(-150deg) scaleX(0.2); }
+    }
+    @keyframes slashSpark2 {
+      0%   { opacity: 0; transform: translate3d(-6vw, 2vh, 0) rotate(42deg) scaleX(0.4); }
+      25%  { opacity: 1; transform: translate3d(-6vw, 2vh, 0) rotate(42deg) scaleX(1.4); }
+      100% { opacity: 0; transform: translate3d(calc(-6vw + 88px), calc(2vh + 76px), 0) rotate(42deg) scaleX(0.2); }
+    }
+    @keyframes slashSpark3 {
+      0%   { opacity: 0; transform: translate3d(12vw, -4vh, 0) rotate(-128deg) scaleX(0.4); }
+      25%  { opacity: 1; transform: translate3d(12vw, -4vh, 0) rotate(-128deg) scaleX(1.7); }
+      100% { opacity: 0; transform: translate3d(calc(12vw - 82px), calc(-4vh - 86px), 0) rotate(-128deg) scaleX(0.2); }
+    }
+    @keyframes slashSpark4 {
+      0%   { opacity: 0; transform: translate3d(26vw, -9vh, 0) rotate(26deg) scaleX(0.4); }
+      25%  { opacity: 1; transform: translate3d(26vw, -9vh, 0) rotate(26deg) scaleX(1.5); }
+      100% { opacity: 0; transform: translate3d(calc(26vw + 104px), calc(-9vh + 52px), 0) rotate(26deg) scaleX(0.2); }
+    }
+    @keyframes slashSpark5 {
+      0%   { opacity: 0; transform: translate3d(2vw, 0vh, 0) rotate(125deg) scaleX(0.4); }
+      25%  { opacity: 1; transform: translate3d(2vw, 0vh, 0) rotate(125deg) scaleX(1.5); }
+      100% { opacity: 0; transform: translate3d(calc(2vw - 72px), calc(0vh + 88px), 0) rotate(125deg) scaleX(0.2); }
+    }
+    @keyframes slashSpark6 {
+      0%   { opacity: 0; transform: translate3d(18vw, -6vh, 0) rotate(-46deg) scaleX(0.4); }
+      25%  { opacity: 1; transform: translate3d(18vw, -6vh, 0) rotate(-46deg) scaleX(1.4); }
+      100% { opacity: 0; transform: translate3d(calc(18vw + 76px), calc(-6vh - 78px), 0) rotate(-46deg) scaleX(0.2); }
+    }
+
+    /* Subtle dynamic micro-recoil on theme cut */
+    html.theme-slash-recoil body {
+      animation: ghostCinemaRecoil 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes ghostCinemaRecoil {
+      0%   { transform: scale(1); }
+      32%  { transform: scale(0.992); }
+      100% { transform: scale(1); }
+    }
+
+    /* Tactile spring press & smooth staggered entrance for dashboard tiles */
+    #webetuDashboard .webetu-tile {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, box-shadow 0.22s ease;
+    }
+    #webetuDashboard .webetu-tile:active {
+      transform: scale(0.962) translateZ(0) !important;
+      transition-duration: 0.08s;
+    }
+    #webetuDashboard .webetu-tile.cinema-enter {
+      animation: ghostTileCinemaIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes ghostTileCinemaIn {
+      0%   { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.965); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #themeSlashOverlay { display: none !important; }
+      html.theme-slash-recoil body,
+      #webetuDashboard .webetu-tile.cinema-enter { animation: none !important; }
     }
 
   </style>
@@ -4900,20 +4975,12 @@
       });
     })();
 
-    // === Cinematic Samurai Katana Slash Dark / Light Switcher (Pure GPU transform+opacity) ===
+    // === Unified Silent Katana Slash Dark / Light Switcher (Pure GPU 120fps) ===
     (function initThemeToggle() {
       const btn = document.getElementById('themeToggleBtn');
       const meta = document.getElementById('themeColorMeta');
-      const overlay = document.getElementById('themeRippleOverlay');
-      const halfTop = document.getElementById('katanaHalfTop');
-      const halfBottom = document.getElementById('katanaHalfBottom');
-      const bladeCore = document.getElementById('katanaBladeCore');
-      const bladeAura = document.getElementById('katanaBladeAura');
-      const flash = document.getElementById('katanaFlash');
-      const sparks = overlay ? Array.from(overlay.querySelectorAll('.katana-spark')) : [];
+      const sl = document.getElementById('themeSlashOverlay');
       if (!btn) return;
-
-      let switching = false;
 
       function syncAria(isLight) {
         btn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
@@ -4929,146 +4996,53 @@
         try { localStorage.setItem('ghost_theme', isLight ? 'light' : 'dark'); } catch {}
         syncAria(isLight);
         void root.offsetHeight;
-        requestAnimationFrame(() => {
-          root.classList.remove('theme-swap-instant');
-        });
+        requestAnimationFrame(() => root.classList.remove('theme-swap-instant'));
       }
 
+      const reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
       btn.addEventListener('click', () => {
-        if (switching) return;
         const nextLight = !document.documentElement.classList.contains('light-theme');
 
-        // Button burst ring remains independent of continuous outer/inner rings
+        // Button burst ring
         btn.classList.remove('theme-btn-burst');
         void btn.offsetWidth;
         btn.classList.add('theme-btn-burst');
         clearTimeout(btn._burstTimer);
         btn._burstTimer = setTimeout(() => btn.classList.remove('theme-btn-burst'), 640);
 
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduceMotion || !overlay || !halfTop || !halfBottom || !bladeCore || !bladeAura || !flash || !bladeCore.animate) {
-          applyThemeAtomic(nextLight);
-          return;
+        // Atomic 1-frame theme swap
+        applyThemeAtomic(nextLight);
+
+        // Dynamic alternating silent katana slash
+        if (sl && !(reduceMotionQuery && reduceMotionQuery.matches)) {
+          sl.classList.remove('slash-active', 'slash-to-light', 'slash-to-dark');
+          void sl.offsetWidth;
+          sl.classList.add('slash-active', nextLight ? 'slash-to-light' : 'slash-to-dark');
+          document.documentElement.classList.remove('theme-slash-recoil');
+          void document.documentElement.offsetWidth;
+          document.documentElement.classList.add('theme-slash-recoil');
+          clearTimeout(sl._slashTimer);
+          sl._slashTimer = setTimeout(() => {
+            sl.classList.remove('slash-active', 'slash-to-light', 'slash-to-dark');
+            document.documentElement.classList.remove('theme-slash-recoil');
+          }, 700);
         }
-
-        switching = true;
-
-        // Color palette adapts dramatically to destination mode
-        const halfBgTop = nextLight
-          ? 'linear-gradient(155deg, #070B12 0%, #111827 72%, #1E293B 100%)'
-          : 'linear-gradient(155deg, #EFE7D8 0%, #F7F2E7 72%, #E5C985 100%)';
-        const halfBgBottom = nextLight
-          ? 'linear-gradient(335deg, #070B12 0%, #0F172A 72%, #2E1065 100%)'
-          : 'linear-gradient(335deg, #E8DEC9 0%, #F4EFE6 72%, #FDE68A 100%)';
-
-        halfTop.style.background = halfBgTop;
-        halfBottom.style.background = halfBgBottom;
-
-        // Blazing golden-ivory steel for Light mode; violet-silver moonlight steel for Dark mode
-        bladeCore.style.background = nextLight
-          ? 'linear-gradient(90deg, rgba(255,255,255,0) 0%, #FDE68A 18%, #FFFFFF 55%, #FFFBEB 85%, rgba(255,255,255,0) 100%)'
-          : 'linear-gradient(90deg, rgba(192,132,252,0) 0%, #A855F7 18%, #FFFFFF 55%, #E9D5FF 85%, rgba(192,132,252,0) 100%)';
-        bladeAura.style.background = nextLight
-          ? 'linear-gradient(180deg, rgba(245,158,11,0) 0%, rgba(251,191,36,0.48) 38%, rgba(255,251,235,0.85) 50%, rgba(245,158,11,0.48) 62%, rgba(245,158,11,0) 100%)'
-          : 'linear-gradient(180deg, rgba(139,92,246,0) 0%, rgba(168,85,247,0.52) 38%, rgba(243,232,255,0.88) 50%, rgba(99,102,241,0.52) 62%, rgba(139,92,246,0) 100%)';
-        flash.style.background = nextLight
-          ? 'radial-gradient(circle at 50% 50%, rgba(255,251,235,0.72), rgba(245,158,11,0.18) 55%, transparent 82%)'
-          : 'radial-gradient(circle at 50% 50%, rgba(243,232,255,0.68), rgba(147,51,234,0.22) 55%, transparent 82%)';
-
-        // Match blade cut angle accurately to viewport diagonal (from 0% 71% to 100% 29%)
-        const deg = -Math.atan2(window.innerHeight * 0.42, window.innerWidth) * (180 / Math.PI);
-        const bladeWrap = bladeCore.parentElement;
-        if (bladeWrap) bladeWrap.style.transform = `translate(-50%, -50%) rotate(${deg.toFixed(2)}deg)`;
-
-        overlay.classList.add('active');
-
-        // 1) Halves snap in briefly to cover the old state right as the slash peaks
-        const topAnim = halfTop.animate(
-          [
-            { transform: 'translate3d(0, 0, 0)', opacity: 0, offset: 0 },
-            { transform: 'translate3d(0, 0, 0)', opacity: 0.96, offset: 0.24 },
-            { transform: 'translate3d(-1.5%, -2.5%, 0)', opacity: 1, offset: 0.36 },
-            { transform: 'translate3d(-14%, -106%, 0)', opacity: 0.9, offset: 1 }
-          ],
-          { duration: 640, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-        );
-
-        halfBottom.animate(
-          [
-            { transform: 'translate3d(0, 0, 0)', opacity: 0, offset: 0 },
-            { transform: 'translate3d(0, 0, 0)', opacity: 0.96, offset: 0.24 },
-            { transform: 'translate3d(1.5%, 2.5%, 0)', opacity: 1, offset: 0.36 },
-            { transform: 'translate3d(14%, 106%, 0)', opacity: 0.9, offset: 1 }
-          ],
-          { duration: 640, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-        );
-
-        // 2) Lightning-fast iaijutsu blade draw from top-right to bottom-left
-        bladeCore.animate(
-          [
-            { transform: 'scaleX(0)', opacity: 0, offset: 0 },
-            { transform: 'scaleX(1)', opacity: 1, offset: 0.34 },
-            { transform: 'scaleX(1)', opacity: 1, offset: 0.56 },
-            { transform: 'scaleX(1.06)', opacity: 0, offset: 1 }
-          ],
-          { duration: 430, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
-        );
-
-        bladeAura.animate(
-          [
-            { transform: 'scaleX(0) scaleY(0.4)', opacity: 0, offset: 0 },
-            { transform: 'scaleX(1) scaleY(1.2)', opacity: 0.95, offset: 0.34 },
-            { transform: 'scaleX(1.04) scaleY(2.1)', opacity: 0, offset: 1 }
-          ],
-          { duration: 470, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
-        );
-
-        // 3) Brief peak steel flash hides the atomic theme swap
-        flash.animate(
-          [
-            { opacity: 0, offset: 0 },
-            { opacity: 0.85, offset: 0.28 },
-            { opacity: 0, offset: 1 }
-          ],
-          { duration: 360, delay: 90, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-        );
-
-        // 4) Crisp metallic sparks bursting perpendicularly off the cut line
-        const sparkColor = nextLight ? '#FDE68A' : '#E9D5FF';
-        const sparkPresets = [
-          { x0: -26, y0: 14, dx: -110, dy: -68, r: -145 },
-          { x0: -8,  y0: 4,  dx: 92,   dy: 84,  r: 42 },
-          { x0: 14,  y0: -6, dx: -95,  dy: -92, r: -130 },
-          { x0: 32,  y0: -15, dx: 120, dy: 64,  r: 28 },
-          { x0: 0,   y0: 0,  dx: -78,  dy: 96,  r: 128 },
-          { x0: 20,  y0: -8, dx: 82,   dy: -88, r: -48 }
-        ];
-        sparks.forEach((sp, idx) => {
-          const p = sparkPresets[idx % sparkPresets.length];
-          sp.style.background = sparkColor;
-          sp.animate(
-            [
-              { transform: `translate3d(${p.x0}vw, ${p.y0}vh, 0) rotate(${p.r}deg) scaleX(0.5)`, opacity: 0, offset: 0 },
-              { transform: `translate3d(${p.x0}vw, ${p.y0}vh, 0) rotate(${p.r}deg) scaleX(1.6)`, opacity: 1, offset: 0.22 },
-              { transform: `translate3d(calc(${p.x0}vw + ${p.dx}px), calc(${p.y0}vh + ${p.dy}px), 0) rotate(${p.r}deg) scaleX(0.2)`, opacity: 0, offset: 1 }
-            ],
-            { duration: 480, delay: 110 + idx * 16, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
-          );
-        });
-
-        // Swap theme atomically at the exact peak of the flash beneath both halves
-        const swapTimer = setTimeout(() => applyThemeAtomic(nextLight), 195);
-        const cleanup = () => {
-          clearTimeout(swapTimer);
-          overlay.classList.remove('active');
-          switching = false;
-        };
-        const safetyTimer = setTimeout(cleanup, 720);
-        topAnim.onfinish = () => {
-          clearTimeout(safetyTimer);
-          cleanup();
-        };
       });
+
+      // Staggered cinematic entrance for dashboard tiles (runs smoothly once)
+      const dashTiles = document.querySelectorAll('#webetuDashboard .webetu-tile');
+      if (dashTiles.length && !(reduceMotionQuery && reduceMotionQuery.matches)) {
+        dashTiles.forEach((tile, i) => {
+          tile.style.animationDelay = Math.min(i * 38, 380) + 'ms';
+          tile.classList.add('cinema-enter');
+        });
+        setTimeout(() => {
+          dashTiles.forEach((tile) => {
+            tile.classList.remove('cinema-enter');
+            tile.style.animationDelay = '';
+          });
+        }, 950);
+      }
     })();
 
 
@@ -5987,9 +5961,15 @@
   <!-- Silent Katana Theme-Switch Overlay -->
   <div id="themeSlashOverlay" aria-hidden="true">
     <div class="theme-slash-veil"></div>
+    <div class="theme-slash-flash"></div>
     <div class="theme-slash-blade"></div>
-  </div>
-  <!-- In-App Notifications & 3-Day Update Report Modal -->
+    <div class="theme-slash-echo"></div>
+    <i class="theme-slash-spark s1"></i>
+    <i class="theme-slash-spark s2"></i>
+    <i class="theme-slash-spark s3"></i>
+    <i class="theme-slash-spark s4"></i>
+    <i class="theme-slash-spark s5"></i>
+    <i class="theme-slash-spark s6"></i>
   </div>
 
   <script>
@@ -6049,19 +6029,6 @@
       const t = e.target && e.target.closest ? e.target.closest('#webetuDashboard .webetu-tile, #installAppBtn, #checkUpdateBtn, .wv-back-btn, #nmCloseBtn, #nmDismissBtn, #nmUpdateNowBtn') : null;
       if (t) window.ghostPlayUiSound('tick');
     }, { passive: true });
-
-    // Silent dynamic katana sword-slash animation whenever toggling Dark <-> Light mode
-    (function bindSilentThemeSlash() {
-      const tb = document.getElementById('themeToggleBtn');
-      const sl = document.getElementById('themeSlashOverlay');
-      if (!tb || !sl) return;
-      tb.addEventListener('click', () => {
-        sl.classList.remove('slash-active');
-        void sl.offsetWidth;
-        sl.classList.add('slash-active');
-        setTimeout(() => sl.classList.remove('slash-active'), 600);
-      });
-    })();
 
     // === 1. Unified Intro: Velvet Emboss + Sheen + Double-Cut Split Cross-Fade (No Skip) ===
     (function initUnifiedIntroOnce() {
