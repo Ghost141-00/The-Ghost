@@ -858,7 +858,11 @@
     }
 
     /* === Pure GPU Samurai Katana Slash Theme Transition (Zero Tearing / Zero VRAM Spikes) === */
-    html.theme-swap-instant *:not(
+    html.theme-swap-instant *:not(.seasons-slot),
+    html.theme-swap-instant *::before,
+    html.theme-swap-instant *::after {
+      transition: none !important;
+    }
     /* Crisp light-mode glow moderation so borders look refined, not harsh */
     html.light-theme .glow-frame::before {
       opacity: 0.46;
