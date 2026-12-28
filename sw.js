@@ -1,5 +1,5 @@
-// The Ghost v1.00 — Fast Shell Service Worker (Fixes Background Resume Black Screen)
-const CACHE_NAME = 'the-ghost-shell-v1.00';
+// The Ghost v1.01 — Network-First HTML + Fast Asset Cache (Instant Updates & Offline Safe)
+const CACHE_NAME = 'the-ghost-shell-v1.01-cinema';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -35,40 +35,29 @@ self.addEventListener('fetch', (event) => {
   // Never cache PDFs in SW (avoid storage bloat)
   if (url.pathname.endsWith('.pdf')) return;
 
-  // Always Network-First for version.json & data JSON files (fallback to cache offline)
-  if (url.pathname.endsWith('.json')) {
+  // Always Network-First for HTML navigation, version.json & data JSON (instant fresh updates!)
+  if (
+    req.mode === 'navigate' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.json') ||
+    url.pathname === '/' ||
+    url.pathname.endsWith('/')
+  ) {
     event.respondWith(
       fetch(req)
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+            caches.open(CACHE_NAME).then((c) => {
+              c.put(req, copy.clone());
+              if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+                c.put('./index.html', copy);
+              }
+            }).catch(() => {});
           }
           return res;
         })
-        .catch(() => caches.match(req))
-    );
-    return;
-  }
-
-  // Instant Stale-While-Revalidate for HTML navigation & app shell
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/' || url.pathname.endsWith('/')) {
-    event.respondWith(
-      caches.match('./index.html').then((cached) => {
-        const net = fetch(req)
-          .then((res) => {
-            if (res && res.ok) {
-              const copy = res.clone();
-              caches.open(CACHE_NAME).then((c) => {
-                c.put('./index.html', copy.clone());
-                c.put(req, copy);
-              }).catch(() => {});
-            }
-            return res;
-          })
-          .catch(() => cached);
-        return cached || net;
-      })
+        .catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
     );
     return;
   }
