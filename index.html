@@ -3294,6 +3294,90 @@
       </div>
     </div>
   </div>
+  <script>
+    // === Cinematic Folder-Drop Stacked Four-Seasons Intro (Clear Fanned Animation!) ===
+    (function runGhostIntroNow() {
+      const splash = document.getElementById('ghostIntroSplash');
+      if (!splash) return;
+
+      // Clear previous CSS keyframe transforms so our fanned folder drop controls positioning cleanly
+      const layers = [
+        { el: splash.querySelector('.intro-layer.l-1'), x: -34, y:  14, r: -11, fx: -70, fy: -110, fr: -22 },
+        { el: splash.querySelector('.intro-layer.l-2'), x: -10, y:  -6, r:  -4, fx:  50, fy: -120, fr:  14 },
+        { el: splash.querySelector('.intro-layer.l-3'), x:  14, y:   8, r:   5, fx: -40, fy: -120, fr: -14 },
+        { el: splash.querySelector('.intro-layer.l-4'), x:  34, y:  -4, r:  11, fx:  70, fy: -110, fr:  22 }
+      ];
+
+      // Start all 4 hidden & clear any leftover class
+      layers.forEach((item, i) => {
+        if (!item.el) return;
+        item.el.classList.remove('layer-in');
+        item.el.style.opacity = '0';
+        item.el.style.zIndex = String(i + 1);
+        item.el.style.animation = 'none';
+      });
+
+      function dropFolder(item, delay) {
+        const el = item.el;
+        if (!el) return;
+        setTimeout(() => {
+          const endTransform = `translate3d(${item.x}px, ${item.y}px, 0px) rotate(${item.r}deg) scale(1)`;
+          const startTransform = `translate3d(${item.fx}px, ${item.fy}px, 60px) rotate(${item.fr}deg) scale(1.18)`;
+          const settleTransform = `translate3d(${item.x}px, ${item.y + 4}px, 0px) rotate(${item.r}deg) scale(0.98)`;
+          el.style.opacity = '1';
+          el.style.transform = endTransform;
+          if (typeof el.animate === 'function') {
+            el.animate([
+              { opacity: 0, transform: startTransform, offset: 0 },
+              { opacity: 1, transform: startTransform.replace('1.18', '1.08'), offset: 0.25 },
+              { opacity: 1, transform: settleTransform, offset: 0.78 },
+              { opacity: 1, transform: endTransform, offset: 1 }
+            ], {
+              duration: 580,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              fill: 'forwards'
+            });
+          } else {
+            el.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
+            el.style.transform = endTransform;
+          }
+        }, delay);
+      }
+
+      // Drop each season folder one after another with generous readable spacing (0.9s apart)
+      dropFolder(layers[0], 180);   // Autumn
+      dropFolder(layers[1], 1080);  // Winter on top
+      dropFolder(layers[2], 1980);  // Spring on top
+      dropFolder(layers[3], 2880);  // Summer on top
+
+      // Hold the completed 4-season fanned folder stack so all 4 are clearly admired,
+      // then swap smoothly for glowing "Social Science", cut, and open the app!
+      setTimeout(() => {
+        splash.classList.add('intro-ss-swap');
+        const ss = document.getElementById('introSocialScience');
+        if (ss) {
+          ss.style.transition = 'opacity 0.55s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+          ss.style.opacity = '1';
+          ss.style.transform = 'scale(1)';
+        }
+        const st = document.getElementById('introStackWrap');
+        if (st) {
+          st.style.transition = 'opacity 0.42s ease, transform 0.45s ease';
+          st.style.opacity = '0';
+          st.style.transform = 'scale(0.84)';
+          st.style.pointerEvents = 'none';
+        }
+      }, 4200);
+
+      setTimeout(() => splash.classList.add('intro-cut-1'), 5600);
+      setTimeout(() => splash.classList.add('intro-cut-2'), 5820);
+      setTimeout(() => splash.classList.add('intro-splitting'), 5960);
+      setTimeout(() => {
+        splash.classList.add('intro-done');
+        try { splash.remove(); } catch (e) {}
+      }, 6750);
+    })();
+  </script>
 
   <!-- Cinematic Date Entry Gate -->
   <div id="entryGate" role="dialog" aria-modal="true" aria-label="بوابة الدخول إلى المنصة">
@@ -6249,51 +6333,6 @@
       const t = e.target && e.target.closest ? e.target.closest('#webetuDashboard .webetu-tile, #installAppBtn, #checkUpdateBtn, .wv-back-btn, #nmCloseBtn, #nmDismissBtn, #nmUpdateNowBtn') : null;
       if (t) window.ghostPlayUiSound('tick');
     }, { passive: true });
-
-    // === 1. Fast Layered Four-Seasons Intro -> Social Science Legendary Glow -> Direct Entry ===
-    (function initLayeredIntro() {
-      const splash = document.getElementById('ghostIntroSplash');
-      if (!splash) return;
-
-      const layers = [
-        splash.querySelector('.intro-layer.l-1'),
-        splash.querySelector('.intro-layer.l-2'),
-        splash.querySelector('.intro-layer.l-3'),
-        splash.querySelector('.intro-layer.l-4')
-      ];
-
-      // Subtle cinematic bass swell
-      try {
-        const ctxA = (typeof window.ghostGetAudioCtx === 'function') ? window.ghostGetAudioCtx() : null;
-        if (ctxA) {
-          const now = ctxA.currentTime;
-          [55, 82.41].forEach((freq, i) => {
-            const o = ctxA.createOscillator(), g = ctxA.createGain();
-            o.type = i === 0 ? 'sine' : 'triangle';
-            o.frequency.setValueAtTime(freq, now + 0.05);
-            o.frequency.exponentialRampToValueAtTime(freq * 0.78, now + 2.1);
-            g.gain.setValueAtTime(0.0001, now + 0.05);
-            g.gain.linearRampToValueAtTime(i === 0 ? 0.16 : 0.035, now + 0.35);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
-            o.connect(g); g.connect(ctxA.destination);
-            o.start(now + 0.05); o.stop(now + 2.3);
-          });
-        }
-      } catch (e) {}
-
-      // Rapid layered emergence one behind another!
-      setTimeout(() => layers[0] && layers[0].classList.add('layer-in'), 120);
-      setTimeout(() => layers[1] && layers[1].classList.add('layer-in'), 620);
-      setTimeout(() => layers[2] && layers[2].classList.add('layer-in'), 1120);
-      setTimeout(() => layers[3] && layers[3].classList.add('layer-in'), 1620);
-
-      // Immediately swap stack for legendary glowing "Social Science", then cut & enter!
-      setTimeout(() => splash.classList.add('intro-ss-swap'), 2380);
-      setTimeout(() => splash.classList.add('intro-cut-1'), 3620);
-      setTimeout(() => splash.classList.add('intro-cut-2'), 3820);
-      setTimeout(() => splash.classList.add('intro-splitting'), 3940);
-      setTimeout(() => { splash.classList.add('intro-done'); try { splash.remove(); } catch (e) {} }, 4700);
-    })();
 
     // === 2. PROGRES Webetu Instant Sub-Page Controller ===
     (function initWebetuMode() {
