@@ -7134,7 +7134,7 @@
         <button type="button" data-era="تأسيس" class="fc-era-btn px-2.5 py-1 rounded-full bg-white/10 opacity-85 cursor-pointer">التأسيس</button>
         <button type="button" data-era="كلاسيكية" class="fc-era-btn px-2.5 py-1 rounded-full bg-white/10 opacity-85 cursor-pointer">الكلاسيكية</button>
         <button type="button" data-era="بنيوية" class="fc-era-btn px-2.5 py-1 rounded-full bg-white/10 opacity-85 cursor-pointer">البنيوية والنقدية</button>
-        <button type="button" data-era="معاصرة" class="fc-era-btn px-2.5 py-1 rounded-full bg-white/10 opacity-85 cursor-pointer">المعاصرة 2027</button>
+        <button type="button" data-era="معاصرة" class="fc-era-btn px-2.5 py-1 rounded-full bg-white/10 opacity-85 cursor-pointer">المعاصرة</button>
         <button type="button" data-era="الجزائر" class="fc-era-btn px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 cursor-pointer">الجزائر</button>
         <button type="button" data-era="المغرب" class="fc-era-btn px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/35 cursor-pointer">المغرب</button>
         <button type="button" data-era="عربية" class="fc-era-btn px-2.5 py-1 rounded-full bg-white/10 opacity-85 cursor-pointer">عربية</button>
@@ -7181,10 +7181,11 @@
         <button id="closeGpaBtn" type="button" class="ghost-pro-close" aria-label="إغلاق">✕</button>
       </div>
 
-      <!-- Two Simple Tabs -->
-      <div class="grid grid-cols-2 gap-2 mt-3">
-        <button id="gpaTabSem" type="button" class="py-2 rounded-xl text-xs font-extrabold bg-teal-600 text-white cursor-pointer transition">1. معدل السداسي والمقاييس</button>
-        <button id="gpaTabYear" type="button" class="py-2 rounded-xl text-xs font-extrabold bg-white/10 opacity-80 cursor-pointer transition">2. المعدل العام السنوي</button>
+      <!-- Three Simple Tabs -->
+      <div class="grid grid-cols-3 gap-1.5 mt-3">
+        <button id="gpaTabSem" type="button" class="py-2 px-1 rounded-xl text-[11px] font-extrabold bg-teal-600 text-white cursor-pointer transition">1. معدل السداسي</button>
+        <button id="gpaTabYear" type="button" class="py-2 px-1 rounded-xl text-[11px] font-extrabold bg-white/10 opacity-80 cursor-pointer transition">2. المعدل السنوي</button>
+        <button id="gpaTabCycle" type="button" class="py-2 px-1 rounded-xl text-[11px] font-extrabold bg-white/10 opacity-80 cursor-pointer transition">3. معدل الليسانس</button>
       </div>
 
       <!-- TAB 1: Semester & Modules -->
@@ -7251,6 +7252,39 @@
           </div>
           <p class="text-[11px] opacity-70 mt-3 leading-relaxed">
             تُحسب النتيجة بالصيغة الرسمية: <strong>(معدل السداسي 1 + معدل السداسي 2) ÷ 2</strong>. النجاح بالرصيد التام عند تحقيق معدل 10/20 أو أكثر.
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB 3: Licence Cycle Overall GPA (L1 + L2 + L3) / 3 -->
+      <div id="gpaPanelCycle" class="mt-3 hidden">
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">المعدل السنوي — السنة الأولى (L1)</label>
+            <input id="gpaL1Input" type="number" min="0" max="20" step="0.01" class="gpa-input w-full text-sm font-bold" placeholder="مثال: 11.80" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">المعدل السنوي — السنة الثانية (L2)</label>
+            <input id="gpaL2Input" type="number" min="0" max="20" step="0.01" class="gpa-input w-full text-sm font-bold" placeholder="مثال: 12.50" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">المعدل السنوي — السنة الثالثة (L3)</label>
+            <div class="flex gap-2">
+              <input id="gpaL3Input" type="number" min="0" max="20" step="0.01" class="gpa-input flex-1 text-sm font-bold" placeholder="مثال: 13.20" />
+              <button id="gpaPullL3Btn" type="button" class="px-3 py-2 rounded-xl bg-teal-600/80 hover:bg-teal-500 text-white text-[11px] font-bold cursor-pointer whitespace-nowrap">جلب السنوي</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 p-4 rounded-2xl bg-amber-500/10 border border-amber-400/35 text-center">
+          <div class="text-xs opacity-80 mb-1">المعدل العام لطور الليسانس</div>
+          <div id="gpaCycleVal" class="text-3xl font-black text-[#E5C985]" dir="ltr">0.00 / 20</div>
+          <div class="text-[11px] opacity-80 mt-1">المجموع: <strong id="gpaCycleSum" dir="ltr">0.00 / 60</strong></div>
+          <div class="mt-2">
+            <span id="gpaCycleBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-white/10">أدخل معدلات السنوات الثلاث</span>
+          </div>
+          <p class="text-[11px] opacity-70 mt-3 leading-relaxed">
+            الصيغة المعتمدة للسنة الثالثة: <strong>(السنة الأولى + السنة الثانية + السنة الثالثة) ÷ 3</strong>.
           </p>
         </div>
       </div>
@@ -7690,7 +7724,7 @@
   },
   {
     "era": "معاصرة",
-    "category": "المعاصرة حتى 2027",
+    "category": "المعاصرة",
     "years": "1917 – 2011",
     "front": "هارولد غارفينكل",
     "terms": "الإثنوميثودولوجيا • تجارب الاختراق",
@@ -7699,7 +7733,7 @@
   },
   {
     "era": "معاصرة",
-    "category": "المعاصرة حتى 2027",
+    "category": "المعاصرة",
     "years": "1922 – 1982",
     "front": "إرفينغ غوفمان",
     "terms": "الدراماتورجيا • الخشبة الأمامية والكواليس • الوصمة",
@@ -7708,7 +7742,7 @@
   },
   {
     "era": "معاصرة",
-    "category": "المعاصرة حتى 2027",
+    "category": "المعاصرة",
     "years": "1925 – 2017",
     "front": "زيغمونت باومان",
     "terms": "الحداثة السائلة • الحب السائل • الاستهلاك",
@@ -7717,7 +7751,7 @@
   },
   {
     "era": "معاصرة",
-    "category": "المعاصرة حتى 2027",
+    "category": "المعاصرة",
     "years": "1925 – 2023",
     "front": "ألان تورين",
     "terms": "سوسيولوجيا الفعل • الحركات الاجتماعية الجديدة",
@@ -7726,7 +7760,7 @@
   },
   {
     "era": "معاصرة",
-    "category": "المعاصرة حتى 2027",
+    "category": "المعاصرة",
     "years": "1926 – 1984",
     "front": "ميشيل فوكو",
     "terms": "الخطاب • السلطة-المعرفة • البانوبتيكون • السلطة الحيوية",
@@ -7735,7 +7769,7 @@
   },
   {
     "era": "معاصرة",
-    "category": "المعاصرة حتى 2027",
+    "category": "المعاصرة",
     "years": "1927 – 1998",
     "front": "نيكولاس لوهمان",
     "terms": "نظرية الأنساق • الإنتاج الذاتي (Autopoiesis)",
@@ -7744,7 +7778,7 @@
   },
   {
     "era": "معاصرة",
-    "category": "المعاصرة حتى 2027",
+    "category": "المعاصرة",
     "years": "1929 – اليوم",
     "front": "يورغن هابرماس",
     "terms": "الفضاء العمومي • الفعل التواصلي • العقلانية التواصلية",
@@ -7753,7 +7787,7 @@
   },
   {
     "era": "معاصرة",
-    "category": "المعاصرة حتى 2027",
+    "category": "المعاصرة",
     "years": "1930 – 2002",
     "front": "بيير بورديو",
     "terms": "الهابيتوس • الحقل • رأس المال الثقافي والرمزي • العنف الرمزي",
@@ -7762,7 +7796,7 @@
   },
   {
     "era": "معاصرة",
-    "category": "المعاصرة حتى 2027",
+    "category": "المعاصرة",
     "years": "1930 – 2019",
     "front": "إيمانويل والرشتاين",
     "terms": "نظرية النسق العالمي • المركز والأطراف وشبه الأطراف",
@@ -7771,7 +7805,7 @@
   },
   {
     "era": "معاصرة",
-    "category": "المعاصرة حتى 2027",
+    "category": "المعاصرة",
     "years": "1938 – اليوم",
     "front": "أنتوني جيدنز",
     "terms": "نظرية التشكيل البنيوي • الحداثة المتأخرة",
@@ -7780,7 +7814,7 @@
   },
   {
     "era": "معاصرة",
-    "category": "المعاصرة حتى 2027",
+    "category": "المعاصرة",
     "years": "1942 – اليوم",
     "front": "مانويل كاستيلز",
     "terms": "مجتمع الشبكات • عصر المعلومات • الهوية الرقمية",
@@ -7789,7 +7823,7 @@
   },
   {
     "era": "معاصرة",
-    "category": "المعاصرة حتى 2027",
+    "category": "المعاصرة",
     "years": "1944 – 2015",
     "front": "أولريش بيك",
     "terms": "مجتمع المخاطر • الحداثة الانعكاسية",
@@ -7798,7 +7832,7 @@
   },
   {
     "era": "معاصرة",
-    "category": "المعاصرة حتى 2027",
+    "category": "المعاصرة",
     "years": "1947 – 2022",
     "front": "برونو لاتور",
     "terms": "نظرية الفاعل-الشبكة (ANT) • السوسيولوجيا التشاركية",
@@ -7807,7 +7841,7 @@
   },
   {
     "era": "معاصرة",
-    "category": "المعاصرة حتى 2027",
+    "category": "المعاصرة",
     "years": "1949 – اليوم",
     "front": "أكسل هونيث",
     "terms": "نظرية الاعتراف • الاحتقار الاجتماعي",
@@ -7816,7 +7850,7 @@
   },
   {
     "era": "معاصرة",
-    "category": "المعاصرة حتى 2027",
+    "category": "المعاصرة",
     "years": "1951 – اليوم",
     "front": "شوشانا زوبوف",
     "terms": "رأسمالية المراقبة • البيانات السلوكية",
@@ -7825,7 +7859,7 @@
   },
   {
     "era": "معاصرة",
-    "category": "المعاصرة حتى 2027",
+    "category": "المعاصرة",
     "years": "1959 – اليوم",
     "front": "بيونغ شول هان",
     "terms": "مجتمع الإرهاق • الشفافية • استغلال الذات",
@@ -8156,7 +8190,10 @@
       rule: '40-60', // Official 2026/2027 default!
       modules: L3S5_MODULES.map(function (m) { return Object.assign({}, m); }),
       s1: '',
-      s2: ''
+      s2: '',
+      l1: '',
+      l2: '',
+      l3: ''
     };
     try {
       const saved = JSON.parse(localStorage.getItem(GPA_KEY) || 'null');
@@ -8179,6 +8216,7 @@
     const gpaAnnualVal = document.getElementById('gpaAnnualVal');
     const gpaAnnualBadge = document.getElementById('gpaAnnualBadge');
     let lastSemAvg = null;
+    let lastYearAvg = null;
 
     function saveGpa() {
       try { localStorage.setItem(GPA_KEY, JSON.stringify(gpaState)); } catch (_) {}
@@ -8255,12 +8293,14 @@
       gpaState.s2 = gpaS2Input.value;
       saveGpa();
       if (Number.isNaN(a) || Number.isNaN(b)) {
+        lastYearAvg = null;
         gpaAnnualVal.textContent = '0.00 / 20';
         gpaAnnualBadge.textContent = 'أدخل معدلي السداسيين';
         gpaAnnualBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-white/10';
         return;
       }
       const yr = (a + b) / 2;
+      lastYearAvg = yr;
       gpaAnnualVal.textContent = yr.toFixed(2) + ' / 20';
       if (yr >= 10) {
         gpaAnnualBadge.textContent = 'ناجح ✓ (السنة مكتسبة)';
@@ -8339,20 +8379,73 @@
     const gpaTabYear = document.getElementById('gpaTabYear');
     const gpaPanelSem = document.getElementById('gpaPanelSem');
     const gpaPanelYear = document.getElementById('gpaPanelYear');
-    gpaTabSem?.addEventListener('click', function () {
-      gpaPanelSem.classList.remove('hidden');
-      gpaPanelYear.classList.add('hidden');
-      gpaTabSem.className = 'py-2 rounded-xl text-xs font-extrabold bg-teal-600 text-white cursor-pointer transition';
-      gpaTabYear.className = 'py-2 rounded-xl text-xs font-extrabold bg-white/10 opacity-80 cursor-pointer transition';
-    });
+    const gpaTabCycle = document.getElementById('gpaTabCycle');
+    const gpaPanelCycle = document.getElementById('gpaPanelCycle');
+    const gpaL1Input = document.getElementById('gpaL1Input');
+    const gpaL2Input = document.getElementById('gpaL2Input');
+    const gpaL3Input = document.getElementById('gpaL3Input');
+    const gpaCycleVal = document.getElementById('gpaCycleVal');
+    const gpaCycleSum = document.getElementById('gpaCycleSum');
+    const gpaCycleBadge = document.getElementById('gpaCycleBadge');
+
+    function setActiveGpaTab(which) {
+      gpaPanelSem.classList.toggle('hidden', which !== 'sem');
+      gpaPanelYear.classList.toggle('hidden', which !== 'year');
+      gpaPanelCycle.classList.toggle('hidden', which !== 'cycle');
+      const onCls = 'py-2 px-1 rounded-xl text-[11px] font-extrabold bg-teal-600 text-white cursor-pointer transition';
+      const offCls = 'py-2 px-1 rounded-xl text-[11px] font-extrabold bg-white/10 opacity-80 cursor-pointer transition';
+      gpaTabSem.className = which === 'sem' ? onCls : offCls;
+      gpaTabYear.className = which === 'year' ? onCls : offCls;
+      gpaTabCycle.className = which === 'cycle' ? onCls : offCls;
+    }
+
+    function calcCycle() {
+      const y1 = parseFloat(gpaL1Input.value);
+      const y2 = parseFloat(gpaL2Input.value);
+      const y3 = parseFloat(gpaL3Input.value);
+      gpaState.l1 = gpaL1Input.value;
+      gpaState.l2 = gpaL2Input.value;
+      gpaState.l3 = gpaL3Input.value;
+      saveGpa();
+      if (Number.isNaN(y1) || Number.isNaN(y2) || Number.isNaN(y3)) {
+        gpaCycleVal.textContent = '0.00 / 20';
+        gpaCycleSum.textContent = '0.00 / 60';
+        gpaCycleBadge.textContent = 'أدخل معدلات السنوات الثلاث';
+        gpaCycleBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-white/10';
+        return;
+      }
+      const sum = y1 + y2 + y3;
+      const avg = sum / 3;
+      gpaCycleSum.textContent = sum.toFixed(2) + ' / 60';
+      gpaCycleVal.textContent = avg.toFixed(2) + ' / 20';
+      if (avg >= 10) {
+        gpaCycleBadge.textContent = 'ناجح ✓ (طور الليسانس مكتسب)';
+        gpaCycleBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300';
+      } else {
+        gpaCycleBadge.textContent = 'أقل من المعدل المطلوب';
+        gpaCycleBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300';
+      }
+    }
+
+    gpaTabSem?.addEventListener('click', function () { setActiveGpaTab('sem'); });
     gpaTabYear?.addEventListener('click', function () {
-      gpaPanelSem.classList.add('hidden');
-      gpaPanelYear.classList.remove('hidden');
-      gpaTabYear.className = 'py-2 rounded-xl text-xs font-extrabold bg-teal-600 text-white cursor-pointer transition';
-      gpaTabSem.className = 'py-2 rounded-xl text-xs font-extrabold bg-white/10 opacity-80 cursor-pointer transition';
+      setActiveGpaTab('year');
       gpaS1Input.value = gpaState.s1 || '';
       gpaS2Input.value = gpaState.s2 || '';
       calcAnnual();
+    });
+    gpaTabCycle?.addEventListener('click', function () {
+      setActiveGpaTab('cycle');
+      gpaL1Input.value = gpaState.l1 || '';
+      gpaL2Input.value = gpaState.l2 || '';
+      gpaL3Input.value = gpaState.l3 || '';
+      calcCycle();
+    });
+    gpaL1Input?.addEventListener('input', calcCycle);
+    gpaL2Input?.addEventListener('input', calcCycle);
+    gpaL3Input?.addEventListener('input', calcCycle);
+    document.getElementById('gpaPullL3Btn')?.addEventListener('click', function () {
+      if (lastYearAvg !== null) { gpaL3Input.value = lastYearAvg.toFixed(2); calcCycle(); }
     });
 
     gpaPresetSelect?.addEventListener('change', function () {
