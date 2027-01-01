@@ -3320,10 +3320,11 @@
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     OneSignalDeferred.push(async function(OneSignal) {
       try {
+        const _osBase = location.pathname.startsWith('/The-Ghost') ? '/The-Ghost/' : '/';
         await OneSignal.init({
           appId: "420ca341-b665-41ee-94f9-6846e787490c",
-          serviceWorkerParam: { scope: "/push/onesignal/" },
-          serviceWorkerPath: "push/onesignal/OneSignalSDKWorker.js",
+          serviceWorkerParam: { scope: _osBase + "push/onesignal/" },
+          serviceWorkerPath: _osBase + "push/onesignal/OneSignalSDKWorker.js",
           notifyButton: {
             enable: false
           }
