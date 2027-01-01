@@ -7116,76 +7116,143 @@
     }
   </style>
 
-  <!-- 1. 3D Flashcards Modal -->
+  <!-- 1. 3D Flashcards Modal (29 Scholars: Ibn Khaldun to Today) -->
   <div id="flashcardsModal" class="ghost-pro-modal" role="dialog" aria-modal="true" aria-labelledby="fcTitle">
-    <div class="ghost-pro-dialog">
+    <div class="ghost-pro-dialog" style="max-width:600px;">
       <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
         <div>
-          <h3 id="fcTitle" class="text-lg font-extrabold text-violet-300">بطاقات المراجعة السريعة 3D</h3>
-          <p class="text-[11px] opacity-75">اضغط على البطاقة لقلبها — مراجعة مركّزة لأبرز مفاهيم وروّاد علم الاجتماع</p>
+          <h3 id="fcTitle" class="text-lg font-extrabold text-violet-300">بطاقات علماء الاجتماع 3D (68 عالماً)</h3>
+          <p class="text-[11px] opacity-75">من عصر الفلسفة إلى يومنا هذا (2027) — عالميون، جزائريون، مغاربة وعرب</p>
         </div>
         <button id="closeFlashcardsBtn" type="button" class="ghost-pro-close" aria-label="إغلاق">✕</button>
       </div>
 
-      <div class="flex items-center justify-between text-xs font-bold mt-3 opacity-85">
-        <span id="fcCategory" class="px-2.5 py-0.5 rounded-lg bg-violet-500/20 border border-violet-400/35 text-violet-200">روّاد علم الاجتماع</span>
-        <span id="fcCounter" dir="ltr">1 / 12</span>
+      <!-- Era Filter Pills -->
+      <div id="fcEraBar" class="flex flex-wrap gap-1.5 mt-3 text-[11px] font-bold">
+        <button type="button" data-era="all" class="fc-era-btn px-2.5 py-1 rounded-full bg-violet-600 text-white cursor-pointer">الكل</button>
+        <button type="button" data-era="فلسفة" class="fc-era-btn px-2.5 py-1 rounded-full bg-white/10 opacity-85 cursor-pointer">الفلسفة</button>
+        <button type="button" data-era="تأسيس" class="fc-era-btn px-2.5 py-1 rounded-full bg-white/10 opacity-85 cursor-pointer">التأسيس</button>
+        <button type="button" data-era="كلاسيكية" class="fc-era-btn px-2.5 py-1 rounded-full bg-white/10 opacity-85 cursor-pointer">الكلاسيكية</button>
+        <button type="button" data-era="بنيوية" class="fc-era-btn px-2.5 py-1 rounded-full bg-white/10 opacity-85 cursor-pointer">البنيوية والنقدية</button>
+        <button type="button" data-era="معاصرة" class="fc-era-btn px-2.5 py-1 rounded-full bg-white/10 opacity-85 cursor-pointer">المعاصرة 2027</button>
+        <button type="button" data-era="الجزائر" class="fc-era-btn px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 cursor-pointer">الجزائر</button>
+        <button type="button" data-era="المغرب" class="fc-era-btn px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/35 cursor-pointer">المغرب</button>
+        <button type="button" data-era="عربية" class="fc-era-btn px-2.5 py-1 rounded-full bg-white/10 opacity-85 cursor-pointer">عربية</button>
       </div>
 
-      <div id="fcScene" class="fc-scene" title="اضغط لقلب البطاقة">
+      <div class="flex items-center justify-between text-xs font-bold mt-3 opacity-90">
+        <span id="fcCategory" class="px-2.5 py-0.5 rounded-lg bg-violet-500/20 border border-violet-400/35 text-violet-200">التأسيس</span>
+        <span id="fcCounter" dir="ltr">1 / 68</span>
+      </div>
+
+      <div id="fcScene" class="fc-scene" style="height:265px;" title="اضغط لقلب البطاقة">
         <div id="fcCard" class="fc-card">
           <div class="fc-face">
-            <div class="text-[11px] opacity-70 mb-2">السؤال / المفهوم</div>
-            <div id="fcFront" class="text-xl font-black leading-snug">...</div>
-            <div class="text-[11px] mt-4 opacity-60">اضغط لإظهار التعريف ↻</div>
+            <div id="fcYears" class="text-[11px] opacity-70 mb-1" dir="ltr"></div>
+            <div id="fcFront" class="text-2xl font-black leading-snug">...</div>
+            <div id="fcTerms" class="text-xs mt-3 px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 leading-relaxed max-w-[95%]"></div>
+            <div class="text-[11px] mt-3 opacity-60">اضغط لإظهار الفكرة والكتاب ↻</div>
           </div>
-          <div class="fc-face fc-back">
-            <div class="text-[11px] text-[#E5C985] mb-2">التعريف / الإجابة</div>
-            <div id="fcBack" class="text-sm font-semibold leading-relaxed">...</div>
-            <div id="fcSource" class="text-[10px] mt-3 opacity-65"></div>
+          <div class="fc-face fc-back" style="overflow-y:auto; justify-content:center;">
+            <div class="text-[11px] text-[#E5C985] mb-1.5 font-bold">خلاصة النظرية والمصطلحات</div>
+            <div id="fcBack" class="text-xs sm:text-sm font-semibold leading-relaxed">...</div>
+            <div id="fcSource" class="text-[11px] mt-3 px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 font-bold"></div>
           </div>
         </div>
       </div>
 
       <div class="flex flex-wrap gap-2 justify-between items-center mt-2">
-        <button id="fcPrevBtn" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">→ السابقة</button>
+        <button id="fcPrevBtn" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">→ السابق</button>
         <button id="fcFlipBtn" type="button" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold cursor-pointer">قلب البطاقة</button>
         <button id="fcShuffleBtn" type="button" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/35 text-[#E5C985] text-xs font-bold cursor-pointer">خلط 🔀</button>
-        <button id="fcNextBtn" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">التالية ←</button>
+        <button id="fcNextBtn" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">التالي ←</button>
       </div>
     </div>
   </div>
 
-  <!-- 2. LMD Semester GPA Calculator Modal -->
+  <!-- 2. Simplified Dual-Tab LMD GPA Calculator (Official 2026/2027 Curriculum) -->
   <div id="gpaModal" class="ghost-pro-modal" role="dialog" aria-modal="true" aria-labelledby="gpaTitle">
-    <div class="ghost-pro-dialog" style="max-width:640px;">
+    <div class="ghost-pro-dialog" style="max-width:660px;">
       <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
         <div>
-          <h3 id="gpaTitle" class="text-lg font-extrabold text-teal-300">حاسبة المعدل السداسي LMD</h3>
-          <p class="text-[11px] opacity-75">نظام الجامعات الجزائرية — تُحفظ علاماتك تلقائياً على جهازك فقط</p>
+          <h3 id="gpaTitle" class="text-lg font-extrabold text-teal-300">حاسبة المعدل LMD — الرسمية</h3>
+          <p class="text-[11px] opacity-75">النظام المعتمد للموسم 2026 / 2027 — تُحفظ علاماتك على جهازك فقط</p>
         </div>
         <button id="closeGpaBtn" type="button" class="ghost-pro-close" aria-label="إغلاق">✕</button>
       </div>
 
-      <div class="mt-3 p-3 rounded-2xl bg-teal-500/10 border border-teal-400/30 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div class="text-[11px] opacity-80">المعدل السداسي الموزون</div>
-          <div class="flex items-baseline gap-2">
-            <span id="gpaTotalVal" class="text-2xl font-black text-teal-300" dir="ltr">0.00 / 20</span>
-            <span id="gpaStatusBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-white/10">أدخل العلامات</span>
+      <!-- Two Simple Tabs -->
+      <div class="grid grid-cols-2 gap-2 mt-3">
+        <button id="gpaTabSem" type="button" class="py-2 rounded-xl text-xs font-extrabold bg-teal-600 text-white cursor-pointer transition">1. معدل السداسي والمقاييس</button>
+        <button id="gpaTabYear" type="button" class="py-2 rounded-xl text-xs font-extrabold bg-white/10 opacity-80 cursor-pointer transition">2. المعدل العام السنوي</button>
+      </div>
+
+      <!-- TAB 1: Semester & Modules -->
+      <div id="gpaPanelSem" class="mt-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+          <select id="gpaPresetSelect" class="gpa-select font-bold">
+            <option value="l1s1">السنة 1 جذع مشترك - علوم اجتماعية (السداسي 1)</option>
+            <option value="l2s3">السنة 2 ليسانس - علم الاجتماع العام (السداسي 3)</option>
+            <option value="l3s5">السنة 3 ليسانس - علم الاجتماع العام (السداسي 5)</option>
+            <option value="custom">مخصص (أضف مقاييس سنة أخرى)</option>
+          </select>
+          <div class="flex items-center gap-1.5">
+            <button id="gpaRule4060" type="button" class="flex-1 py-1.5 px-2 rounded-xl text-[11px] font-extrabold bg-teal-600 text-white cursor-pointer">40/60 (معتمد 2026/2027)</button>
+            <button id="gpaRule5050" type="button" class="flex-1 py-1.5 px-2 rounded-xl text-[11px] font-extrabold bg-white/10 opacity-80 cursor-pointer">50/50</button>
           </div>
         </div>
-        <div class="text-xs opacity-80">مجموع المعاملات: <strong id="gpaCoefTotal" dir="ltr">0</strong></div>
+
+        <div class="p-3 rounded-2xl bg-teal-500/10 border border-teal-400/30 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] opacity-80">المعدل السداسي الموزون</div>
+            <div class="flex items-baseline gap-2">
+              <span id="gpaTotalVal" class="text-2xl font-black text-teal-300" dir="ltr">0.00 / 20</span>
+              <span id="gpaStatusBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-white/10">أدخل العلامات</span>
+            </div>
+          </div>
+          <div class="text-xs opacity-90 space-y-0.5 text-left" dir="ltr">
+            <div>Coef: <strong id="gpaCoefTotal">0</strong></div>
+            <div>Credits: <strong id="gpaCreditsTotal">0 / 30</strong></div>
+          </div>
+        </div>
+
+        <div id="gpaRows" class="mt-3 space-y-2"></div>
+
+        <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-white/10">
+          <button id="gpaAddBtn" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-extrabold cursor-pointer">+ إضافة مقياس</button>
+          <button id="gpaResetBtn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">مسح العلامات</button>
+        </div>
       </div>
 
-      <div class="hidden sm:grid text-[10px] font-bold opacity-65 mt-3 mb-1 px-1" style="grid-template-columns:1.5fr 0.7fr 0.7fr 0.6fr 0.8fr auto;gap:6px;">
-        <span>المقياس</span><span>TD</span><span>امتحان</span><span>معامل</span><span>النظام</span><span></span>
-      </div>
-      <div id="gpaRows" class="mt-2"></div>
+      <!-- TAB 2: Annual GPA -->
+      <div id="gpaPanelYear" class="mt-3 hidden">
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">معدل السداسي الأول (S1 / S3 / S5)</label>
+            <div class="flex gap-2">
+              <input id="gpaS1Input" type="number" min="0" max="20" step="0.01" class="gpa-input flex-1 text-sm font-bold" placeholder="مثال: 12.45" />
+              <button id="gpaPullS1Btn" type="button" class="px-3 py-2 rounded-xl bg-teal-600/80 hover:bg-teal-500 text-white text-[11px] font-bold cursor-pointer whitespace-nowrap">جلب المحسوب</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">معدل السداسي الثاني (S2 / S4 / S6)</label>
+            <div class="flex gap-2">
+              <input id="gpaS2Input" type="number" min="0" max="20" step="0.01" class="gpa-input flex-1 text-sm font-bold" placeholder="مثال: 13.10" />
+              <button id="gpaPullS2Btn" type="button" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-[11px] font-bold cursor-pointer whitespace-nowrap">جلب المحسوب</button>
+            </div>
+          </div>
+        </div>
 
-      <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-white/10">
-        <button id="gpaAddBtn" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-extrabold cursor-pointer">+ إضافة مقياس</button>
-        <button id="gpaResetBtn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">إعادة الضبط</button>
+        <div class="mt-3 p-4 rounded-2xl bg-teal-500/10 border border-teal-400/35 text-center">
+          <div class="text-xs opacity-80 mb-1">المعدل العام السنوي</div>
+          <div id="gpaAnnualVal" class="text-3xl font-black text-teal-300" dir="ltr">0.00 / 20</div>
+          <div class="mt-2">
+            <span id="gpaAnnualBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-white/10">أدخل معدلي السداسيين</span>
+          </div>
+          <p class="text-[11px] opacity-70 mt-3 leading-relaxed">
+            تُحسب النتيجة بالصيغة الرسمية: <strong>(معدل السداسي 1 + معدل السداسي 2) ÷ 2</strong>. النجاح بالرصيد التام عند تحقيق معدل 10/20 أو أكثر.
+          </p>
+        </div>
       </div>
     </div>
   </div>
@@ -7205,7 +7272,7 @@
     'use strict';
 
     // =========================================================
-    // A. VISITED / CACHED PDF BADGE + ONE-TAP CITATION COPIER
+    // A. VISITED PDF BADGE + ALGERIAN LMD CITATION COPIER
     // =========================================================
     const VISITED_KEY = 'ghost_recent_pdfs';
     function getVisitedSet() {
@@ -7219,13 +7286,10 @@
       try {
         const set = getVisitedSet();
         set.add(url);
-        const list = Array.from(set).slice(-120);
-        localStorage.setItem(VISITED_KEY, JSON.stringify(list));
+        localStorage.setItem(VISITED_KEY, JSON.stringify(Array.from(set).slice(-120)));
       } catch (_) {}
     }
-    window.__ghostIsVisited = function (url) {
-      return getVisitedSet().has(url);
-    };
+    window.__ghostIsVisited = function (url) { return getVisitedSet().has(url); };
 
     document.addEventListener('click', function (e) {
       const openBtn = e.target.closest('.open-btn');
@@ -7256,7 +7320,7 @@
           study: 'رزمانة سير الدراسة'
         };
         const docLabel = docTypes[mode] || 'وثيقة بيداغوجية';
-        const author = prof ? prof : 'قسم علم الاجتماع';
+        const author = prof || 'قسم علم الاجتماع';
         const parts = [
           author,
           '«' + title + '»',
@@ -7268,20 +7332,20 @@
         ].filter(Boolean);
         const citation = parts.join('، ');
         if (typeof window.copyText === 'function') {
-          window.copyText(citation, 'تم نسخ التهميش الأكاديمي ✓');
+          window.copyText(citation, 'تم نسخ التهميش الأكاديمي (LMD) ✓');
         } else {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(citation).catch(function () {});
           }
           if (typeof window.showToast === 'function') {
-            window.showToast('تم نسخ التهميش الأكاديمي ✓');
+            window.showToast('تم نسخ التهميش الأكاديمي (LMD) ✓');
           }
         }
       }
     });
 
     // =========================================================
-    // B. 60FPS VIDEO & GPU EFFICIENCY ENGINE (No Extraction!)
+    // B. 60FPS VIDEO & GPU EFFICIENCY ENGINE (8 MP4s Untouched!)
     // =========================================================
     const MODAL_IDS = ['pdfModal', 'imgViewerModal', 'portalOverlay', 'ghostUpdateModal', 'flashcardsModal', 'gpaModal'];
     function isAnyOverlayOpen() {
@@ -7301,61 +7365,655 @@
     function syncVideoPowerState() {
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const shouldPause = reduced || isAnyOverlayOpen();
-      const videos = document.querySelectorAll('.seasons-slot-video');
-      videos.forEach(function (v) {
+      document.querySelectorAll('.seasons-slot-video').forEach(function (v) {
         try { v.disableRemotePlayback = true; } catch (_) {}
         const slot = v.closest('.seasons-slot');
         const active = slot && slot.classList.contains('is-active');
         if (shouldPause || !active) {
-          if (!v.paused) {
-            try { v.pause(); } catch (_) {}
-          }
-        } else {
-          if (v.paused) {
-            const p = v.play();
-            if (p && typeof p.catch === 'function') p.catch(function () {});
-          }
+          if (!v.paused) { try { v.pause(); } catch (_) {} }
+        } else if (v.paused) {
+          const p = v.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
         }
       });
     }
-
     document.addEventListener('visibilitychange', syncVideoPowerState);
     const powerTimer = setInterval(syncVideoPowerState, 900);
     window.addEventListener('beforeunload', function () { clearInterval(powerTimer); });
 
-    // Helper to close drawer when opening a tool modal
     function closeDrawerIfOpen() {
       const btn = document.getElementById('closeDrawerBtn');
       const drawer = document.getElementById('navDrawer');
-      if (drawer && !drawer.classList.contains('drawer-closed') && btn) {
-        btn.click();
-      }
+      if (drawer && !drawer.classList.contains('drawer-closed') && btn) btn.click();
     }
 
     // =========================================================
-    // C. 3D FLASHCARDS (cards.json optional override + 12 starter cards)
+    // C. 29 SOCIOLOGY SCHOLARS 3D FLASHCARDS (Ibn Khaldun -> Today)
     // =========================================================
     const DEFAULT_CARDS = [
-      { category: 'روّاد علم الاجتماع', front: 'ابن خلدون (1332 – 1406)', back: 'مؤسس علم العمران البشري، صاحب كتاب المقدمة. ركّز على مفهوم العصبية، والتمييز بين البداوة والحضارة، وتطور الدول عبر الأجيال.', source: 'المقدمة' },
-      { category: 'روّاد علم الاجتماع', front: 'إميل دوركايم (1858 – 1917)', back: 'دعا لدراسة الظواهر الاجتماعية كأشياء. ميّز بين التضامن الآلي والتضامن العضوي، وأسّس لدراسة الانتحار كظاهرة اجتماعية.', source: 'قواعد المنهج' },
-      { category: 'روّاد علم الاجتماع', front: 'ماكس فيبر (1864 – 1920)', back: 'رائد السوسيولوجيا التفهّمية. صاغ مفهوم النموذج المثالي (Ideal Type) وصنّف أنماط السلطة إلى: تقليدية، كاريزمية، وعقلانية قانونية.', source: 'الاقتصاد والمجتمع' },
-      { category: 'روّاد علم الاجتماع', front: 'كارل ماركس (1818 – 1883)', back: 'طوّر المادية التاريخية ونظرية الصراع الطبقي بين البرجوازية والبروليتاريا، ورأى في البنية الاقتصادية محرّكاً للتغير الاجتماعي.', source: 'رأس المال' },
-      { category: 'روّاد علم الاجتماع', front: 'أوغست كونت (1798 – 1857)', back: 'صاغ مصطلح "السوسيولوجيا" ووضع قانون الحالات الثلاث للفكر البشري: اللاهوتية، الميتافيزيقية، والوضعية.', source: 'دروس في الفلسفة الوضعية' },
-      { category: 'روّاد علم الاجتماع', front: 'بيير بورديو (1930 – 2002)', back: 'قدّم مفاهيم الهابيتوس (Habitus)، الحقل الاجتماعي، وأشكال رأس المال: الاقتصادي، الثقافي، الاجتماعي، والرمزي.', source: 'التمييز' },
-      { category: 'روّاد علم الاجتماع', front: 'إرفينغ غوفمان (1922 – 1982)', back: 'طوّر المنظور الدراماتورجي للحياة اليومية: يمثّل الأفراد أدوارهم في "الخشبة الأمامية" ويستريحون في "الكواليس".', source: 'تقديم الذات في الحياة اليومية' },
-      { category: 'روّاد علم الاجتماع', front: 'روبرت ميرتون (1910 – 2003)', back: 'ميّز بين الوظائف الظاهرة والوظائف الكامنة، ووضع نظرية الأنوميا ونظريات المدى المتوسط في علم الاجتماع.', source: 'النظرية الاجتماعية والبنية الاجتماعية' },
-      { category: 'مفاهيم أساسية', front: 'الفعل الاجتماعي', back: 'سلوك إنساني يحمل معنى ذاتياً لدى الفاعل ويأخذ سلوك الآخرين في الحسبان عند توجيه مساره.', source: 'ماكس فيبر' },
-      { category: 'مفاهيم أساسية', front: 'التنشئة الاجتماعية', back: 'العملية المستمرة التي يكتسب فيها الفرد القيم والمعايير واللغة والأدوار الاجتماعية ليصبح عضواً فاعلاً في مجتمعه.', source: 'سوسيولوجيا التربية' },
-      { category: 'مفاهيم أساسية', front: 'الحراك الاجتماعي', back: 'انتقال الأفراد أو الجماعات بين الطبقات والمراكز الاجتماعية، ويكون أفقياً أو عمودياً (صاعداً أو هابطاً).', source: 'التراتبية الاجتماعية' },
-      { category: 'مفاهيم أساسية', front: 'العصبية', back: 'الرابطة التضامنية القائمة على النسب أو الحلف أو الولاء المشترك، وتشكّل عند ابن خلدون أساس قوة الجماعة وتماسكها.', source: 'ابن خلدون' }
-    ];
+  {
+    "era": "فلسفة",
+    "category": "عصر الفلسفة",
+    "years": "427 – 347 ق.م",
+    "front": "أفلاطون",
+    "terms": "الجمهورية • المدينة الفاضلة • تقسيم الطبقات",
+    "back": "قدّم أول تصور فلسفي للمجتمع المثالي القائم على تقسيم العمل بين ثلاث طبقات: الحكّام (الفلاسفة)، الحراس، والمنتجون، وربط استقرار الدولة بالعدالة.",
+    "source": "الجمهورية"
+  },
+  {
+    "era": "فلسفة",
+    "category": "عصر الفلسفة",
+    "years": "384 – 322 ق.م",
+    "front": "أرسطو",
+    "terms": "الإنسان مدني بالطبع • الأسرة • المدينة (البوليس)",
+    "back": "أرسى فكرة أن الإنسان كائن اجتماعي بطبعه لا يكتمل إلا داخل الجماعة، وحلّل نشأة الدولة تدرجياً من الأسرة ثم القرية فالدولة.",
+    "source": "السياسة"
+  },
+  {
+    "era": "فلسفة",
+    "category": "عصر الفلسفة",
+    "years": "872 – 950",
+    "front": "أبو نصر الفارابي",
+    "terms": "المدينة الفاضلة • الاجتماع الإنساني • التعاون",
+    "back": "رأى أن الفرد عاجز وحده عن تحقيق حاجاته والكمال الإنساني، فينشأ الاجتماع البشري ضرورة للتعاون وتكامل الأدوار داخل المدينة.",
+    "source": "آراء أهل المدينة الفاضلة"
+  },
+  {
+    "era": "فلسفة",
+    "category": "عصر الفلسفة",
+    "years": "1588 – 1679",
+    "front": "توماس هوبز",
+    "terms": "حالة الطبيعة • العقد الاجتماعي • حرب الكل ضد الكل",
+    "back": "تصوّر حالة الطبيعة كفوضى وصراع مستمر، فاقترح العقد الاجتماعي كاتفاق يتنازل فيه الأفراد عن جزء من حريتهم لسلطة قوية تضمن الأمن.",
+    "source": "لوياثان"
+  },
+  {
+    "era": "فلسفة",
+    "category": "عصر الفلسفة",
+    "years": "1632 – 1704",
+    "front": "جون لوك",
+    "terms": "الحقوق الطبيعية • العقد الاجتماعي • التسامح",
+    "back": "دافع عن الحقوق الفطرية (الحياة، الحرية، الملكية)، ورأى أن شرعية السلطة تقوم على رضا المحكومين وحماية حقوقهم الأساسية.",
+    "source": "رسالتان في الحكم المدني"
+  },
+  {
+    "era": "فلسفة",
+    "category": "عصر الفلسفة",
+    "years": "1689 – 1755",
+    "front": "مونتسكيو",
+    "terms": "روح القوانين • فصل السلطات • المناخ والبيئة",
+    "back": "مهد للسوسيولوجيا القانونية بدراسته لعلاقة القوانين بالبيئة الجغرافية والثقافة والدين وأشكال الحكم، وصاغ مبدأ فصل السلطات الثلاث.",
+    "source": "روح القوانين"
+  },
+  {
+    "era": "فلسفة",
+    "category": "عصر الفلسفة",
+    "years": "1712 – 1778",
+    "front": "جان جاك روسو",
+    "terms": "الإرادة العامة • العقد الاجتماعي • التفاوت الاجتماعي",
+    "back": "فسّر أصل عدم المساواة بظهور الملكية الخاصة، ودعا لعقد اجتماعي يقوم على سيادة الشعب والإرادة العامة المحققة للحرية الجماعية.",
+    "source": "العقد الاجتماعي"
+  },
+  {
+    "era": "فلسفة",
+    "category": "عصر الفلسفة",
+    "years": "1724 – 1804",
+    "front": "إيمانويل كانط",
+    "terms": "الواجب الأخلاقي • التنوير • العقل العملي",
+    "back": "ركّز على استقلال الفرد العاقل وخضوعه للقانون الأخلاقي الكوني، ومهّد لمفهوم الكرامة الإنسانية وحقوق المواطنة الحديثة.",
+    "source": "ما هو التنوير؟"
+  },
+  {
+    "era": "فلسفة",
+    "category": "عصر الفلسفة",
+    "years": "1770 – 1831",
+    "front": "جورج فيلهلم فريدريك هيغل",
+    "terms": "الجدل (الديالكتيك) • المجتمع المدني • روح العصر",
+    "back": "قدّم الفهم الجدلي لتطور التاريخ (أطروحة، نقيض، تركيب)، وميّز بوضوح بين الأسرة والمجتمع المدني والدولة كحلقات للوعي الاجتماعي.",
+    "source": "أصول فلسفة الحق"
+  },
+  {
+    "era": "تأسيس",
+    "category": "التأسيس",
+    "years": "1332 – 1406",
+    "front": "ابن خلدون",
+    "terms": "علم العمران البشري • العصبية • البداوة والحضارة",
+    "back": "المؤسس الفعلي لعلم الاجتماع قبل أوروبا بأربعة قرون. حلّل قيام الدول وسقوطها عبر العصبية، وقوانين التطور التاريخي بين العمران البدوي والحضري.",
+    "source": "المقدمة (1377)"
+  },
+  {
+    "era": "تأسيس",
+    "category": "التأسيس",
+    "years": "1760 – 1825",
+    "front": "هنري دي سان سيمون",
+    "terms": "الفسيولوجيا الاجتماعية • المجتمع الصناعي • النخبة العلمية",
+    "back": "مهّد لنشوء السوسيولوجيا الفرنسية بدعوته لإعادة تنظيم المجتمع الصناعي على أسس علمية وتجريبية لا دينية أو إقطاعية.",
+    "source": "النظام الصناعي"
+  },
+  {
+    "era": "تأسيس",
+    "category": "التأسيس",
+    "years": "1798 – 1857",
+    "front": "أوغست كونت",
+    "terms": "السوسيولوجيا • الوضعية • قانون الحالات الثلاث",
+    "back": "صاغ مصطلح «علم الاجتماع» ودعا لدراسة المجتمع بأسلوب علمي وضعي. قسّم تطور الفكر البشري إلى 3 حالات: اللاهوتية، الميتافيزيقية، والوضعية.",
+    "source": "دروس في الفلسفة الوضعية"
+  },
+  {
+    "era": "تأسيس",
+    "category": "التأسيس",
+    "years": "1802 – 1876",
+    "front": "هارييت مارتينو",
+    "terms": "الملاحظة الميدانية • الأخلاق والعادات • حقوق المرأة",
+    "back": "من أوائل رائدات علم الاجتماع؛ ترجمت أعمال كونت ووضعت من أوائل القواعد المنهجية للملاحظة الاجتماعية ودراسة الفجوة بين القيم والممارسة.",
+    "source": "كيف نلاحظ الأخلاق والعادات"
+  },
+  {
+    "era": "تأسيس",
+    "category": "التأسيس",
+    "years": "1820 – 1903",
+    "front": "هربرت سبنسر",
+    "terms": "العضوية الاجتماعية • التطور الاجتماعي • التمايز الوظيفي",
+    "back": "شبّه المجتمع بالكائن الحي العضوي الذي ينمو ويزداد تعقيداً عبر التمايز والتكامل الوظيفي، وأدخل المنظور التطوري إلى علم الاجتماع.",
+    "source": "مبادئ علم الاجتماع"
+  },
+  {
+    "era": "كلاسيكية",
+    "category": "الكلاسيكية",
+    "years": "1818 – 1883",
+    "front": "كارل ماركس",
+    "terms": "المادية التاريخية • الصراع الطبقي • فائض القيمة",
+    "back": "رأى أن البنية الاقتصادية وعلاقات الإنتاج تشكّل الأساس المادي للمجتمع، وأن التاريخ يتحرك عبر الصراع الطبقي بين البرجوازية والبروليتاريا.",
+    "source": "رأس المال"
+  },
+  {
+    "era": "كلاسيكية",
+    "category": "الكلاسيكية",
+    "years": "1848 – 1923",
+    "front": "فيلفريدو باريتو",
+    "terms": "دورة النخب • الفعل المنطقي وغير المنطقي • البقايا والمشتقات",
+    "back": "ميّز بين الأفعال العقلانية وغير العقلانية، وطوّر نظرية «دورة النخب» التي تفسّر انتقال السلطة بين نخبة حاكمة وأخرى صاعدة.",
+    "source": "رسالة في علم الاجتماع العام"
+  },
+  {
+    "era": "كلاسيكية",
+    "category": "الكلاسيكية",
+    "years": "1855 – 1936",
+    "front": "فرديناند تونيز",
+    "terms": "المجتمع المحلي (Gemeinschaft) • المجتمع التعاقدي (Gesellschaft)",
+    "back": "ميّز بين الروابط التقليدية العاطفية القائمة على القرابة والجيرة، والروابط الحديثة التعاقدية القائمة على المصلحة في المدن الصناعية.",
+    "source": "المجتمع المحلي والمجتمع"
+  },
+  {
+    "era": "كلاسيكية",
+    "category": "الكلاسيكية",
+    "years": "1858 – 1917",
+    "front": "إميل دوركايم",
+    "terms": "الظاهرة الاجتماعية • التضامن الآلي والعضوي • الأنوميا",
+    "back": "أسّس المنهج السوسيولوجي الحديث بدراسة الظواهر الاجتماعية كأشياء خارجية وقهرية. فسّر الانتحار اجتماعياً وميّز بين التضامن الآلي والعضوي.",
+    "source": "قواعد المنهج في علم الاجتماع"
+  },
+  {
+    "era": "كلاسيكية",
+    "category": "الكلاسيكية",
+    "years": "1858 – 1918",
+    "front": "جورج زيمل",
+    "terms": "السوسيولوجيا الشكلية • الغريب • الحياة الحضرية",
+    "back": "ركّز على أشكال التفاعل الاجتماعي لا مضمونه فقط. حلّل نفسية ساكن المدينة الكبرى وتأثير النقود على العلاقات ومفهوم «الغريب».",
+    "source": "فلسفة النقود"
+  },
+  {
+    "era": "كلاسيكية",
+    "category": "الكلاسيكية",
+    "years": "1864 – 1920",
+    "front": "ماكس فيبر",
+    "terms": "الفعل الاجتماعي • النموذج المثالي • أنماط السلطة",
+    "back": "رائد السوسيولوجيا التفهّمية. صنّف السلطة إلى تقليدية وكاريزمية وعقلانية-قانونية، وربط نشأة الرأسمالية بالأخلاق البروتستانتية.",
+    "source": "الاقتصاد والمجتمع"
+  },
+  {
+    "era": "كلاسيكية",
+    "category": "الكلاسيكية",
+    "years": "1863 – 1931",
+    "front": "جورج هربرت ميد",
+    "terms": "التفاعلية الرمزية • الذات (I & Me) • الآخر المعمَّم",
+    "back": "فسّر نشأة الوعي والذات عبر اللغة والتفاعل اليومي وتبادل الأدوار الاجتماعية، واضعاً الأساس الفلسفي للتفاعلية الرمزية.",
+    "source": "العقل والذات والمجتمع"
+  },
+  {
+    "era": "كلاسيكية",
+    "category": "الكلاسيكية",
+    "years": "1868 – 1963",
+    "front": "ويليام دو بوا (W.E.B. Du Bois)",
+    "terms": "الوعي المزدوج • خط اللون • سوسيولوجيا العرق",
+    "back": "من روّاد البحث الميداني الحضري؛ درس التمييز العنصري وعدم المساواة، وصاغ مفهوم «الوعي المزدوج» لدى الأقليات المهمشة.",
+    "source": "أرواح السود"
+  },
+  {
+    "era": "كلاسيكية",
+    "category": "الكلاسيكية",
+    "years": "1893 – 1947",
+    "front": "كارل مانهايم",
+    "terms": "سوسيولوجيا المعرفة • الأيديولوجيا واليوتوبيا • الأجيال",
+    "back": "ربط أنماط الفكر والمعرفة بالواقع الاجتماعي والتاريخي للفاعل، وميّز بين الأيديولوجيا الحافظة للوضع القائم واليوتوبيا الساعية لتغييره.",
+    "source": "الأيديولوجيا واليوتوبيا"
+  },
+  {
+    "era": "كلاسيكية",
+    "category": "الكلاسيكية",
+    "years": "1899 – 1959",
+    "front": "ألفريد شوتز",
+    "terms": "الفينومينولوجيا الاجتماعية • عالم الحياة اليومية",
+    "back": "طبّق الفينومينولوجيا لدراسة كيف يبني الناس المعنى المشترك في حياتهم اليومية عبر المخزون المعرفي والوصفات الاجتماعية البديهية.",
+    "source": "البنية المعنوية للعالم الاجتماعي"
+  },
+  {
+    "era": "بنيوية",
+    "category": "البنيوية والنقدية",
+    "years": "1895 – 1973",
+    "front": "ماكس هوركهايمر",
+    "terms": "النظرية النقدية • العقل الأداتي • مدرسة فرانكفورت",
+    "back": "مؤسس مدرسة فرانكفورت؛ ميّز بين النظرية التقليدية والنظرية النقدية الهادفة لتحرير الإنسان من الهيمنة الاقتصادية والتقنية.",
+    "source": "جدل التنوير (مع أدورنو)"
+  },
+  {
+    "era": "بنيوية",
+    "category": "البنيوية والنقدية",
+    "years": "1898 – 1979",
+    "front": "هربرت ماركوز",
+    "terms": "الإنسان ذو البعد الواحد • الحاجات الزائفة",
+    "back": "انتقد المجتمع الصناعي المتقدم الذي يُخضع الوعي عبر الاستهلاك والحاجات المصطنعة فيُضعف القدرة على النقد والتغيير.",
+    "source": "الإنسان ذو البعد الواحد"
+  },
+  {
+    "era": "بنيوية",
+    "category": "البنيوية والنقدية",
+    "years": "1902 – 1979",
+    "front": "تالكوت بارسونز",
+    "terms": "البنيوية الوظيفية • النسق الاجتماعي • AGIL",
+    "back": "نظر إلى المجتمع كنسق متكامل يسعى للتوازن عبر 4 وظائف: التكيف، تحقيق الهدف، التكامل، وحفظ النمط (AGIL).",
+    "source": "النسق الاجتماعي"
+  },
+  {
+    "era": "بنيوية",
+    "category": "البنيوية والنقدية",
+    "years": "1903 – 1969",
+    "front": "تيودور أدورنو",
+    "terms": "صناعة الثقافة • الشخصية السلطوية • النقد الثقافي",
+    "back": "نقد الثقافة الجماهيرية التي تحوّل الفن والفكر إلى سلعة استهلاكية وتُنتج وعياً سلبياً قابلاً للانقياد والسلطوية.",
+    "source": "جدل التنوير"
+  },
+  {
+    "era": "بنيوية",
+    "category": "البنيوية والنقدية",
+    "years": "1908 – 2009",
+    "front": "كلود ليفي شتراوس",
+    "terms": "الأنثروبولوجيا البنيوية • الثنائيات المتقابلة • الأسطورة",
+    "back": "بحث عن البنى العقلية العميقة المشتركة وراء تنوع الثقافات البشرية وأنساق القرابة والأساطير في جميع المجتمعات.",
+    "source": "الأنثروبولوجيا البنيوية"
+  },
+  {
+    "era": "بنيوية",
+    "category": "البنيوية والنقدية",
+    "years": "1910 – 2003",
+    "front": "روبرت ك. ميرتون",
+    "terms": "الوظيفة الظاهرة والكامنة • نظريات المدى المتوسط • الأنوميا",
+    "back": "طوّر الوظيفية وميّز بين الوظائف المقصودة (الظاهرة) وغير المقصودة (الكامنة)، ووضع نموذج الضغوط والأنوميا في تفسير الانحراف.",
+    "source": "النظرية الاجتماعية والبنية الاجتماعية"
+  },
+  {
+    "era": "بنيوية",
+    "category": "البنيوية والنقدية",
+    "years": "1916 – 1962",
+    "front": "تشارلز رايت ميلز",
+    "terms": "الخيال السوسيولوجي • نخبة السلطة",
+    "back": "عرّف الخيال السوسيولوجي بالربط بين المشكلات الشخصية الفردية والقضايا البنيوية التاريخية العامة، ونقد نخبة السياسة والاقتصاد والعسكر.",
+    "source": "الخيال السوسيولوجي"
+  },
+  {
+    "era": "بنيوية",
+    "category": "البنيوية والنقدية",
+    "years": "1928 – 2020",
+    "front": "هوارد بيكر",
+    "terms": "نظرية الوسم (Labeling) • المنحرفون • السوسيولوجيا التفاعلية",
+    "back": "أوضح أن الانحراف لا يكمن في الفعل ذاته فقط بل في «الوصم» الذي تفرضه الجماعة والمؤسسات على الفاعل الاجتماعي.",
+    "source": "الغرباء (Outsiders)"
+  },
+  {
+    "era": "بنيوية",
+    "category": "البنيوية والنقدية",
+    "years": "1929 – 2009",
+    "front": "رالف دارندورف",
+    "terms": "نظرية الصراع • السلطة والمراكز • الطبقات ما بعد الصناعية",
+    "back": "أعاد صياغة نظرية الصراع انطلاقاً من تفاوت توزيع السلطة داخل المؤسسات والجمعيات الحديثة، وليس الملكية فقط.",
+    "source": "الطبقة والصراع الطبقي"
+  },
+  {
+    "era": "معاصرة",
+    "category": "المعاصرة حتى 2027",
+    "years": "1917 – 2011",
+    "front": "هارولد غارفينكل",
+    "terms": "الإثنوميثودولوجيا • تجارب الاختراق",
+    "back": "درس الطرائق العملية اليومية التي يستخدمها الناس العاديون لفهم الواقع وتأسيس النظام الاجتماعي تلقائياً من الأسفل.",
+    "source": "دراسات في الإثنوميثودولوجيا"
+  },
+  {
+    "era": "معاصرة",
+    "category": "المعاصرة حتى 2027",
+    "years": "1922 – 1982",
+    "front": "إرفينغ غوفمان",
+    "terms": "الدراماتورجيا • الخشبة الأمامية والكواليس • الوصمة",
+    "back": "شبّه الحياة اليومية بالمسرح حيث يدير الأفراد انطباعاتهم في «الخشبة الأمامية» ويستريحون من أدوارهم في «الكواليس».",
+    "source": "تقديم الذات في الحياة اليومية"
+  },
+  {
+    "era": "معاصرة",
+    "category": "المعاصرة حتى 2027",
+    "years": "1925 – 2017",
+    "front": "زيغمونت باومان",
+    "terms": "الحداثة السائلة • الحب السائل • الاستهلاك",
+    "back": "وصف المجتمع المعاصر بالسيولة وعدم الثبات في الهويات والعمل والعلاقات، حيث تتحول الروابط المستقرة إلى التزامات مؤقتة.",
+    "source": "الحداثة السائلة"
+  },
+  {
+    "era": "معاصرة",
+    "category": "المعاصرة حتى 2027",
+    "years": "1925 – 2023",
+    "front": "ألان تورين",
+    "terms": "سوسيولوجيا الفعل • الحركات الاجتماعية الجديدة",
+    "back": "ركّز على قدرة المجتمع على إنتاج ذاته عبر الصراع الثقافي والحركات الاجتماعية الجديدة (البيئة، الحقوق، الهوية).",
+    "source": "عودة الفاعل"
+  },
+  {
+    "era": "معاصرة",
+    "category": "المعاصرة حتى 2027",
+    "years": "1926 – 1984",
+    "front": "ميشيل فوكو",
+    "terms": "الخطاب • السلطة-المعرفة • البانوبتيكون • السلطة الحيوية",
+    "back": "حلّل آليات السلطة داخل المؤسسات الحديثة (السجن، المستشفى، المدرسة) عبر الخطاب والانضباط ومراقبة الأجساد.",
+    "source": "المراقبة والمعاقبة"
+  },
+  {
+    "era": "معاصرة",
+    "category": "المعاصرة حتى 2027",
+    "years": "1927 – 1998",
+    "front": "نيكولاس لوهمان",
+    "terms": "نظرية الأنساق • الإنتاج الذاتي (Autopoiesis)",
+    "back": "رأى المجتمع أنساقاً تواصلية مستقلة (قانون، اقتصاد، سياسة، علم) تعمل وفق شفراتها الخاصة لتخفيف تعقيد العالم.",
+    "source": "الأنظمة الاجتماعية"
+  },
+  {
+    "era": "معاصرة",
+    "category": "المعاصرة حتى 2027",
+    "years": "1929 – اليوم",
+    "front": "يورغن هابرماس",
+    "terms": "الفضاء العمومي • الفعل التواصلي • العقلانية التواصلية",
+    "back": "أكد أن الديمقراطية الحقيقية تقوم على الحوار العقلاني الحر داخل الفضاء العمومي بعيداً عن هيمنة المال والسلطة.",
+    "source": "نظرية الفعل التواصلي"
+  },
+  {
+    "era": "معاصرة",
+    "category": "المعاصرة حتى 2027",
+    "years": "1930 – 2002",
+    "front": "بيير بورديو",
+    "terms": "الهابيتوس • الحقل • رأس المال الثقافي والرمزي • العنف الرمزي",
+    "back": "تجاوز الثنائية بين الفاعل والبنية عبر الهابيتوس والحقل، وكشف كيف تعيد المدرسة والثقافة إنتاج التفاوت الاجتماعي بهدوء.",
+    "source": "التمييز"
+  },
+  {
+    "era": "معاصرة",
+    "category": "المعاصرة حتى 2027",
+    "years": "1930 – 2019",
+    "front": "إيمانويل والرشتاين",
+    "terms": "نظرية النسق العالمي • المركز والأطراف وشبه الأطراف",
+    "back": "حلّل الرأسمالية كنظام عالمي واحد يوزع الثروة والعمل بين دول المركز المهيمنة ودول الأطراف التابعة ودول شبه الأطراف.",
+    "source": "النظام العالمي الحديث"
+  },
+  {
+    "era": "معاصرة",
+    "category": "المعاصرة حتى 2027",
+    "years": "1938 – اليوم",
+    "front": "أنتوني جيدنز",
+    "terms": "نظرية التشكيل البنيوي • الحداثة المتأخرة",
+    "back": "وحّد بين البنية والفعل مؤكداً أن الأفراد يعيدون إنتاج البنية الاجتماعية أثناء ممارساتهم اليومية، وحلّل مخاطر العولمة.",
+    "source": "دستور المجتمع"
+  },
+  {
+    "era": "معاصرة",
+    "category": "المعاصرة حتى 2027",
+    "years": "1942 – اليوم",
+    "front": "مانويل كاستيلز",
+    "terms": "مجتمع الشبكات • عصر المعلومات • الهوية الرقمية",
+    "back": "حلّل كيف أعادت الإنترنت والتقنيات الرقمية تشكيل الاقتصاد والعمل والحركات الاجتماعية والسلطة في عصر الشبكات.",
+    "source": "صعود مجتمع الشبكات"
+  },
+  {
+    "era": "معاصرة",
+    "category": "المعاصرة حتى 2027",
+    "years": "1944 – 2015",
+    "front": "أولريش بيك",
+    "terms": "مجتمع المخاطر • الحداثة الانعكاسية",
+    "back": "أكد أن المجتمعات الحديثة تواجه مخاطر غير مرئية عابرة للحدود (بيئية، تقنية، صحية) تفرض إعادة التفكير في مفهوم التقدم.",
+    "source": "مجتمع المخاطر"
+  },
+  {
+    "era": "معاصرة",
+    "category": "المعاصرة حتى 2027",
+    "years": "1947 – 2022",
+    "front": "برونو لاتور",
+    "terms": "نظرية الفاعل-الشبكة (ANT) • السوسيولوجيا التشاركية",
+    "back": "تجاوز الفصل بين البشر وغير البشر، مقترحاً دراسة الشبكات التي تضم الإنسان والتقنية والأشياء في إنتاج الواقع الاجتماعي.",
+    "source": "إعادة تجميع الاجتماعي"
+  },
+  {
+    "era": "معاصرة",
+    "category": "المعاصرة حتى 2027",
+    "years": "1949 – اليوم",
+    "front": "أكسل هونيث",
+    "terms": "نظرية الاعتراف • الاحتقار الاجتماعي",
+    "back": "أحد أعلام الجيل الثالث لمدرسة فرانكفورت؛ اعتبر الصراع من أجل «الاعتراف» المتبادل محرّكاً أساسياً للعدالة الاجتماعية.",
+    "source": "الصراع من أجل الاعتراف"
+  },
+  {
+    "era": "معاصرة",
+    "category": "المعاصرة حتى 2027",
+    "years": "1951 – اليوم",
+    "front": "شوشانا زوبوف",
+    "terms": "رأسمالية المراقبة • البيانات السلوكية",
+    "back": "حلّلت كيف تحوّل شركات التكنولوجيا الكبرى سلوك المستخدمين الرقمي إلى بيانات وتوقعات ربحية تؤثر في حرية الاختيار.",
+    "source": "عصر رأسمالية المراقبة"
+  },
+  {
+    "era": "معاصرة",
+    "category": "المعاصرة حتى 2027",
+    "years": "1959 – اليوم",
+    "front": "بيونغ شول هان",
+    "terms": "مجتمع الإرهاق • الشفافية • استغلال الذات",
+    "back": "نقد المجتمع الرقمي المعاصر القائم على الأداء المفرط والشفافية القسرية التي تولّد الإرهاق النفسي والعزلة الرقمية.",
+    "source": "مجتمع الإرهاق"
+  },
+  {
+    "era": "الجزائر",
+    "category": "علماء الجزائر",
+    "years": "1905 – 1973",
+    "front": "مالك بن نبي",
+    "terms": "القابلية للاستعمار • شروط النهضة • عالم الأفكار والأشياء",
+    "back": "مفكر جزائري بارز حلّل أزمة الحضارة، مؤكداً أن الاستعمار ينجح حين تتوافر القابلية للاستعمار، وأن النهضة تقوم على توازن الإنسان والتراب والوقت.",
+    "source": "شروط النهضة"
+  },
+  {
+    "era": "الجزائر",
+    "category": "علماء الجزائر",
+    "years": "1923 – 2012",
+    "front": "محند الشريف ساحلي",
+    "terms": "تحرير التاريخ • نقد الاستشراق",
+    "back": "مؤرخ ومفكر جزائري دعا لتحرير الكتابة التاريخية والاجتماعية للجزائر والمغرب العربي من المركزية الاستعمارية.",
+    "source": "تصفية الاستعمار من التاريخ"
+  },
+  {
+    "era": "الجزائر",
+    "category": "علماء الجزائر",
+    "years": "1924 – 1998",
+    "front": "مصطفى الأشرف",
+    "terms": "الجزائر الأمة والمجتمع • الهوية الثقافية الوطنية",
+    "back": "حلّل تشكل الهوية الوطنية الجزائرية والمجتمع الريفي والحضري وتحديات التنمية الثقافية والتعليمية بعد الاستقلال.",
+    "source": "الجزائر: الأمة والمجتمع"
+  },
+  {
+    "era": "الجزائر",
+    "category": "علماء الجزائر",
+    "years": "1928 – 2010",
+    "front": "محمد أركون",
+    "terms": "الإسلاميات التطبيقية • اللامفكر فيه • التحديث النقدي",
+    "back": "مفكر جزائري اعتمد مناهج العلوم الاجتماعية والأنثروبولوجيا التاريخية لقراءة التراث والفكر الإسلامي قراءة نقدية حديثة.",
+    "source": "تاريخية الفكر العربي الإسلامي"
+  },
+  {
+    "era": "الجزائر",
+    "category": "علماء الجزائر",
+    "years": "1938 – 2019",
+    "front": "عبد القادر جغلول",
+    "terms": "المجتمع الجزائري • سوسيولوجيا الثقافة • الفلاحون",
+    "back": "عالم اجتماع ومؤرخ جزائري درس التحولات الاجتماعية والثقافية في الجزائر الاستعمارية وما بعد الاستقلال وإشكالية الفكر الخلدوني.",
+    "source": "الإشكالية التاريخية في علم الاجتماع السياسي عند ابن خلدون"
+  },
+  {
+    "era": "الجزائر",
+    "category": "علماء الجزائر",
+    "years": "1938 – 2020",
+    "front": "علي الكنز",
+    "terms": "سوسيولوجيا العمل • الصناعة والتنمية • المثقف والسلطة",
+    "back": "من أبرز علماء الاجتماع الجزائريين المعاصرين؛ اهتم بسوسيولوجيا العمل والصناعة، والانتقال الاقتصادي، وقضايا الهوية والمواطنة في العالم العربي.",
+    "source": "حول الأزمة (دراسات في علم الاجتماع الجزائري)"
+  },
+  {
+    "era": "الجزائر",
+    "category": "علماء الجزائر",
+    "years": "1944 – 2021",
+    "front": "فاني كولونا",
+    "terms": "سوسيولوجيا التعليم • المعلمون الجزائريون • الريف الجزائري",
+    "back": "باحثة سوسيولوجية مختصة في الجزائر؛ أنجزت دراسات ميدانية مرجعية حول المدرسة الكولونيالية، النخب المحلية، والزوايا في الأوراس.",
+    "source": "المعلمون الجزائريون"
+  },
+  {
+    "era": "المغرب",
+    "category": "علماء المغرب",
+    "years": "1932 – 1985",
+    "front": "بول باسكون",
+    "terms": "المجتمع المركّب • القايدية • السوسيولوجيا القروية",
+    "back": "مؤسس السوسيولوجيا القروية المغربية الحديثة؛ ابتكر مفهوم «المجتمع المركّب» لوصف تداخل البنى القبلية والرأسمالية والمخزنية.",
+    "source": "حوز مراكش"
+  },
+  {
+    "era": "المغرب",
+    "category": "علماء المغرب",
+    "years": "1933 – 2010",
+    "front": "عبد الكبير الخطيبي",
+    "terms": "النقد المزدوج • سوسيولوجيا الثقافة • التعدد اللغوي",
+    "back": "مفكر وعالم اجتماع مغربي دعا إلى «النقد المزدوج» الذي يتجاوز المركزية الغربية والتقليدية المغلقة في آن واحد.",
+    "source": "النقد المزدوج"
+  },
+  {
+    "era": "المغرب",
+    "category": "علماء المغرب",
+    "years": "1938 – 2014",
+    "front": "محمد جسوس",
+    "terms": "الانتقال الديمقراطي • التحول القيمي • المدرسة المغربية",
+    "back": "أب السوسيولوجيا المغربية الحديثة؛ درّس أجيالاً من الباحثين وركّز على تشخيص التحولات الاجتماعية والثقافية والتربوية في المجتمع المغربي.",
+    "source": "رهانات الفكر السوسيولوجي بالمغرب"
+  },
+  {
+    "era": "المغرب",
+    "category": "علماء المغرب",
+    "years": "1940 – 2015",
+    "front": "فاطمة المرنيسي",
+    "terms": "الحجاب والفضاء • سوسيولوجيا النوع • الجنس كهندسة اجتماعية",
+    "back": "رائدة سوسيولوجيا المرأة في العالم العربي والمغاربي؛ حلّلت علاقة النوع الاجتماعي بالفضاء العام والسلطة والتراث.",
+    "source": "ما وراء الحجاب"
+  },
+  {
+    "era": "المغرب",
+    "category": "علماء المغرب",
+    "years": "1945 – اليوم",
+    "front": "عبد الله حمودي",
+    "terms": "الشيخ والمريد • طقوس السلطة • الأنثروبولوجيا المغربية",
+    "back": "أنثروبولوجي وعالم اجتماع مغربي بارز؛ درس الطقوس الرمزية وآليات إنتاج الطاعة والسلطة في الثقافة السياسية المغربية.",
+    "source": "الشيخ والمريد"
+  },
+  {
+    "era": "المغرب",
+    "category": "علماء المغرب",
+    "years": "1949 – اليوم",
+    "front": "رحمة بورقية",
+    "terms": "سوسيولوجيا الأسرة • الشباب المغربي • المرأة والتنمية",
+    "back": "باحثة سوسيولوجية مغربية بارزة؛ اهتمت بتحولات الأسرة، وتمثلات الشباب، وقضايا التنمية والمساواة في المغرب المعاصر.",
+    "source": "المرأة والخصوبة"
+  },
+  {
+    "era": "عربية",
+    "category": "علماء العالم العربي",
+    "years": "1913 – 1995",
+    "front": "علي الوردي (العراق)",
+    "terms": "ازدواجية الشخصية • منطق ابن خلدون • البداوة والحضارة",
+    "back": "طبّق الرؤية الخلدونية على المجتمع العربي الحديث، محللاً التوتر المستمر بين القيم البدوية التقليدية ومتطلبات المدنية الحديثة.",
+    "source": "شخصية الفرد العراقي"
+  },
+  {
+    "era": "عربية",
+    "category": "علماء العالم العربي",
+    "years": "1927 – 2005",
+    "front": "هشام شرابي (فلسطين/لبنان)",
+    "terms": "النظام الأبوي المستحدث (النيوبترياركية)",
+    "back": "ابتكر مفهوم الأبوية المستحدثة لتفسير بقاء البنى التقليدية السلطوية داخل مؤسسات عربية تبدو حديثة في مظهرها الخارجي.",
+    "source": "النظام الأبوي وإشكالية تخلف المجتمع العربي"
+  },
+  {
+    "era": "عربية",
+    "category": "علماء العالم العربي",
+    "years": "1931 – 2018",
+    "front": "سمير أمين (مصر)",
+    "terms": "التطور اللامتكافئ • التبعية • فك الارتباط",
+    "back": "من أبرز منظّري مدرسة التبعية عالمياً؛ فسّر تخلف الجنوب بعلاقة الاستغلال الهيكلي ضمن النظام الرأسمالي العالمي.",
+    "source": "التطور اللامتكافئ"
+  },
+  {
+    "era": "عربية",
+    "category": "علماء العالم العربي",
+    "years": "1932 – 2023",
+    "front": "حليم بركات (لبنان/سوريا)",
+    "terms": "المجتمع العربي المعاصر • الاغتراب • البنية الطبقية",
+    "back": "قدّم مسحاً سوسيولوجياً شاملاً للمجتمع العربي المعاصر محللاً الأسرة، الدين، السياسة، والاغتراب الاجتماعي والثقافي.",
+    "source": "المجتمع العربي المعاصر"
+  },
+  {
+    "era": "عربية",
+    "category": "علماء العالم العربي",
+    "years": "1935 – 2010",
+    "front": "محمد عابد الجابري (المغرب)",
+    "terms": "العقل العربي • البيان والبرهان والعرفان",
+    "back": "فيلسوف ومفكر مغربي أثّر بعمق في علم الاجتماع الفكري العربي عبر تحليله النقدي لبنية العقل العربي وآليات إنتاج المعرفة.",
+    "source": "نقد العقل العربي"
+  },
+  {
+    "era": "عربية",
+    "category": "علماء العالم العربي",
+    "years": "1938 – 2022",
+    "front": "سعد الدين إبراهيم (مصر)",
+    "terms": "المجتمع المدني • التحول الديمقراطي • النظام الاجتماعي العربي",
+    "back": "درس دور المجتمع المدني والأقليات والتحولات الاجتماعية والسياسية المعاصرة في العالم العربي خلال العقود الأخيرة.",
+    "source": "النظام الاجتماعي العربي الجديد"
+  }
+];
 
-    let fcDeck = DEFAULT_CARDS.slice();
+    let allCards = DEFAULT_CARDS.slice();
+    let fcDeck = allCards.slice();
     let fcIndex = 0;
 
     const fcModal = document.getElementById('flashcardsModal');
     const fcCard = document.getElementById('fcCard');
     const fcFront = document.getElementById('fcFront');
+    const fcYears = document.getElementById('fcYears');
+    const fcTerms = document.getElementById('fcTerms');
     const fcBack = document.getElementById('fcBack');
     const fcSource = document.getElementById('fcSource');
     const fcCategory = document.getElementById('fcCategory');
@@ -7366,110 +8024,222 @@
       const c = fcDeck[fcIndex % fcDeck.length];
       fcCard.classList.remove('is-flipped');
       fcCategory.textContent = c.category || 'علم الاجتماع';
+      fcYears.textContent = c.years ? ('(' + c.years + ')') : '';
       fcFront.textContent = c.front || '';
+      fcTerms.textContent = c.terms || '';
+      fcTerms.style.display = c.terms ? 'block' : 'none';
       fcBack.textContent = c.back || '';
-      fcSource.textContent = c.source ? ('المرجع: ' + c.source) : '';
+      fcSource.textContent = c.source ? ('أبرز عمل: ' + c.source) : '';
+      fcSource.style.display = c.source ? 'inline-block' : 'none';
       fcCounter.textContent = (fcIndex + 1) + ' / ' + fcDeck.length;
     }
+
+    document.querySelectorAll('.fc-era-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const era = btn.getAttribute('data-era');
+        document.querySelectorAll('.fc-era-btn').forEach(function (b) {
+          const eTag = b.getAttribute('data-era');
+          b.className = eTag === 'الجزائر'
+            ? 'fc-era-btn px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 cursor-pointer'
+            : (eTag === 'المغرب'
+              ? 'fc-era-btn px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/35 cursor-pointer'
+              : 'fc-era-btn px-2.5 py-1 rounded-full bg-white/10 opacity-85 cursor-pointer');
+        });
+        btn.className = 'fc-era-btn px-2.5 py-1 rounded-full bg-violet-600 text-white cursor-pointer';
+        fcDeck = (era === 'all') ? allCards.slice() : allCards.filter(function (x) { return x.era === era; });
+        if (!fcDeck.length) fcDeck = allCards.slice();
+        fcIndex = 0;
+        renderCard();
+      });
+    });
 
     fetch('cards.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (Array.isArray(data) && data.length > 0) {
-          fcDeck = data.filter(function (x) { return x && x.front && x.back; });
+          allCards = data.filter(function (x) { return x && x.front && x.back; });
+          fcDeck = allCards.slice();
           fcIndex = 0;
           renderCard();
         }
-      })
-      .catch(function () {});
+      }).catch(function () {});
 
-    document.getElementById('openFlashcardsBtn')?.addEventListener('click', function () {
+    function openFlashcards() {
       closeDrawerIfOpen();
       renderCard();
       fcModal.classList.add('is-open');
       syncVideoPowerState();
-    });
+    }
+    document.getElementById('openFlashcardsBtn')?.addEventListener('click', openFlashcards);
+    document.getElementById('homeFlashcardsBtn')?.addEventListener('click', openFlashcards);
     document.getElementById('closeFlashcardsBtn')?.addEventListener('click', function () {
       fcModal.classList.remove('is-open');
       syncVideoPowerState();
     });
     fcModal?.addEventListener('click', function (e) {
-      if (e.target === fcModal) {
-        fcModal.classList.remove('is-open');
-        syncVideoPowerState();
-      }
+      if (e.target === fcModal) { fcModal.classList.remove('is-open'); syncVideoPowerState(); }
     });
     function flipCard() { fcCard.classList.toggle('is-flipped'); }
     document.getElementById('fcScene')?.addEventListener('click', flipCard);
     document.getElementById('fcFlipBtn')?.addEventListener('click', flipCard);
     document.getElementById('fcNextBtn')?.addEventListener('click', function () {
-      fcIndex = (fcIndex + 1) % fcDeck.length;
-      renderCard();
+      fcIndex = (fcIndex + 1) % fcDeck.length; renderCard();
     });
     document.getElementById('fcPrevBtn')?.addEventListener('click', function () {
-      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
-      renderCard();
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; renderCard();
     });
     document.getElementById('fcShuffleBtn')?.addEventListener('click', function () {
       for (let i = fcDeck.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        const tmp = fcDeck[i]; fcDeck[i] = fcDeck[j]; fcDeck[j] = tmp;
+        const t = fcDeck[i]; fcDeck[i] = fcDeck[j]; fcDeck[j] = t;
       }
-      fcIndex = 0;
-      renderCard();
+      fcIndex = 0; renderCard();
     });
 
     // =========================================================
-    // D. LMD SEMESTER GPA CALCULATOR (Persisted in localStorage)
+    // D. SIMPLIFIED DUAL-TAB LMD GPA CALCULATOR (Official L3 S5)
     // =========================================================
-    const GPA_KEY = 'ghost_lmd_gpa_v2';
-    const DEFAULT_MODULES = [
-      { name: 'مقياس أساسي 1', td: '', exam: '', coef: 3, mode: '40-60' },
-      { name: 'مقياس أساسي 2', td: '', exam: '', coef: 3, mode: '40-60' },
-      { name: 'منهجية البحث', td: '', exam: '', coef: 2, mode: '40-60' },
-      { name: 'مقياس استكشافي', td: '', exam: '', coef: 1, mode: '100' },
-      { name: 'لغة أجنبية', td: '', exam: '', coef: 1, mode: '50-50' }
+    const GPA_KEY = 'ghost_lmd_gpa_v21';
+    const L1S1_MODULES = [
+      // وحدة تعليم أساسية (وت أس 1.1) — أرصدة 20، معامل 8
+      { unit: 'وحدة تعليم أساسية (وت أس 1.1)', name: 'مدخل إلى الأنثروبولوجيا', td: '', exam: '', coef: 2, credits: 5, kind: 'mixed' },
+      { unit: 'وحدة تعليم أساسية (وت أس 1.1)', name: 'مدخل إلى علم النفس', td: '', exam: '', coef: 2, credits: 5, kind: 'mixed' },
+      { unit: 'وحدة تعليم أساسية (وت أس 1.1)', name: 'مدخل إلى علم الاجتماع', td: '', exam: '', coef: 2, credits: 5, kind: 'mixed' },
+      { unit: 'وحدة تعليم أساسية (وت أس 1.1)', name: 'مدخل إلى الفلسفة', td: '', exam: '', coef: 2, credits: 5, kind: 'mixed' },
+      // وحدة تعليم منهجية (وت م 1.1) — أرصدة 6، معامل 4
+      { unit: 'وحدة تعليم منهجية (وت م 1.1)', name: 'إبستمولوجيا العلوم الاجتماعية', td: '', exam: '', coef: 2, credits: 3, kind: 'mixed' },
+      { unit: 'وحدة تعليم منهجية (وت م 1.1)', name: 'إحصاء وصفي', td: '', exam: '', coef: 2, credits: 3, kind: 'mixed' },
+      // وحدة تعليم استكشافية (وت إس 1.1) — أرصدة 2، معامل 2
+      { unit: 'وحدة تعليم استكشافية (وت إس 1.1)', name: 'تاريخ الجزائر 1', td: '', exam: '', coef: 1, credits: 1, kind: 'exam100' },
+      { unit: 'وحدة تعليم استكشافية (وت إس 1.1)', name: 'البحث الوثائقي 1', td: '', exam: '', coef: 1, credits: 1, kind: 'exam100' },
+      // وحدة تعليم أفقية (وت أف 1.1) — أرصدة 2، معامل 2
+      { unit: 'وحدة تعليم أفقية (وت أف 1.1)', name: 'مدخل إلى البرامج الحرة والمصادر المفتوحة', td: '', exam: '', coef: 1, credits: 1, kind: 'td100' },
+      { unit: 'وحدة تعليم أفقية (وت أف 1.1)', name: 'لغة إنجليزية', td: '', exam: '', coef: 1, credits: 1, kind: 'td100' }
     ];
 
-    let gpaModules = DEFAULT_MODULES.map(function (m) { return Object.assign({}, m); });
+    const L2S3_MODULES = [
+      // وحدة تعليم أساسية (وت أس 1.2) — أرصدة 20، معامل 8
+      { unit: 'وحدة تعليم أساسية (وت أس 1.2)', name: 'النظريات السوسيولوجية الحديثة 1', td: '', exam: '', coef: 2, credits: 5, kind: 'mixed' },
+      { unit: 'وحدة تعليم أساسية (وت أس 1.2)', name: 'ميادين علم الاجتماع', td: '', exam: '', coef: 2, credits: 5, kind: 'mixed' },
+      { unit: 'وحدة تعليم أساسية (وت أس 1.2)', name: 'التحليل السوسيولوجي لتاريخ الجزائر', td: '', exam: '', coef: 2, credits: 5, kind: 'mixed' },
+      { unit: 'وحدة تعليم أساسية (وت أس 1.2)', name: 'التنشئة الاجتماعية', td: '', exam: '', coef: 2, credits: 5, kind: 'mixed' },
+      // وحدة تعليم منهجية (وت م 1.2) — أرصدة 6، معامل 4
+      { unit: 'وحدة تعليم منهجية (وت م 1.2)', name: 'منهجية البحث في علم الاجتماع 1', td: '', exam: '', coef: 2, credits: 3, kind: 'mixed' },
+      { unit: 'وحدة تعليم منهجية (وت م 1.2)', name: 'الإحصاء الاستدلالي 1', td: '', exam: '', coef: 2, credits: 3, kind: 'mixed' },
+      // وحدة تعليم استكشافية (وت إس 1.2) — أرصدة 2، معامل 2
+      { unit: 'وحدة تعليم استكشافية (وت إس 1.2)', name: 'أنثروبولوجيا اجتماعية وثقافية', td: '', exam: '', coef: 1, credits: 1, kind: 'exam100' },
+      { unit: 'وحدة تعليم استكشافية (وت إس 1.2)', name: 'المخدرات والمجتمع', td: '', exam: '', coef: 1, credits: 1, kind: 'exam100' },
+      // وحدة تعليم أفقية (وت أف 1.2) — أرصدة 2، معامل 2
+      { unit: 'وحدة تعليم أفقية (وت أف 1.2)', name: 'إعلام آلي: التدريب على ميكروسوفت وورد', td: '', exam: '', coef: 1, credits: 1, kind: 'td100' },
+      { unit: 'وحدة تعليم أفقية (وت أف 1.2)', name: 'لغة أجنبية 1', td: '', exam: '', coef: 1, credits: 1, kind: 'td100' }
+    ];
+
+    const L3S5_MODULES = [
+      // وحدة تعليم أساسية (وت أس 2.2) — أرصدة 20، معامل 8
+      { unit: 'وحدة تعليم أساسية (وت أس 2.2)', name: 'النظريات السوسيولوجية المعاصرة 1', td: '', exam: '', coef: 2, credits: 5, kind: 'mixed' },
+      { unit: 'وحدة تعليم أساسية (وت أس 2.2)', name: 'الدراسات المؤسسة في علم الاجتماع 1', td: '', exam: '', coef: 2, credits: 5, kind: 'mixed' },
+      { unit: 'وحدة تعليم أساسية (وت أس 2.2)', name: 'سوسيولوجيا الحياة اليومية', td: '', exam: '', coef: 2, credits: 5, kind: 'mixed' },
+      { unit: 'وحدة تعليم أساسية (وت أس 2.2)', name: 'علم النفس الاجتماعي', td: '', exam: '', coef: 2, credits: 5, kind: 'mixed' },
+      // وحدة تعليم منهجية (وت م 2.2) — أرصدة 6، معامل 4
+      { unit: 'وحدة تعليم منهجية (وت م 2.2)', name: 'ملتقى التدريب على البحث السوسيولوجي', td: '', exam: '', coef: 2, credits: 3, kind: 'td100' },
+      { unit: 'وحدة تعليم منهجية (وت م 2.2)', name: 'تحليل ومعالجة المعطيات الاجتماعية', td: '', exam: '', coef: 2, credits: 3, kind: 'mixed' },
+      // وحدة تعليم استكشافية (وت إس 2.2) — أرصدة 2، معامل 2
+      { unit: 'وحدة تعليم استكشافية (وت إس 2.2)', name: 'التنمية الاجتماعية', td: '', exam: '', coef: 1, credits: 1, kind: 'exam100' },
+      { unit: 'وحدة تعليم استكشافية (وت إس 2.2)', name: 'قضايا حقوق الإنسان', td: '', exam: '', coef: 1, credits: 1, kind: 'exam100' },
+      // وحدة تعليم أفقية (وت أف 2.2) — أرصدة 2، معامل 2
+      { unit: 'وحدة تعليم أفقية (وت أف 2.2)', name: 'البيئة والتنمية المستدامة', td: '', exam: '', coef: 1, credits: 1, kind: 'exam100' },
+      { unit: 'وحدة تعليم أفقية (وت أف 2.2)', name: 'لغة أجنبية 1', td: '', exam: '', coef: 1, credits: 1, kind: 'td100' }
+    ];
+
+    let gpaState = {
+      preset: 'l3s5',
+      rule: '40-60', // Official 2026/2027 default!
+      modules: L3S5_MODULES.map(function (m) { return Object.assign({}, m); }),
+      s1: '',
+      s2: ''
+    };
     try {
       const saved = JSON.parse(localStorage.getItem(GPA_KEY) || 'null');
-      if (Array.isArray(saved) && saved.length > 0) gpaModules = saved;
+      if (saved && Array.isArray(saved.modules) && saved.modules.length > 0) {
+        gpaState = Object.assign(gpaState, saved);
+      }
     } catch (_) {}
 
     const gpaModal = document.getElementById('gpaModal');
     const gpaRowsEl = document.getElementById('gpaRows');
     const gpaTotalVal = document.getElementById('gpaTotalVal');
     const gpaCoefTotal = document.getElementById('gpaCoefTotal');
+    const gpaCreditsTotal = document.getElementById('gpaCreditsTotal');
     const gpaStatusBadge = document.getElementById('gpaStatusBadge');
+    const gpaPresetSelect = document.getElementById('gpaPresetSelect');
+    const gpaRule4060 = document.getElementById('gpaRule4060');
+    const gpaRule5050 = document.getElementById('gpaRule5050');
+    const gpaS1Input = document.getElementById('gpaS1Input');
+    const gpaS2Input = document.getElementById('gpaS2Input');
+    const gpaAnnualVal = document.getElementById('gpaAnnualVal');
+    const gpaAnnualBadge = document.getElementById('gpaAnnualBadge');
+    let lastSemAvg = null;
 
     function saveGpa() {
-      try { localStorage.setItem(GPA_KEY, JSON.stringify(gpaModules)); } catch (_) {}
+      try { localStorage.setItem(GPA_KEY, JSON.stringify(gpaState)); } catch (_) {}
     }
+
+    function updateRuleButtons() {
+      const is40 = gpaState.rule === '40-60';
+      gpaRule4060.className = is40
+        ? 'flex-1 py-1.5 px-2 rounded-xl text-[11px] font-extrabold bg-teal-600 text-white cursor-pointer'
+        : 'flex-1 py-1.5 px-2 rounded-xl text-[11px] font-extrabold bg-white/10 opacity-80 cursor-pointer';
+      gpaRule5050.className = !is40
+        ? 'flex-1 py-1.5 px-2 rounded-xl text-[11px] font-extrabold bg-teal-600 text-white cursor-pointer'
+        : 'flex-1 py-1.5 px-2 rounded-xl text-[11px] font-extrabold bg-white/10 opacity-80 cursor-pointer';
+    }
+
+    function calcModuleAvg(m) {
+      const td = parseFloat(m.td);
+      const ex = parseFloat(m.exam);
+      if (m.kind === 'td100') return Number.isNaN(td) ? null : td;
+      if (m.kind === 'exam100') return Number.isNaN(ex) ? null : ex;
+      if (Number.isNaN(ex) || Number.isNaN(td)) return null;
+      const wTd = gpaState.rule === '50-50' ? 0.5 : 0.4;
+      const wEx = gpaState.rule === '50-50' ? 0.5 : 0.6;
+      return td * wTd + ex * wEx;
+    }
+
     function calcGpa() {
-      let weighted = 0;
-      let totalCoef = 0;
-      gpaModules.forEach(function (m) {
+      let weighted = 0, totalCoef = 0, maxCredits = 0, earnedCredits = 0;
+      gpaState.modules.forEach(function (m, idx) {
         const coef = parseFloat(m.coef) || 0;
-        const exam = parseFloat(m.exam);
-        const td = parseFloat(m.td);
-        if (coef <= 0 || Number.isNaN(exam)) return;
-        let modAvg = exam;
-        if (m.mode === '40-60' && !Number.isNaN(td)) modAvg = (td * 0.4) + (exam * 0.6);
-        else if (m.mode === '50-50' && !Number.isNaN(td)) modAvg = (td * 0.5) + (exam * 0.5);
-        weighted += modAvg * coef;
+        const cred = parseFloat(m.credits) || 0;
+        maxCredits += cred;
+        const avg = calcModuleAvg(m);
+        const avgEl = document.getElementById('gpaModAvg_' + idx);
+        if (avg === null) {
+          if (avgEl) { avgEl.textContent = '--'; avgEl.className = 'text-xs font-bold opacity-60'; }
+          return;
+        }
+        if (avgEl) {
+          avgEl.textContent = avg.toFixed(2);
+          avgEl.className = avg >= 10 ? 'text-xs font-black text-emerald-400' : 'text-xs font-black text-rose-400';
+        }
+        if (avg >= 10) earnedCredits += cred;
+        weighted += avg * coef;
         totalCoef += coef;
       });
+
       gpaCoefTotal.textContent = totalCoef;
       if (totalCoef === 0) {
+        lastSemAvg = null;
         gpaTotalVal.textContent = '0.00 / 20';
+        gpaCreditsTotal.textContent = '0 / ' + maxCredits;
         gpaStatusBadge.textContent = 'أدخل العلامات';
         gpaStatusBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-lg bg-white/10';
         return;
       }
-      const avg = weighted / totalCoef;
-      gpaTotalVal.textContent = avg.toFixed(2) + ' / 20';
-      if (avg >= 10) {
+      const semAvg = weighted / totalCoef;
+      lastSemAvg = semAvg;
+      gpaTotalVal.textContent = semAvg.toFixed(2) + ' / 20';
+      gpaCreditsTotal.textContent = (semAvg >= 10 ? maxCredits : earnedCredits) + ' / ' + maxCredits;
+      if (semAvg >= 10) {
         gpaStatusBadge.textContent = 'مكتسب ✓';
         gpaStatusBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300';
       } else {
@@ -7478,65 +8248,160 @@
       }
     }
 
+    function calcAnnual() {
+      const a = parseFloat(gpaS1Input.value);
+      const b = parseFloat(gpaS2Input.value);
+      gpaState.s1 = gpaS1Input.value;
+      gpaState.s2 = gpaS2Input.value;
+      saveGpa();
+      if (Number.isNaN(a) || Number.isNaN(b)) {
+        gpaAnnualVal.textContent = '0.00 / 20';
+        gpaAnnualBadge.textContent = 'أدخل معدلي السداسيين';
+        gpaAnnualBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-white/10';
+        return;
+      }
+      const yr = (a + b) / 2;
+      gpaAnnualVal.textContent = yr.toFixed(2) + ' / 20';
+      if (yr >= 10) {
+        gpaAnnualBadge.textContent = 'ناجح ✓ (السنة مكتسبة)';
+        gpaAnnualBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300';
+      } else {
+        gpaAnnualBadge.textContent = 'مؤجل للاستدراك';
+        gpaAnnualBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300';
+      }
+    }
+
     function renderGpaRows() {
+      gpaPresetSelect.value = gpaState.preset;
+      updateRuleButtons();
       gpaRowsEl.innerHTML = '';
-      gpaModules.forEach(function (m, idx) {
-        const row = document.createElement('div');
-        row.className = 'gpa-row';
-        row.innerHTML =
-          '<input class="gpa-input" data-field="name" placeholder="اسم المقياس" value="' + String(m.name || '').replace(/"/g, '&quot;') + '">' +
-          '<input class="gpa-input" data-field="td" type="number" min="0" max="20" step="0.25" placeholder="TD" value="' + (m.td ?? '') + '"' + (m.mode === '100' ? ' disabled style="opacity:.4"' : '') + '>' +
-          '<input class="gpa-input" data-field="exam" type="number" min="0" max="20" step="0.25" placeholder="امتحان" value="' + (m.exam ?? '') + '">' +
-          '<input class="gpa-input" data-field="coef" type="number" min="1" max="10" step="1" placeholder="معامل" value="' + (m.coef ?? 1) + '">' +
-          '<select class="gpa-select" data-field="mode">' +
-            '<option value="40-60"' + (m.mode === '40-60' ? ' selected' : '') + '>40 / 60</option>' +
-            '<option value="50-50"' + (m.mode === '50-50' ? ' selected' : '') + '>50 / 50</option>' +
-            '<option value="100"' + (m.mode === '100' ? ' selected' : '') + '>100%</option>' +
-          '</select>' +
-          '<button type="button" data-del="' + idx + '" class="px-2 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-bold cursor-pointer">✕</button>';
-        row.querySelectorAll('input,select').forEach(function (inp) {
+      let lastUnit = '';
+      const isCustom = gpaState.preset === 'custom';
+
+      gpaState.modules.forEach(function (m, idx) {
+        if (!isCustom && m.unit && m.unit !== lastUnit) {
+          lastUnit = m.unit;
+          const uHead = document.createElement('div');
+          uHead.className = 'text-[11px] font-extrabold text-[#E5C985] pt-2 pb-0.5 px-1';
+          uHead.textContent = m.unit;
+          gpaRowsEl.appendChild(uHead);
+        }
+        const card = document.createElement('div');
+        card.className = 'p-2.5 rounded-xl bg-white/5 border border-white/10';
+        const tdDisabled = m.kind === 'exam100';
+        const exDisabled = m.kind === 'td100';
+        const ruleTag = m.kind === 'td100'
+          ? 'مراقبة 100%'
+          : (m.kind === 'exam100' ? 'امتحان 100%' : (gpaState.rule === '50-50' ? '50 / 50' : '40 / 60'));
+
+        card.innerHTML =
+          '<div class="flex items-center justify-between gap-2 mb-2">' +
+            (isCustom
+              ? '<input class="gpa-input flex-1 font-bold" data-field="name" placeholder="اسم المقياس" value="' + String(m.name || '').replace(/"/g, '&quot;') + '">'
+              : '<div class="text-xs font-extrabold leading-snug">' + String(m.name || '') + '</div>') +
+            '<div class="flex items-center gap-1.5 shrink-0">' +
+              '<span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-500/15 border border-teal-400/30 text-teal-200" dir="ltr">م' + (m.coef || 1) + '</span>' +
+              '<span id="gpaModAvg_' + idx + '" class="text-xs font-bold opacity-60" dir="ltr">--</span>' +
+              (isCustom ? '<button type="button" data-del="' + idx + '" class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold cursor-pointer">✕</button>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="grid gap-1.5" style="grid-template-columns:' + (isCustom ? '1fr 1fr 0.7fr' : '1fr 1fr auto') + ';align-items:center;">' +
+            '<input class="gpa-input text-center" data-field="td" type="number" min="0" max="20" step="0.25" placeholder="مراقبة (TD)" value="' + (m.td ?? '') + '"' + (tdDisabled ? ' disabled style="opacity:.35"' : '') + '>' +
+            '<input class="gpa-input text-center" data-field="exam" type="number" min="0" max="20" step="0.25" placeholder="امتحان" value="' + (m.exam ?? '') + '"' + (exDisabled ? ' disabled style="opacity:.35"' : '') + '>' +
+            (isCustom
+              ? '<input class="gpa-input text-center" data-field="coef" type="number" min="1" max="10" placeholder="معامل" value="' + (m.coef || 1) + '">'
+              : '<span class="text-[10px] font-bold opacity-70 whitespace-nowrap px-1">' + ruleTag + '</span>') +
+          '</div>';
+
+        card.querySelectorAll('input').forEach(function (inp) {
           inp.addEventListener('input', function () {
             const f = inp.getAttribute('data-field');
-            gpaModules[idx][f] = inp.value;
-            if (f === 'mode') renderGpaRows();
+            gpaState.modules[idx][f] = inp.value;
             saveGpa();
             calcGpa();
           });
         });
-        row.querySelector('[data-del]').addEventListener('click', function () {
-          gpaModules.splice(idx, 1);
-          saveGpa();
-          renderGpaRows();
-          calcGpa();
-        });
-        gpaRowsEl.appendChild(row);
+        const delBtn = card.querySelector('[data-del]');
+        if (delBtn) {
+          delBtn.addEventListener('click', function () {
+            gpaState.modules.splice(idx, 1);
+            saveGpa();
+            renderGpaRows();
+          });
+        }
+        gpaRowsEl.appendChild(card);
       });
       calcGpa();
     }
 
-    document.getElementById('openGpaBtn')?.addEventListener('click', function () {
+    // Tabs switching
+    const gpaTabSem = document.getElementById('gpaTabSem');
+    const gpaTabYear = document.getElementById('gpaTabYear');
+    const gpaPanelSem = document.getElementById('gpaPanelSem');
+    const gpaPanelYear = document.getElementById('gpaPanelYear');
+    gpaTabSem?.addEventListener('click', function () {
+      gpaPanelSem.classList.remove('hidden');
+      gpaPanelYear.classList.add('hidden');
+      gpaTabSem.className = 'py-2 rounded-xl text-xs font-extrabold bg-teal-600 text-white cursor-pointer transition';
+      gpaTabYear.className = 'py-2 rounded-xl text-xs font-extrabold bg-white/10 opacity-80 cursor-pointer transition';
+    });
+    gpaTabYear?.addEventListener('click', function () {
+      gpaPanelSem.classList.add('hidden');
+      gpaPanelYear.classList.remove('hidden');
+      gpaTabYear.className = 'py-2 rounded-xl text-xs font-extrabold bg-teal-600 text-white cursor-pointer transition';
+      gpaTabSem.className = 'py-2 rounded-xl text-xs font-extrabold bg-white/10 opacity-80 cursor-pointer transition';
+      gpaS1Input.value = gpaState.s1 || '';
+      gpaS2Input.value = gpaState.s2 || '';
+      calcAnnual();
+    });
+
+    gpaPresetSelect?.addEventListener('change', function () {
+      gpaState.preset = gpaPresetSelect.value;
+      const presetMap = { l1s1: L1S1_MODULES, l2s3: L2S3_MODULES, l3s5: L3S5_MODULES };
+      if (presetMap[gpaState.preset]) {
+        gpaState.modules = presetMap[gpaState.preset].map(function (m) { return Object.assign({}, m); });
+        gpaState.rule = '40-60';
+      }
+      saveGpa();
+      renderGpaRows();
+    });
+    gpaRule4060?.addEventListener('click', function () {
+      gpaState.rule = '40-60'; saveGpa(); renderGpaRows();
+    });
+    gpaRule5050?.addEventListener('click', function () {
+      gpaState.rule = '50-50'; saveGpa(); renderGpaRows();
+    });
+    gpaS1Input?.addEventListener('input', calcAnnual);
+    gpaS2Input?.addEventListener('input', calcAnnual);
+    document.getElementById('gpaPullS1Btn')?.addEventListener('click', function () {
+      if (lastSemAvg !== null) { gpaS1Input.value = lastSemAvg.toFixed(2); calcAnnual(); }
+    });
+    document.getElementById('gpaPullS2Btn')?.addEventListener('click', function () {
+      if (lastSemAvg !== null) { gpaS2Input.value = lastSemAvg.toFixed(2); calcAnnual(); }
+    });
+
+    function openGpa() {
       closeDrawerIfOpen();
       renderGpaRows();
       gpaModal.classList.add('is-open');
       syncVideoPowerState();
-    });
+    }
+    document.getElementById('openGpaBtn')?.addEventListener('click', openGpa);
+    document.getElementById('homeGpaBtn')?.addEventListener('click', openGpa);
     document.getElementById('closeGpaBtn')?.addEventListener('click', function () {
-      gpaModal.classList.remove('is-open');
-      syncVideoPowerState();
+      gpaModal.classList.remove('is-open'); syncVideoPowerState();
     });
     gpaModal?.addEventListener('click', function (e) {
-      if (e.target === gpaModal) {
-        gpaModal.classList.remove('is-open');
-        syncVideoPowerState();
-      }
+      if (e.target === gpaModal) { gpaModal.classList.remove('is-open'); syncVideoPowerState(); }
     });
     document.getElementById('gpaAddBtn')?.addEventListener('click', function () {
-      gpaModules.push({ name: '', td: '', exam: '', coef: 1, mode: '40-60' });
+      gpaState.preset = 'custom';
+      gpaState.modules.push({ unit: '', name: '', td: '', exam: '', coef: 1, credits: 1, kind: 'mixed' });
       saveGpa();
       renderGpaRows();
     });
     document.getElementById('gpaResetBtn')?.addEventListener('click', function () {
-      gpaModules = DEFAULT_MODULES.map(function (m) { return Object.assign({}, m); });
+      gpaState.modules.forEach(function (m) { m.td = ''; m.exam = ''; });
       saveGpa();
       renderGpaRows();
     });
@@ -7548,7 +8413,7 @@
     const pomoText = document.getElementById('pomoTimerText');
     const pomoModeLabel = document.getElementById('pomoModeLabel');
     const pomoToggleBtn = document.getElementById('pomoToggleBtn');
-    let pomoMode = 'focus'; // 'focus' = 25m, 'break' = 5m
+    let pomoMode = 'focus';
     let pomoSeconds = 25 * 60;
     let pomoInterval = null;
 
@@ -7579,12 +8444,13 @@
       if (pomoInterval) { clearInterval(pomoInterval); pomoInterval = null; }
       updatePomoUI();
     }
-
-    document.getElementById('openPomodoroBtn')?.addEventListener('click', function () {
+    function openPomo() {
       closeDrawerIfOpen();
       pomoWidget.classList.add('is-open');
       updatePomoUI();
-    });
+    }
+    document.getElementById('openPomodoroBtn')?.addEventListener('click', openPomo);
+    document.getElementById('homePomodoroBtn')?.addEventListener('click', openPomo);
     document.getElementById('pomoCloseBtn')?.addEventListener('click', function () {
       pomoWidget.classList.remove('is-open');
     });
@@ -7613,20 +8479,6 @@
       stopPomo();
       pomoMode = pomoMode === 'focus' ? 'break' : 'focus';
       pomoSeconds = pomoMode === 'focus' ? 25 * 60 : 5 * 60;
-      updatePomoUI();
-    });
-    document.getElementById('homeFlashcardsBtn')?.addEventListener('click', function () {
-      renderCard();
-      fcModal.classList.add('is-open');
-      syncVideoPowerState();
-    });
-    document.getElementById('homeGpaBtn')?.addEventListener('click', function () {
-      renderGpaRows();
-      gpaModal.classList.add('is-open');
-      syncVideoPowerState();
-    });
-    document.getElementById('homePomodoroBtn')?.addEventListener('click', function () {
-      pomoWidget.classList.add('is-open');
       updatePomoUI();
     });
     document.getElementById('pomoResetBtn')?.addEventListener('click', function () {
