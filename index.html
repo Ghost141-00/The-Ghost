@@ -3233,6 +3233,80 @@
       -webkit-backface-visibility: hidden;
     }
   
+
+    /* === Optional Update Popup Modal (v2.00) === */
+    #ghostUpdateModal {
+      position: fixed;
+      inset: 0;
+      z-index: 2147482500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(4, 6, 12, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    #ghostUpdateModal.open {
+      display: flex;
+      opacity: 1;
+    }
+    .ghost-upd-card {
+      width: 100%;
+      max-width: 390px;
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      background: linear-gradient(160deg, #0E1729 0%, #090F1A 100%);
+      border: 1.5px solid rgba(212, 180, 106, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 34px rgba(168, 85, 247, 0.22);
+      color: #F4F1EA;
+      transform: scale(0.92) translateY(14px);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      font-family: 'Cairo', system-ui, sans-serif;
+    }
+    #ghostUpdateModal.open .ghost-upd-card {
+      transform: scale(1) translateY(0);
+    }
+    .ghost-upd-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #071019;
+      background: linear-gradient(90deg, #E5C985, #B8964C);
+      margin-bottom: 10px;
+    }
+    .ghost-upd-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .ghost-upd-now {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #071019;
+      background: linear-gradient(135deg, #F3DC9B, #B8964C);
+      border: none;
+      cursor: pointer;
+    }
+    .ghost-upd-later {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+    }
   </style>
   <meta name="theme-color" content="#06090F">
   <link rel="manifest" href="manifest.json" />
@@ -3574,6 +3648,20 @@
       <button type="button" data-open-portal="exam" class="drawer-link text-right px-4 py-3 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/45 border border-emerald-400/25 text-emerald-100 transition cursor-pointer">رزمانة سير الإمتحانات</button>
       <button type="button" data-open-portal="study" class="drawer-link text-right px-4 py-3 rounded-xl bg-indigo-950/45 hover:bg-indigo-900/50 border border-indigo-400/30 text-indigo-100 transition cursor-pointer">رزمانة سير الدراسة</button>
       <button type="button" data-open-portal="models" class="drawer-link text-right px-4 py-3 rounded-xl bg-pink-950/45 hover:bg-pink-900/50 border border-pink-400/30 text-pink-100 transition cursor-pointer">نماذج الإمتحانات</button>
+      <div class="pt-2 pb-1 px-2 text-[11px] font-bold text-[#E5C985]/80 tracking-wide">أدوات الطالب الذكية</div>
+      <button id="openFlashcardsBtn" type="button" class="drawer-link text-right px-4 py-3 rounded-xl bg-violet-950/45 hover:bg-violet-900/55 border border-violet-400/35 text-violet-100 transition cursor-pointer flex items-center justify-between">
+        <span>بطاقات المراجعة 3D</span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded bg-violet-500/25 border border-violet-400/40 text-violet-200">جديد</span>
+      </button>
+      <button id="openGpaBtn" type="button" class="drawer-link text-right px-4 py-3 rounded-xl bg-teal-950/45 hover:bg-teal-900/55 border border-teal-400/35 text-teal-100 transition cursor-pointer flex items-center justify-between">
+        <span>حاسبة المعدل LMD</span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded bg-teal-500/25 border border-teal-400/40 text-teal-200">جديد</span>
+      </button>
+      <button id="openPomodoroBtn" type="button" class="drawer-link text-right px-4 py-3 rounded-xl bg-rose-950/40 hover:bg-rose-900/50 border border-rose-400/35 text-rose-100 transition cursor-pointer flex items-center justify-between">
+        <span>مؤقت التركيز (25 / 5)</span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/25 border border-rose-400/40 text-rose-200">25:00</span>
+      </button>
+
       <a href="#professorsSlide" class="drawer-link px-4 py-3 rounded-xl bg-cyan-950/45 hover:bg-cyan-900/50 border border-cyan-400/30 text-cyan-100 transition">بريد إلكتروني الخاص بأساتذة قسم علم الاجتماع</a>
       <a href="#shareSlide" class="drawer-link px-4 py-3 rounded-xl bg-purple-950/45 hover:bg-purple-900/50 border border-purple-400/30 text-purple-100 transition">رابط الموقع (QR ومشاركة)</a>
       <button id="openTourDrawerBtn" type="button" class="drawer-link text-right px-4 py-3 rounded-xl bg-amber-950/45 hover:bg-amber-900/50 border border-amber-400/35 text-amber-100 transition cursor-pointer">دليل الاستخدام التفاعلي</button>
@@ -4334,6 +4422,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <span class="text-xs font-bold ${accentText}">${escapeHtml(f.module || (isExam ? 'رزمانة الإمتحانات' : (isModels ? 'نماذج الإمتحانات' : '')))}</span>
           <div class="flex flex-wrap items-center gap-1.5">
+            ${(window.__ghostIsVisited && window.__ghostIsVisited(url)) ? '<span class="ghost-visited-badge text-[10px] font-bold px-2 py-0.5 rounded-lg border border-emerald-400/40 bg-emerald-500/15 text-emerald-200">تمت زيارته ✓</span>' : ''}
             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg border ${badgeCls}">${badgeTxt}</span>
             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-white/10 text-slate-200">${escapeHtml(f.year)} • ${escapeHtml(SEM_LABELS[f.semester] || f.semester)}</span>
           </div>
@@ -4346,9 +4435,10 @@
           ${f.designer ? `<div><strong class="${accentText}">إعداد وتنسيق:</strong> <span dir="ltr">${escapeHtml(f.designer)}</span></div>` : ''}
           ${f.sizeLabel ? `<div><strong class="${accentText}">الحجم:</strong> <span dir="ltr">${escapeHtml(f.sizeLabel)}</span></div>` : ''}
         </div>
-        <div class="mt-4 pt-3 border-t border-white/10 flex gap-2 mt-auto">
-          <button type="button" data-url="${escapeHtml(url)}" data-title="${escapeHtml(f.title)}" data-is-img="${isImg ? '1' : '0'}" class="open-btn flex-1 px-4 py-2 rounded-xl ${btnCls} text-sm font-extrabold cursor-pointer transition">${openLabel}</button>
-          <a href="${escapeHtml(url)}" download rel="noopener" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 text-sm font-bold transition">تحميل</a>
+        <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap gap-2 mt-auto">
+          <button type="button" data-url="${escapeHtml(url)}" data-title="${escapeHtml(f.title)}" data-is-img="${isImg ? '1' : '0'}" class="open-btn flex-1 min-w-[100px] px-4 py-2 rounded-xl ${btnCls} text-sm font-extrabold cursor-pointer transition">${openLabel}</button>
+          <a href="${escapeHtml(url)}" download rel="noopener" data-track-url="${escapeHtml(url)}" class="ghost-dl-btn px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 text-sm font-bold transition">تحميل</a>
+          <button type="button" data-cite-title="${escapeHtml(f.title || '')}" data-cite-module="${escapeHtml(f.module || '')}" data-cite-prof="${escapeHtml(f.professor || '')}" data-cite-year="${escapeHtml(f.academicYear || '2026 / 2027')}" data-cite-level="${escapeHtml(f.year || '')}" class="ghost-cite-btn w-full px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-bold text-[#E5C985] cursor-pointer transition">نسخ التهميش الأكاديمي</button>
         </div>
       </article>`;
     }
@@ -6442,9 +6532,15 @@
 
     // === 3. Direct Circular Update-Check Button ONLY (v1.00) ===
     (function initDirectUpdateCheck() {
-      const APP_VERSION = '1.00';
+      const APP_VERSION = '2.00';
+      const SEEN_KEY = 'ghost_seen_version';
       const btn = document.getElementById('checkUpdateBtn');
-      if (!btn) return;
+      const modal = document.getElementById('ghostUpdateModal');
+      const badgeEl = document.getElementById('ghostUpdBadge');
+      const descEl = document.getElementById('ghostUpdDesc');
+      const nowBtn = document.getElementById('ghostUpdNowBtn');
+      const laterBtn = document.getElementById('ghostUpdLaterBtn');
+
       let toast = document.getElementById('ghostUpdateToast');
       if (!toast) {
         toast = document.createElement('div');
@@ -6453,7 +6549,9 @@
         toast.setAttribute('aria-live', 'polite');
         document.body.appendChild(toast);
       }
-      let hideTimer = null, checking = false;
+
+      let hideTimer = null, checking = false, activeRemoteVer = APP_VERSION;
+
       function showToast(kind, text, onClick) {
         clearTimeout(hideTimer);
         toast.className = 'show ' + kind;
@@ -6467,31 +6565,73 @@
         for (let i = 0; i < len; i++) { if ((a[i]||0) > (b[i]||0)) return true; if ((a[i]||0) < (b[i]||0)) return false; }
         return false;
       }
-      btn.addEventListener('click', async () => {
+      function openUpdateModal(ver, notes) {
+        if (!modal) return;
+        activeRemoteVer = ver || APP_VERSION;
+        if (badgeEl) badgeEl.textContent = 'v' + activeRemoteVer;
+        if (descEl && notes) {
+          descEl.textContent = notes + ' — يمكنك التحديث الآن أو تركه لاحقاً والمتابعة بحرية.';
+        }
+        modal.classList.add('open');
+      }
+      function closeUpdateModal() {
+        if (!modal) return;
+        modal.classList.remove('open');
+      }
+      function applyUpdateReload() {
+        try { localStorage.setItem(SEEN_KEY, activeRemoteVer); } catch {}
+        if ('caches' in window) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).finally(() => location.reload());
+        else location.reload();
+      }
+
+      if (nowBtn) nowBtn.addEventListener('click', applyUpdateReload);
+      if (laterBtn) laterBtn.addEventListener('click', () => {
+        try { localStorage.setItem(SEEN_KEY, activeRemoteVer); } catch {}
+        closeUpdateModal();
+      });
+      if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeUpdateModal(); });
+
+      async function checkUpdate(silent) {
         if (checking) return;
-        checking = true; btn.classList.add('is-checking');
-        if (typeof window.ghostPlayUiSound === 'function') window.ghostPlayUiSound('confirm');
+        checking = true;
+        if (!silent && btn) {
+          btn.classList.add('is-checking');
+          if (typeof window.ghostPlayUiSound === 'function') window.ghostPlayUiSound('confirm');
+        }
         try {
           const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
-          await new Promise(r => setTimeout(r, 550));
+          if (!silent) await new Promise(r => setTimeout(r, 550));
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           const rv = String(data.version || APP_VERSION);
+          const notes = data.notes || '';
+          const seen = (() => { try { return localStorage.getItem(SEEN_KEY) || ''; } catch { return ''; } })();
+
           if (isNewer(rv, APP_VERSION)) {
-            showToast('is-new', '🚀 يتوفر تحديث جديد (' + rv + ') — اضغط للتحديث', () => {
-              if ('caches' in window) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).finally(() => location.reload());
-              else location.reload();
-            });
-          } else {
-            showToast('is-ok', '✓ أنت تستخدم أحدث إصدار (' + APP_VERSION + ')');
+            if (!silent || seen !== rv) openUpdateModal(rv, notes);
+          } else if (silent && seen !== APP_VERSION) {
+            // First time opening the brand-new v2.00 release -> show optional update card once
+            openUpdateModal(APP_VERSION, notes);
+          } else if (!silent) {
+            showToast('is-ok', '✓ أنت تستخدم أحدث إصدار (v' + APP_VERSION + ')');
           }
         } catch (e) {
-          showToast(navigator.onLine === false ? 'is-err' : 'is-ok',
-            navigator.onLine === false ? 'لا يوجد اتصال — الإصدار الحالي (' + APP_VERSION + ')' : '✓ أنت تستخدم أحدث إصدار (' + APP_VERSION + ')');
+          const seen = (() => { try { return localStorage.getItem(SEEN_KEY) || ''; } catch { return ''; } })();
+          if (silent && seen !== APP_VERSION) {
+            openUpdateModal(APP_VERSION, '');
+          } else if (!silent) {
+            showToast(navigator.onLine === false ? 'is-err' : 'is-ok',
+              navigator.onLine === false ? 'لا يوجد اتصال — الإصدار الحالي (v' + APP_VERSION + ')' : '✓ أنت تستخدم أحدث إصدار (v' + APP_VERSION + ')');
+          }
         } finally {
-          btn.classList.remove('is-checking'); checking = false;
+          if (!silent && btn) btn.classList.remove('is-checking');
+          checking = false;
         }
-      });
+      }
+
+      if (btn) btn.addEventListener('click', () => checkUpdate(false));
+      // Show optional update popup shortly after entry on first visit to v2.00 (or any newer version in version.json)
+      setTimeout(() => checkUpdate(true), 1200);
     })();
   </script>
   <script>
@@ -6722,6 +6862,712 @@
         }
       });
     })();
+  </script>
+
+
+  <!-- Optional Update Notification Modal (v2.00) -->
+  <div id="ghostUpdateModal" role="dialog" aria-modal="true" aria-labelledby="ghostUpdTitle">
+    <div class="ghost-upd-card">
+      <div id="ghostUpdBadge" class="ghost-upd-badge" dir="ltr">v2.00</div>
+      <h3 id="ghostUpdTitle" style="font-size:20px;font-weight:800;margin:0 0 8px;color:#FFF5D6;">تحديث جديد متوفر</h3>
+      <p id="ghostUpdDesc" style="font-size:13px;line-height:1.7;margin:0;color:#CBD5E1;">
+        الإصدار الجديد من منصة <strong>The Ghost</strong> جاهز الآن. يمكنك التحديث للاستفادة من آخر التحسينات، أو تركه لاحقاً والمتابعة بحرية.
+      </p>
+      <div class="ghost-upd-actions">
+        <button id="ghostUpdNowBtn" type="button" class="ghost-upd-now">تحديث الآن</button>
+        <button id="ghostUpdLaterBtn" type="button" class="ghost-upd-later">لاحقاً</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ====== THE GHOST v2.00 PRO: 60FPS GPU ENGINE + 5 SMART ACADEMIC TOOLS ====== -->
+  <style id="ghostProStyles">
+    /* 60fps GPU Layer Promotion for Embedded Seasonal Videos */
+    .seasons-banner-host,
+    .seasons-slot,
+    .seasons-slot-video {
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform, opacity;
+      contain: layout paint style;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .seasons-slot-video {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Shared Pro Modal Backdrop & Card */
+    .ghost-pro-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 99980;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(4, 8, 16, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .ghost-pro-modal.is-open { display: flex; }
+    .ghost-pro-dialog {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 20px;
+      background: linear-gradient(160deg, rgba(14, 22, 38, 0.98), rgba(7, 12, 22, 0.98));
+      border: 1px solid rgba(212, 180, 106, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      color: #F1F5F9;
+      direction: rtl;
+    }
+    html.light-theme .ghost-pro-dialog {
+      background: linear-gradient(160deg, #FFFFFF, #F4F6FA);
+      border-color: rgba(184, 150, 76, 0.45);
+      color: #0F172A;
+    }
+    .ghost-pro-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      color: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ghost-pro-close:hover { background: rgba(255,255,255,0.16); }
+
+    /* 3D Flashcards */
+    .fc-scene {
+      perspective: 1200px;
+      width: 100%;
+      height: 230px;
+      margin: 14px 0;
+      cursor: pointer;
+    }
+    .fc-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fc-card.is-flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.18), rgba(15, 23, 42, 0.92));
+    }
+    html.light-theme .fc-face {
+      background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.14), #FFFFFF);
+      color: #0F172A;
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      border-color: rgba(212, 180, 106, 0.55);
+      background: radial-gradient(circle at bottom left, rgba(212, 180, 106, 0.2), rgba(15, 23, 42, 0.95));
+    }
+    html.light-theme .fc-back {
+      background: radial-gradient(circle at bottom left, rgba(212, 180, 106, 0.18), #FFFDF7);
+    }
+
+    /* GPA Calculator Rows */
+    .gpa-row {
+      display: grid;
+      grid-template-columns: 1.5fr 0.7fr 0.7fr 0.6fr 0.8fr auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 520px) {
+      .gpa-row {
+        grid-template-columns: 1fr 1fr 1fr;
+        padding: 8px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.04);
+      }
+      .gpa-row input[data-field="name"] { grid-column: 1 / -1; }
+    }
+    .gpa-input, .gpa-select {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(15, 23, 42, 0.7);
+      color: #F8FAFC;
+      font-size: 12px;
+      outline: none;
+    }
+    html.light-theme .gpa-input,
+    html.light-theme .gpa-select {
+      background: #FFFFFF;
+      color: #0F172A;
+      border-color: rgba(15,23,42,0.2);
+    }
+    .gpa-input:focus, .gpa-select:focus { border-color: #2DD4BF; }
+
+    /* Floating Pomodoro Pill */
+    #pomodoroWidget {
+      position: fixed;
+      left: 14px;
+      bottom: 16px;
+      z-index: 99970;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(10, 16, 28, 0.92);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #F8FAFC;
+      direction: ltr;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    #pomodoroWidget.is-open { display: flex; }
+    html.light-theme #pomodoroWidget {
+      background: rgba(255, 255, 255, 0.95);
+      color: #0F172A;
+    }
+    .pomo-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pomo-btn:hover { background: rgba(244, 63, 94, 0.28); }
+    html.light-theme .ghost-cite-btn {
+      color: #8A6A22 !important;
+      border-color: rgba(184, 150, 76, 0.35) !important;
+      background: rgba(184, 150, 76, 0.08) !important;
+    }
+    html.light-theme .ghost-visited-badge {
+      color: #047857 !important;
+      background: rgba(16, 185, 129, 0.14) !important;
+    }
+  </style>
+
+  <!-- 1. 3D Flashcards Modal -->
+  <div id="flashcardsModal" class="ghost-pro-modal" role="dialog" aria-modal="true" aria-labelledby="fcTitle">
+    <div class="ghost-pro-dialog">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+        <div>
+          <h3 id="fcTitle" class="text-lg font-extrabold text-violet-300">بطاقات المراجعة السريعة 3D</h3>
+          <p class="text-[11px] opacity-75">اضغط على البطاقة لقلبها — مراجعة مركّزة لأبرز مفاهيم وروّاد علم الاجتماع</p>
+        </div>
+        <button id="closeFlashcardsBtn" type="button" class="ghost-pro-close" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="flex items-center justify-between text-xs font-bold mt-3 opacity-85">
+        <span id="fcCategory" class="px-2.5 py-0.5 rounded-lg bg-violet-500/20 border border-violet-400/35 text-violet-200">روّاد علم الاجتماع</span>
+        <span id="fcCounter" dir="ltr">1 / 12</span>
+      </div>
+
+      <div id="fcScene" class="fc-scene" title="اضغط لقلب البطاقة">
+        <div id="fcCard" class="fc-card">
+          <div class="fc-face">
+            <div class="text-[11px] opacity-70 mb-2">السؤال / المفهوم</div>
+            <div id="fcFront" class="text-xl font-black leading-snug">...</div>
+            <div class="text-[11px] mt-4 opacity-60">اضغط لإظهار التعريف ↻</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="text-[11px] text-[#E5C985] mb-2">التعريف / الإجابة</div>
+            <div id="fcBack" class="text-sm font-semibold leading-relaxed">...</div>
+            <div id="fcSource" class="text-[10px] mt-3 opacity-65"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 justify-between items-center mt-2">
+        <button id="fcPrevBtn" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">→ السابقة</button>
+        <button id="fcFlipBtn" type="button" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold cursor-pointer">قلب البطاقة</button>
+        <button id="fcShuffleBtn" type="button" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/35 text-[#E5C985] text-xs font-bold cursor-pointer">خلط 🔀</button>
+        <button id="fcNextBtn" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">التالية ←</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. LMD Semester GPA Calculator Modal -->
+  <div id="gpaModal" class="ghost-pro-modal" role="dialog" aria-modal="true" aria-labelledby="gpaTitle">
+    <div class="ghost-pro-dialog" style="max-width:640px;">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+        <div>
+          <h3 id="gpaTitle" class="text-lg font-extrabold text-teal-300">حاسبة المعدل السداسي LMD</h3>
+          <p class="text-[11px] opacity-75">نظام الجامعات الجزائرية — تُحفظ علاماتك تلقائياً على جهازك فقط</p>
+        </div>
+        <button id="closeGpaBtn" type="button" class="ghost-pro-close" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="mt-3 p-3 rounded-2xl bg-teal-500/10 border border-teal-400/30 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-[11px] opacity-80">المعدل السداسي الموزون</div>
+          <div class="flex items-baseline gap-2">
+            <span id="gpaTotalVal" class="text-2xl font-black text-teal-300" dir="ltr">0.00 / 20</span>
+            <span id="gpaStatusBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-white/10">أدخل العلامات</span>
+          </div>
+        </div>
+        <div class="text-xs opacity-80">مجموع المعاملات: <strong id="gpaCoefTotal" dir="ltr">0</strong></div>
+      </div>
+
+      <div class="hidden sm:grid text-[10px] font-bold opacity-65 mt-3 mb-1 px-1" style="grid-template-columns:1.5fr 0.7fr 0.7fr 0.6fr 0.8fr auto;gap:6px;">
+        <span>المقياس</span><span>TD</span><span>امتحان</span><span>معامل</span><span>النظام</span><span></span>
+      </div>
+      <div id="gpaRows" class="mt-2"></div>
+
+      <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-white/10">
+        <button id="gpaAddBtn" type="button" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-extrabold cursor-pointer">+ إضافة مقياس</button>
+        <button id="gpaResetBtn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer">إعادة الضبط</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Compact Floating Pomodoro Focus Timer -->
+  <div id="pomodoroWidget" role="region" aria-label="مؤقت التركيز">
+    <span id="pomoModeLabel" class="text-[11px] text-rose-300">تركيز</span>
+    <span id="pomoTimerText" class="tabular-nums text-sm tracking-wider">25:00</span>
+    <button id="pomoToggleBtn" type="button" class="pomo-btn" title="بدء / إيقاف">▶</button>
+    <button id="pomoSwitchBtn" type="button" class="pomo-btn" title="تبديل 25 / 5">⇄</button>
+    <button id="pomoResetBtn" type="button" class="pomo-btn" title="إعادة">↺</button>
+    <button id="pomoCloseBtn" type="button" class="pomo-btn" title="إخفاء">✕</button>
+  </div>
+
+  <script id="ghostProScript">
+  (function () {
+    'use strict';
+
+    // =========================================================
+    // A. VISITED / CACHED PDF BADGE + ONE-TAP CITATION COPIER
+    // =========================================================
+    const VISITED_KEY = 'ghost_recent_pdfs';
+    function getVisitedSet() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(VISITED_KEY) || '[]');
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (_) { return new Set(); }
+    }
+    function markVisited(url) {
+      if (!url || url === '#') return;
+      try {
+        const set = getVisitedSet();
+        set.add(url);
+        const list = Array.from(set).slice(-120);
+        localStorage.setItem(VISITED_KEY, JSON.stringify(list));
+      } catch (_) {}
+    }
+    window.__ghostIsVisited = function (url) {
+      return getVisitedSet().has(url);
+    };
+
+    document.addEventListener('click', function (e) {
+      const openBtn = e.target.closest('.open-btn');
+      if (openBtn) {
+        const u = openBtn.getAttribute('data-url');
+        if (u) markVisited(u);
+      }
+      const dlBtn = e.target.closest('.ghost-dl-btn');
+      if (dlBtn) {
+        const u = dlBtn.getAttribute('data-track-url');
+        if (u) markVisited(u);
+      }
+      const citeBtn = e.target.closest('.ghost-cite-btn');
+      if (citeBtn) {
+        e.preventDefault();
+        const title = citeBtn.getAttribute('data-cite-title') || 'مرجع بدون عنوان';
+        const mod = citeBtn.getAttribute('data-cite-module') || '';
+        const prof = citeBtn.getAttribute('data-cite-prof') || 'قسم علم الاجتماع';
+        const yr = citeBtn.getAttribute('data-cite-year') || '2026 / 2027';
+        const lvl = citeBtn.getAttribute('data-cite-level') || '';
+        const parts = [
+          prof,
+          '«' + title + '»',
+          mod ? ('مقياس ' + mod) : '',
+          lvl,
+          'قسم علم الاجتماع، جامعة ابن خلدون - تيارت',
+          'الموسم الجامعي ' + yr + '.'
+        ].filter(Boolean);
+        const citation = parts.join('، ');
+        if (typeof window.copyText === 'function') {
+          window.copyText(citation, 'تم نسخ التهميش الأكاديمي ✓');
+        } else {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(citation).catch(function () {});
+          }
+          if (typeof window.showToast === 'function') {
+            window.showToast('تم نسخ التهميش الأكاديمي ✓');
+          }
+        }
+      }
+    });
+
+    // =========================================================
+    // B. 60FPS VIDEO & GPU EFFICIENCY ENGINE (No Extraction!)
+    // =========================================================
+    const MODAL_IDS = ['pdfModal', 'imgViewerModal', 'portalOverlay', 'ghostUpdateModal', 'flashcardsModal', 'gpaModal'];
+    function isAnyOverlayOpen() {
+      if (document.hidden) return true;
+      for (let i = 0; i < MODAL_IDS.length; i++) {
+        const el = document.getElementById(MODAL_IDS[i]);
+        if (!el) continue;
+        const st = window.getComputedStyle(el);
+        if (el.classList.contains('is-open') || el.classList.contains('open') ||
+            (st.display !== 'none' && st.visibility !== 'hidden' && parseFloat(st.opacity || '1') > 0.05 && el.offsetWidth > 20 && el.offsetHeight > 20 && !el.classList.contains('hidden'))) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function syncVideoPowerState() {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const shouldPause = reduced || isAnyOverlayOpen();
+      const videos = document.querySelectorAll('.seasons-slot-video');
+      videos.forEach(function (v) {
+        try { v.disableRemotePlayback = true; } catch (_) {}
+        const slot = v.closest('.seasons-slot');
+        const active = slot && slot.classList.contains('is-active');
+        if (shouldPause || !active) {
+          if (!v.paused) {
+            try { v.pause(); } catch (_) {}
+          }
+        } else {
+          if (v.paused) {
+            const p = v.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          }
+        }
+      });
+    }
+
+    document.addEventListener('visibilitychange', syncVideoPowerState);
+    const powerTimer = setInterval(syncVideoPowerState, 900);
+    window.addEventListener('beforeunload', function () { clearInterval(powerTimer); });
+
+    // Helper to close drawer when opening a tool modal
+    function closeDrawerIfOpen() {
+      const btn = document.getElementById('closeDrawerBtn');
+      const drawer = document.getElementById('navDrawer');
+      if (drawer && !drawer.classList.contains('drawer-closed') && btn) {
+        btn.click();
+      }
+    }
+
+    // =========================================================
+    // C. 3D FLASHCARDS (cards.json optional override + 12 starter cards)
+    // =========================================================
+    const DEFAULT_CARDS = [
+      { category: 'روّاد علم الاجتماع', front: 'ابن خلدون (1332 – 1406)', back: 'مؤسس علم العمران البشري، صاحب كتاب المقدمة. ركّز على مفهوم العصبية، والتمييز بين البداوة والحضارة، وتطور الدول عبر الأجيال.', source: 'المقدمة' },
+      { category: 'روّاد علم الاجتماع', front: 'إميل دوركايم (1858 – 1917)', back: 'دعا لدراسة الظواهر الاجتماعية كأشياء. ميّز بين التضامن الآلي والتضامن العضوي، وأسّس لدراسة الانتحار كظاهرة اجتماعية.', source: 'قواعد المنهج' },
+      { category: 'روّاد علم الاجتماع', front: 'ماكس فيبر (1864 – 1920)', back: 'رائد السوسيولوجيا التفهّمية. صاغ مفهوم النموذج المثالي (Ideal Type) وصنّف أنماط السلطة إلى: تقليدية، كاريزمية، وعقلانية قانونية.', source: 'الاقتصاد والمجتمع' },
+      { category: 'روّاد علم الاجتماع', front: 'كارل ماركس (1818 – 1883)', back: 'طوّر المادية التاريخية ونظرية الصراع الطبقي بين البرجوازية والبروليتاريا، ورأى في البنية الاقتصادية محرّكاً للتغير الاجتماعي.', source: 'رأس المال' },
+      { category: 'روّاد علم الاجتماع', front: 'أوغست كونت (1798 – 1857)', back: 'صاغ مصطلح "السوسيولوجيا" ووضع قانون الحالات الثلاث للفكر البشري: اللاهوتية، الميتافيزيقية، والوضعية.', source: 'دروس في الفلسفة الوضعية' },
+      { category: 'روّاد علم الاجتماع', front: 'بيير بورديو (1930 – 2002)', back: 'قدّم مفاهيم الهابيتوس (Habitus)، الحقل الاجتماعي، وأشكال رأس المال: الاقتصادي، الثقافي، الاجتماعي، والرمزي.', source: 'التمييز' },
+      { category: 'روّاد علم الاجتماع', front: 'إرفينغ غوفمان (1922 – 1982)', back: 'طوّر المنظور الدراماتورجي للحياة اليومية: يمثّل الأفراد أدوارهم في "الخشبة الأمامية" ويستريحون في "الكواليس".', source: 'تقديم الذات في الحياة اليومية' },
+      { category: 'روّاد علم الاجتماع', front: 'روبرت ميرتون (1910 – 2003)', back: 'ميّز بين الوظائف الظاهرة والوظائف الكامنة، ووضع نظرية الأنوميا ونظريات المدى المتوسط في علم الاجتماع.', source: 'النظرية الاجتماعية والبنية الاجتماعية' },
+      { category: 'مفاهيم أساسية', front: 'الفعل الاجتماعي', back: 'سلوك إنساني يحمل معنى ذاتياً لدى الفاعل ويأخذ سلوك الآخرين في الحسبان عند توجيه مساره.', source: 'ماكس فيبر' },
+      { category: 'مفاهيم أساسية', front: 'التنشئة الاجتماعية', back: 'العملية المستمرة التي يكتسب فيها الفرد القيم والمعايير واللغة والأدوار الاجتماعية ليصبح عضواً فاعلاً في مجتمعه.', source: 'سوسيولوجيا التربية' },
+      { category: 'مفاهيم أساسية', front: 'الحراك الاجتماعي', back: 'انتقال الأفراد أو الجماعات بين الطبقات والمراكز الاجتماعية، ويكون أفقياً أو عمودياً (صاعداً أو هابطاً).', source: 'التراتبية الاجتماعية' },
+      { category: 'مفاهيم أساسية', front: 'العصبية', back: 'الرابطة التضامنية القائمة على النسب أو الحلف أو الولاء المشترك، وتشكّل عند ابن خلدون أساس قوة الجماعة وتماسكها.', source: 'ابن خلدون' }
+    ];
+
+    let fcDeck = DEFAULT_CARDS.slice();
+    let fcIndex = 0;
+
+    const fcModal = document.getElementById('flashcardsModal');
+    const fcCard = document.getElementById('fcCard');
+    const fcFront = document.getElementById('fcFront');
+    const fcBack = document.getElementById('fcBack');
+    const fcSource = document.getElementById('fcSource');
+    const fcCategory = document.getElementById('fcCategory');
+    const fcCounter = document.getElementById('fcCounter');
+
+    function renderCard() {
+      if (!fcDeck.length) return;
+      const c = fcDeck[fcIndex % fcDeck.length];
+      fcCard.classList.remove('is-flipped');
+      fcCategory.textContent = c.category || 'علم الاجتماع';
+      fcFront.textContent = c.front || '';
+      fcBack.textContent = c.back || '';
+      fcSource.textContent = c.source ? ('المرجع: ' + c.source) : '';
+      fcCounter.textContent = (fcIndex + 1) + ' / ' + fcDeck.length;
+    }
+
+    fetch('cards.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (Array.isArray(data) && data.length > 0) {
+          fcDeck = data.filter(function (x) { return x && x.front && x.back; });
+          fcIndex = 0;
+          renderCard();
+        }
+      })
+      .catch(function () {});
+
+    document.getElementById('openFlashcardsBtn')?.addEventListener('click', function () {
+      closeDrawerIfOpen();
+      renderCard();
+      fcModal.classList.add('is-open');
+      syncVideoPowerState();
+    });
+    document.getElementById('closeFlashcardsBtn')?.addEventListener('click', function () {
+      fcModal.classList.remove('is-open');
+      syncVideoPowerState();
+    });
+    fcModal?.addEventListener('click', function (e) {
+      if (e.target === fcModal) {
+        fcModal.classList.remove('is-open');
+        syncVideoPowerState();
+      }
+    });
+    function flipCard() { fcCard.classList.toggle('is-flipped'); }
+    document.getElementById('fcScene')?.addEventListener('click', flipCard);
+    document.getElementById('fcFlipBtn')?.addEventListener('click', flipCard);
+    document.getElementById('fcNextBtn')?.addEventListener('click', function () {
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderCard();
+    });
+    document.getElementById('fcPrevBtn')?.addEventListener('click', function () {
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderCard();
+    });
+    document.getElementById('fcShuffleBtn')?.addEventListener('click', function () {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = fcDeck[i]; fcDeck[i] = fcDeck[j]; fcDeck[j] = tmp;
+      }
+      fcIndex = 0;
+      renderCard();
+    });
+
+    // =========================================================
+    // D. LMD SEMESTER GPA CALCULATOR (Persisted in localStorage)
+    // =========================================================
+    const GPA_KEY = 'ghost_lmd_gpa_v2';
+    const DEFAULT_MODULES = [
+      { name: 'مقياس أساسي 1', td: '', exam: '', coef: 3, mode: '40-60' },
+      { name: 'مقياس أساسي 2', td: '', exam: '', coef: 3, mode: '40-60' },
+      { name: 'منهجية البحث', td: '', exam: '', coef: 2, mode: '40-60' },
+      { name: 'مقياس استكشافي', td: '', exam: '', coef: 1, mode: '100' },
+      { name: 'لغة أجنبية', td: '', exam: '', coef: 1, mode: '50-50' }
+    ];
+
+    let gpaModules = DEFAULT_MODULES.map(function (m) { return Object.assign({}, m); });
+    try {
+      const saved = JSON.parse(localStorage.getItem(GPA_KEY) || 'null');
+      if (Array.isArray(saved) && saved.length > 0) gpaModules = saved;
+    } catch (_) {}
+
+    const gpaModal = document.getElementById('gpaModal');
+    const gpaRowsEl = document.getElementById('gpaRows');
+    const gpaTotalVal = document.getElementById('gpaTotalVal');
+    const gpaCoefTotal = document.getElementById('gpaCoefTotal');
+    const gpaStatusBadge = document.getElementById('gpaStatusBadge');
+
+    function saveGpa() {
+      try { localStorage.setItem(GPA_KEY, JSON.stringify(gpaModules)); } catch (_) {}
+    }
+    function calcGpa() {
+      let weighted = 0;
+      let totalCoef = 0;
+      gpaModules.forEach(function (m) {
+        const coef = parseFloat(m.coef) || 0;
+        const exam = parseFloat(m.exam);
+        const td = parseFloat(m.td);
+        if (coef <= 0 || Number.isNaN(exam)) return;
+        let modAvg = exam;
+        if (m.mode === '40-60' && !Number.isNaN(td)) modAvg = (td * 0.4) + (exam * 0.6);
+        else if (m.mode === '50-50' && !Number.isNaN(td)) modAvg = (td * 0.5) + (exam * 0.5);
+        weighted += modAvg * coef;
+        totalCoef += coef;
+      });
+      gpaCoefTotal.textContent = totalCoef;
+      if (totalCoef === 0) {
+        gpaTotalVal.textContent = '0.00 / 20';
+        gpaStatusBadge.textContent = 'أدخل العلامات';
+        gpaStatusBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-lg bg-white/10';
+        return;
+      }
+      const avg = weighted / totalCoef;
+      gpaTotalVal.textContent = avg.toFixed(2) + ' / 20';
+      if (avg >= 10) {
+        gpaStatusBadge.textContent = 'مكتسب ✓';
+        gpaStatusBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300';
+      } else {
+        gpaStatusBadge.textContent = 'استدراك';
+        gpaStatusBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-lg bg-rose-500/20 border border-rose-400/40 text-rose-300';
+      }
+    }
+
+    function renderGpaRows() {
+      gpaRowsEl.innerHTML = '';
+      gpaModules.forEach(function (m, idx) {
+        const row = document.createElement('div');
+        row.className = 'gpa-row';
+        row.innerHTML =
+          '<input class="gpa-input" data-field="name" placeholder="اسم المقياس" value="' + String(m.name || '').replace(/"/g, '&quot;') + '">' +
+          '<input class="gpa-input" data-field="td" type="number" min="0" max="20" step="0.25" placeholder="TD" value="' + (m.td ?? '') + '"' + (m.mode === '100' ? ' disabled style="opacity:.4"' : '') + '>' +
+          '<input class="gpa-input" data-field="exam" type="number" min="0" max="20" step="0.25" placeholder="امتحان" value="' + (m.exam ?? '') + '">' +
+          '<input class="gpa-input" data-field="coef" type="number" min="1" max="10" step="1" placeholder="معامل" value="' + (m.coef ?? 1) + '">' +
+          '<select class="gpa-select" data-field="mode">' +
+            '<option value="40-60"' + (m.mode === '40-60' ? ' selected' : '') + '>40 / 60</option>' +
+            '<option value="50-50"' + (m.mode === '50-50' ? ' selected' : '') + '>50 / 50</option>' +
+            '<option value="100"' + (m.mode === '100' ? ' selected' : '') + '>100%</option>' +
+          '</select>' +
+          '<button type="button" data-del="' + idx + '" class="px-2 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-bold cursor-pointer">✕</button>';
+        row.querySelectorAll('input,select').forEach(function (inp) {
+          inp.addEventListener('input', function () {
+            const f = inp.getAttribute('data-field');
+            gpaModules[idx][f] = inp.value;
+            if (f === 'mode') renderGpaRows();
+            saveGpa();
+            calcGpa();
+          });
+        });
+        row.querySelector('[data-del]').addEventListener('click', function () {
+          gpaModules.splice(idx, 1);
+          saveGpa();
+          renderGpaRows();
+          calcGpa();
+        });
+        gpaRowsEl.appendChild(row);
+      });
+      calcGpa();
+    }
+
+    document.getElementById('openGpaBtn')?.addEventListener('click', function () {
+      closeDrawerIfOpen();
+      renderGpaRows();
+      gpaModal.classList.add('is-open');
+      syncVideoPowerState();
+    });
+    document.getElementById('closeGpaBtn')?.addEventListener('click', function () {
+      gpaModal.classList.remove('is-open');
+      syncVideoPowerState();
+    });
+    gpaModal?.addEventListener('click', function (e) {
+      if (e.target === gpaModal) {
+        gpaModal.classList.remove('is-open');
+        syncVideoPowerState();
+      }
+    });
+    document.getElementById('gpaAddBtn')?.addEventListener('click', function () {
+      gpaModules.push({ name: '', td: '', exam: '', coef: 1, mode: '40-60' });
+      saveGpa();
+      renderGpaRows();
+    });
+    document.getElementById('gpaResetBtn')?.addEventListener('click', function () {
+      gpaModules = DEFAULT_MODULES.map(function (m) { return Object.assign({}, m); });
+      saveGpa();
+      renderGpaRows();
+    });
+
+    // =========================================================
+    // E. FLOATING POMODORO FOCUS TIMER (25 / 5)
+    // =========================================================
+    const pomoWidget = document.getElementById('pomodoroWidget');
+    const pomoText = document.getElementById('pomoTimerText');
+    const pomoModeLabel = document.getElementById('pomoModeLabel');
+    const pomoToggleBtn = document.getElementById('pomoToggleBtn');
+    let pomoMode = 'focus'; // 'focus' = 25m, 'break' = 5m
+    let pomoSeconds = 25 * 60;
+    let pomoInterval = null;
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(528, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.6);
+      } catch (_) {}
+    }
+
+    function updatePomoUI() {
+      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+      const s = String(pomoSeconds % 60).padStart(2, '0');
+      pomoText.textContent = m + ':' + s;
+      pomoModeLabel.textContent = pomoMode === 'focus' ? 'تركيز' : 'استراحة';
+      pomoToggleBtn.textContent = pomoInterval ? '⏸' : '▶';
+    }
+    function stopPomo() {
+      if (pomoInterval) { clearInterval(pomoInterval); pomoInterval = null; }
+      updatePomoUI();
+    }
+
+    document.getElementById('openPomodoroBtn')?.addEventListener('click', function () {
+      closeDrawerIfOpen();
+      pomoWidget.classList.add('is-open');
+      updatePomoUI();
+    });
+    document.getElementById('pomoCloseBtn')?.addEventListener('click', function () {
+      pomoWidget.classList.remove('is-open');
+    });
+    pomoToggleBtn?.addEventListener('click', function () {
+      if (pomoInterval) {
+        stopPomo();
+      } else {
+        pomoInterval = setInterval(function () {
+          pomoSeconds -= 1;
+          if (pomoSeconds <= 0) {
+            playChime();
+            const finishedFocus = pomoMode === 'focus';
+            pomoMode = finishedFocus ? 'break' : 'focus';
+            pomoSeconds = finishedFocus ? 5 * 60 : 25 * 60;
+            stopPomo();
+            if (typeof window.showToast === 'function') {
+              window.showToast(finishedFocus ? 'انتهت جلسة التركيز! وقت استراحة 5 دقائق' : 'انتهت الاستراحة! لنبدأ جلسة تركيز جديدة');
+            }
+          }
+          updatePomoUI();
+        }, 1000);
+        updatePomoUI();
+      }
+    });
+    document.getElementById('pomoSwitchBtn')?.addEventListener('click', function () {
+      stopPomo();
+      pomoMode = pomoMode === 'focus' ? 'break' : 'focus';
+      pomoSeconds = pomoMode === 'focus' ? 25 * 60 : 5 * 60;
+      updatePomoUI();
+    });
+    document.getElementById('pomoResetBtn')?.addEventListener('click', function () {
+      stopPomo();
+      pomoSeconds = pomoMode === 'focus' ? 25 * 60 : 5 * 60;
+      updatePomoUI();
+    });
+  })();
   </script>
 
 </body>
