@@ -3782,6 +3782,24 @@
         </button>
         <script>(function(){try{var c=JSON.parse(localStorage.getItem('ghost_badge_cache_v1')||'{}');['wtLecturesBadge','wtSummariesBadge','wtExamsBadge','wtStudyBadge','wtModelsBadge','wtProfBadge'].forEach(function(id){if(c[id]){var el=document.getElementById(id);if(el)el.textContent=c[id];}});}catch(e){}})();</script>
 
+        <button type="button" id="homeFlashcardsBtn" class="webetu-tile gs-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 9h6M7 13h4"/><path d="M17 7h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-2"/></svg>
+          <span class="wt-label">بطاقات المراجعة 3D</span>
+          <span class="webetu-tile-count">جديد</span>
+        </button>
+
+        <button type="button" id="homeGpaBtn" class="webetu-tile gs-silver">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16" y2="19"/></svg>
+          <span class="wt-label">حاسبة المعدل LMD</span>
+          <span class="webetu-tile-count">جديد</span>
+        </button>
+
+        <button type="button" id="homePomodoroBtn" class="webetu-tile gs-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/><path d="M12 2v3"/></svg>
+          <span class="wt-label">مؤقت التركيز</span>
+          <span class="webetu-tile-count">25 / 5</span>
+        </button>
+
         <button type="button" data-open-view="share" class="webetu-tile gs-silver">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           <span class="wt-label" data-wt-key="siteLink">مشاركة و QR</span>
@@ -7595,6 +7613,20 @@
       stopPomo();
       pomoMode = pomoMode === 'focus' ? 'break' : 'focus';
       pomoSeconds = pomoMode === 'focus' ? 25 * 60 : 5 * 60;
+      updatePomoUI();
+    });
+    document.getElementById('homeFlashcardsBtn')?.addEventListener('click', function () {
+      renderCard();
+      fcModal.classList.add('is-open');
+      syncVideoPowerState();
+    });
+    document.getElementById('homeGpaBtn')?.addEventListener('click', function () {
+      renderGpaRows();
+      gpaModal.classList.add('is-open');
+      syncVideoPowerState();
+    });
+    document.getElementById('homePomodoroBtn')?.addEventListener('click', function () {
+      pomoWidget.classList.add('is-open');
       updatePomoUI();
     });
     document.getElementById('pomoResetBtn')?.addEventListener('click', function () {
